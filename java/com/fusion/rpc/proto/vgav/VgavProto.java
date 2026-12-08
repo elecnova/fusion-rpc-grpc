@@ -27,6 +27,11 @@ public final class VgavProto extends com.google.protobuf.GeneratedFile {
         (com.google.protobuf.ExtensionRegistryLite) registry);
   }
   static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_fusion_rpc_proto_vgav_WatchAgentEventsRequest_descriptor;
+  static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_fusion_rpc_proto_vgav_WatchAgentEventsRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
     internal_static_fusion_rpc_proto_vgav_KillAgentRequest_descriptor;
   static final 
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
@@ -46,6 +51,11 @@ public final class VgavProto extends com.google.protobuf.GeneratedFile {
   static final 
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_fusion_rpc_proto_vgav_Agent_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_fusion_rpc_proto_vgav_AgentEvent_descriptor;
+  static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_fusion_rpc_proto_vgav_AgentEvent_fieldAccessorTable;
 
   public static com.google.protobuf.Descriptors.FileDescriptor
       getDescriptor() {
@@ -58,27 +68,33 @@ public final class VgavProto extends com.google.protobuf.GeneratedFile {
       "\n\017vgav/vgav.proto\022\025fusion.rpc.proto.vgav" +
       "\032\021vgav/common.proto\032\033google/protobuf/emp" +
       "ty.proto\032\037google/protobuf/timestamp.prot" +
-      "o\"\"\n\020KillAgentRequest\022\016\n\002id\030\001 \001(\tR\002id\"X\n" +
-      "\rAgentsRequest\022\022\n\004page\030\001 \001(\005R\004page\022\033\n\tpa" +
-      "ge_size\030\002 \001(\005R\010pageSize\022\026\n\006search\030\003 \001(\tR" +
-      "\006search\"\204\001\n\016AgentsResponse\0224\n\006agents\030\001 \003" +
-      "(\0132\034.fusion.rpc.proto.vgav.AgentR\006agents" +
-      "\022<\n\tpage_info\030\002 \001(\0132\037.fusion.rpc.proto.v" +
-      "gav.PageInfoR\010pageInfo\"\233\001\n\005Agent\022\016\n\002id\030\001" +
-      " \001(\tR\002id\022\026\n\006remark\030\002 \001(\tR\006remark\022\016\n\002ip\030\004" +
-      " \001(\tR\002ip\022\035\n\nis_connect\030\005 \001(\010R\tisConnect\022" +
-      ";\n\013online_time\030\003 \001(\0132\032.google.protobuf.T" +
-      "imestampR\nonlineTime2\266\001\n\013VGAVService\022W\n\006" +
-      "Agents\022$.fusion.rpc.proto.vgav.AgentsReq" +
-      "uest\032%.fusion.rpc.proto.vgav.AgentsRespo" +
-      "nse\"\000\022N\n\tKillAgent\022\'.fusion.rpc.proto.vg" +
-      "av.KillAgentRequest\032\026.google.protobuf.Em" +
-      "pty\"\000B\320\001\n\031com.fusion.rpc.proto.vgavB\tVga" +
-      "vProtoP\001Z0github.com/elecnova/fusion-rpc" +
-      "-grpc/go/vgav;vgav\242\002\004FRPV\252\002\025Fusion.Rpc.P" +
-      "roto.Vgav\312\002\025Fusion\\Rpc\\Proto\\Vgav\342\002!Fusi" +
-      "on\\Rpc\\Proto\\Vgav\\GPBMetadata\352\002\030Fusion::" +
-      "Rpc::Proto::Vgavb\006proto3"
+      "o\"\031\n\027WatchAgentEventsRequest\"\"\n\020KillAgen" +
+      "tRequest\022\016\n\002id\030\001 \001(\tR\002id\"X\n\rAgentsReques" +
+      "t\022\022\n\004page\030\001 \001(\005R\004page\022\033\n\tpage_size\030\002 \001(\005" +
+      "R\010pageSize\022\026\n\006search\030\003 \001(\tR\006search\"\204\001\n\016A" +
+      "gentsResponse\0224\n\006agents\030\001 \003(\0132\034.fusion.r" +
+      "pc.proto.vgav.AgentR\006agents\022<\n\tpage_info" +
+      "\030\002 \001(\0132\037.fusion.rpc.proto.vgav.PageInfoR" +
+      "\010pageInfo\"\233\001\n\005Agent\022\016\n\002id\030\001 \001(\tR\002id\022\026\n\006r" +
+      "emark\030\002 \001(\tR\006remark\022\016\n\002ip\030\004 \001(\tR\002ip\022\035\n\ni" +
+      "s_connect\030\005 \001(\010R\tisConnect\022;\n\013online_tim" +
+      "e\030\003 \001(\0132\032.google.protobuf.TimestampR\nonl" +
+      "ineTime\"R\n\nAgentEvent\022\020\n\003opt\030\001 \001(\tR\003opt\022" +
+      "2\n\005agent\030\002 \001(\0132\034.fusion.rpc.proto.vgav.A" +
+      "gentR\005agent2\241\002\n\013VGAVService\022W\n\006Agents\022$." +
+      "fusion.rpc.proto.vgav.AgentsRequest\032%.fu" +
+      "sion.rpc.proto.vgav.AgentsResponse\"\000\022N\n\t" +
+      "KillAgent\022\'.fusion.rpc.proto.vgav.KillAg" +
+      "entRequest\032\026.google.protobuf.Empty\"\000\022i\n\020" +
+      "WatchAgentEvents\022..fusion.rpc.proto.vgav" +
+      ".WatchAgentEventsRequest\032!.fusion.rpc.pr" +
+      "oto.vgav.AgentEvent\"\0000\001B\320\001\n\031com.fusion.r" +
+      "pc.proto.vgavB\tVgavProtoP\001Z0github.com/e" +
+      "lecnova/fusion-rpc-grpc/go/vgav;vgav\242\002\004F" +
+      "RPV\252\002\025Fusion.Rpc.Proto.Vgav\312\002\025Fusion\\Rpc" +
+      "\\Proto\\Vgav\342\002!Fusion\\Rpc\\Proto\\Vgav\\GPBM" +
+      "etadata\352\002\030Fusion::Rpc::Proto::Vgavb\006prot" +
+      "o3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -87,30 +103,42 @@ public final class VgavProto extends com.google.protobuf.GeneratedFile {
           com.google.protobuf.EmptyProto.getDescriptor(),
           com.google.protobuf.TimestampProto.getDescriptor(),
         });
-    internal_static_fusion_rpc_proto_vgav_KillAgentRequest_descriptor =
+    internal_static_fusion_rpc_proto_vgav_WatchAgentEventsRequest_descriptor =
       getDescriptor().getMessageType(0);
+    internal_static_fusion_rpc_proto_vgav_WatchAgentEventsRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_fusion_rpc_proto_vgav_WatchAgentEventsRequest_descriptor,
+        new java.lang.String[] { });
+    internal_static_fusion_rpc_proto_vgav_KillAgentRequest_descriptor =
+      getDescriptor().getMessageType(1);
     internal_static_fusion_rpc_proto_vgav_KillAgentRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_fusion_rpc_proto_vgav_KillAgentRequest_descriptor,
         new java.lang.String[] { "Id", });
     internal_static_fusion_rpc_proto_vgav_AgentsRequest_descriptor =
-      getDescriptor().getMessageType(1);
+      getDescriptor().getMessageType(2);
     internal_static_fusion_rpc_proto_vgav_AgentsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_fusion_rpc_proto_vgav_AgentsRequest_descriptor,
         new java.lang.String[] { "Page", "PageSize", "Search", });
     internal_static_fusion_rpc_proto_vgav_AgentsResponse_descriptor =
-      getDescriptor().getMessageType(2);
+      getDescriptor().getMessageType(3);
     internal_static_fusion_rpc_proto_vgav_AgentsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_fusion_rpc_proto_vgav_AgentsResponse_descriptor,
         new java.lang.String[] { "Agents", "PageInfo", });
     internal_static_fusion_rpc_proto_vgav_Agent_descriptor =
-      getDescriptor().getMessageType(3);
+      getDescriptor().getMessageType(4);
     internal_static_fusion_rpc_proto_vgav_Agent_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_fusion_rpc_proto_vgav_Agent_descriptor,
         new java.lang.String[] { "Id", "Remark", "Ip", "IsConnect", "OnlineTime", });
+    internal_static_fusion_rpc_proto_vgav_AgentEvent_descriptor =
+      getDescriptor().getMessageType(5);
+    internal_static_fusion_rpc_proto_vgav_AgentEvent_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_fusion_rpc_proto_vgav_AgentEvent_descriptor,
+        new java.lang.String[] { "Opt", "Agent", });
     descriptor.resolveAllFeaturesImmutable();
     com.fusion.rpc.proto.vgav.CommonProto.getDescriptor();
     com.google.protobuf.EmptyProto.getDescriptor();

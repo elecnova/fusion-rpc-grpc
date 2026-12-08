@@ -14,7 +14,20 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file vgav/vgav.proto.
  */
 export const file_vgav_vgav: GenFile = /*@__PURE__*/
-  fileDesc("Cg92Z2F2L3ZnYXYucHJvdG8SFWZ1c2lvbi5ycGMucHJvdG8udmdhdiIeChBLaWxsQWdlbnRSZXF1ZXN0EgoKAmlkGAEgASgJIkAKDUFnZW50c1JlcXVlc3QSDAoEcGFnZRgBIAEoBRIRCglwYWdlX3NpemUYAiABKAUSDgoGc2VhcmNoGAMgASgJInIKDkFnZW50c1Jlc3BvbnNlEiwKBmFnZW50cxgBIAMoCzIcLmZ1c2lvbi5ycGMucHJvdG8udmdhdi5BZ2VudBIyCglwYWdlX2luZm8YAiABKAsyHy5mdXNpb24ucnBjLnByb3RvLnZnYXYuUGFnZUluZm8idAoFQWdlbnQSCgoCaWQYASABKAkSDgoGcmVtYXJrGAIgASgJEgoKAmlwGAQgASgJEhIKCmlzX2Nvbm5lY3QYBSABKAgSLwoLb25saW5lX3RpbWUYAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wMrYBCgtWR0FWU2VydmljZRJXCgZBZ2VudHMSJC5mdXNpb24ucnBjLnByb3RvLnZnYXYuQWdlbnRzUmVxdWVzdBolLmZ1c2lvbi5ycGMucHJvdG8udmdhdi5BZ2VudHNSZXNwb25zZSIAEk4KCUtpbGxBZ2VudBInLmZ1c2lvbi5ycGMucHJvdG8udmdhdi5LaWxsQWdlbnRSZXF1ZXN0GhYuZ29vZ2xlLnByb3RvYnVmLkVtcHR5IgBC0AEKGWNvbS5mdXNpb24ucnBjLnByb3RvLnZnYXZCCVZnYXZQcm90b1ABWjBnaXRodWIuY29tL2VsZWNub3ZhL2Z1c2lvbi1ycGMtZ3JwYy9nby92Z2F2O3ZnYXaiAgRGUlBWqgIVRnVzaW9uLlJwYy5Qcm90by5WZ2F2ygIVRnVzaW9uXFJwY1xQcm90b1xWZ2F24gIhRnVzaW9uXFJwY1xQcm90b1xWZ2F2XEdQQk1ldGFkYXRh6gIYRnVzaW9uOjpScGM6OlByb3RvOjpWZ2F2YgZwcm90bzM", [file_vgav_common, file_google_protobuf_empty, file_google_protobuf_timestamp]);
+  fileDesc("Cg92Z2F2L3ZnYXYucHJvdG8SFWZ1c2lvbi5ycGMucHJvdG8udmdhdiIZChdXYXRjaEFnZW50RXZlbnRzUmVxdWVzdCIeChBLaWxsQWdlbnRSZXF1ZXN0EgoKAmlkGAEgASgJIkAKDUFnZW50c1JlcXVlc3QSDAoEcGFnZRgBIAEoBRIRCglwYWdlX3NpemUYAiABKAUSDgoGc2VhcmNoGAMgASgJInIKDkFnZW50c1Jlc3BvbnNlEiwKBmFnZW50cxgBIAMoCzIcLmZ1c2lvbi5ycGMucHJvdG8udmdhdi5BZ2VudBIyCglwYWdlX2luZm8YAiABKAsyHy5mdXNpb24ucnBjLnByb3RvLnZnYXYuUGFnZUluZm8idAoFQWdlbnQSCgoCaWQYASABKAkSDgoGcmVtYXJrGAIgASgJEgoKAmlwGAQgASgJEhIKCmlzX2Nvbm5lY3QYBSABKAgSLwoLb25saW5lX3RpbWUYAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wIkYKCkFnZW50RXZlbnQSCwoDb3B0GAEgASgJEisKBWFnZW50GAIgASgLMhwuZnVzaW9uLnJwYy5wcm90by52Z2F2LkFnZW50MqECCgtWR0FWU2VydmljZRJXCgZBZ2VudHMSJC5mdXNpb24ucnBjLnByb3RvLnZnYXYuQWdlbnRzUmVxdWVzdBolLmZ1c2lvbi5ycGMucHJvdG8udmdhdi5BZ2VudHNSZXNwb25zZSIAEk4KCUtpbGxBZ2VudBInLmZ1c2lvbi5ycGMucHJvdG8udmdhdi5LaWxsQWdlbnRSZXF1ZXN0GhYuZ29vZ2xlLnByb3RvYnVmLkVtcHR5IgASaQoQV2F0Y2hBZ2VudEV2ZW50cxIuLmZ1c2lvbi5ycGMucHJvdG8udmdhdi5XYXRjaEFnZW50RXZlbnRzUmVxdWVzdBohLmZ1c2lvbi5ycGMucHJvdG8udmdhdi5BZ2VudEV2ZW50IgAwAULQAQoZY29tLmZ1c2lvbi5ycGMucHJvdG8udmdhdkIJVmdhdlByb3RvUAFaMGdpdGh1Yi5jb20vZWxlY25vdmEvZnVzaW9uLXJwYy1ncnBjL2dvL3ZnYXY7dmdhdqICBEZSUFaqAhVGdXNpb24uUnBjLlByb3RvLlZnYXbKAhVGdXNpb25cUnBjXFByb3RvXFZnYXbiAiFGdXNpb25cUnBjXFByb3RvXFZnYXZcR1BCTWV0YWRhdGHqAhhGdXNpb246OlJwYzo6UHJvdG86OlZnYXZiBnByb3RvMw", [file_vgav_common, file_google_protobuf_empty, file_google_protobuf_timestamp]);
+
+/**
+ * @generated from message fusion.rpc.proto.vgav.WatchAgentEventsRequest
+ */
+export type WatchAgentEventsRequest = Message<"fusion.rpc.proto.vgav.WatchAgentEventsRequest"> & {
+};
+
+/**
+ * Describes the message fusion.rpc.proto.vgav.WatchAgentEventsRequest.
+ * Use `create(WatchAgentEventsRequestSchema)` to create a new message.
+ */
+export const WatchAgentEventsRequestSchema: GenMessage<WatchAgentEventsRequest> = /*@__PURE__*/
+  messageDesc(file_vgav_vgav, 0);
 
 /**
  * @generated from message fusion.rpc.proto.vgav.KillAgentRequest
@@ -31,7 +44,7 @@ export type KillAgentRequest = Message<"fusion.rpc.proto.vgav.KillAgentRequest">
  * Use `create(KillAgentRequestSchema)` to create a new message.
  */
 export const KillAgentRequestSchema: GenMessage<KillAgentRequest> = /*@__PURE__*/
-  messageDesc(file_vgav_vgav, 0);
+  messageDesc(file_vgav_vgav, 1);
 
 /**
  * 请求
@@ -60,7 +73,7 @@ export type AgentsRequest = Message<"fusion.rpc.proto.vgav.AgentsRequest"> & {
  * Use `create(AgentsRequestSchema)` to create a new message.
  */
 export const AgentsRequestSchema: GenMessage<AgentsRequest> = /*@__PURE__*/
-  messageDesc(file_vgav_vgav, 1);
+  messageDesc(file_vgav_vgav, 2);
 
 /**
  * @generated from message fusion.rpc.proto.vgav.AgentsResponse
@@ -82,7 +95,7 @@ export type AgentsResponse = Message<"fusion.rpc.proto.vgav.AgentsResponse"> & {
  * Use `create(AgentsResponseSchema)` to create a new message.
  */
 export const AgentsResponseSchema: GenMessage<AgentsResponse> = /*@__PURE__*/
-  messageDesc(file_vgav_vgav, 2);
+  messageDesc(file_vgav_vgav, 3);
 
 /**
  * @generated from message fusion.rpc.proto.vgav.Agent
@@ -129,7 +142,31 @@ export type Agent = Message<"fusion.rpc.proto.vgav.Agent"> & {
  * Use `create(AgentSchema)` to create a new message.
  */
 export const AgentSchema: GenMessage<Agent> = /*@__PURE__*/
-  messageDesc(file_vgav_vgav, 3);
+  messageDesc(file_vgav_vgav, 4);
+
+/**
+ * @generated from message fusion.rpc.proto.vgav.AgentEvent
+ */
+export type AgentEvent = Message<"fusion.rpc.proto.vgav.AgentEvent"> & {
+  /**
+   * 操作 online / offline
+   *
+   * @generated from field: string opt = 1;
+   */
+  opt: string;
+
+  /**
+   * @generated from field: fusion.rpc.proto.vgav.Agent agent = 2;
+   */
+  agent?: Agent | undefined;
+};
+
+/**
+ * Describes the message fusion.rpc.proto.vgav.AgentEvent.
+ * Use `create(AgentEventSchema)` to create a new message.
+ */
+export const AgentEventSchema: GenMessage<AgentEvent> = /*@__PURE__*/
+  messageDesc(file_vgav_vgav, 5);
 
 /**
  * @generated from service fusion.rpc.proto.vgav.VGAVService
@@ -150,6 +187,14 @@ export const VGAVService: GenService<{
     methodKind: "unary";
     input: typeof KillAgentRequestSchema;
     output: typeof EmptySchema;
+  },
+  /**
+   * @generated from rpc fusion.rpc.proto.vgav.VGAVService.WatchAgentEvents
+   */
+  watchAgentEvents: {
+    methodKind: "server_streaming";
+    input: typeof WatchAgentEventsRequestSchema;
+    output: typeof AgentEventSchema;
   },
 }> = /*@__PURE__*/
   serviceDesc(file_vgav_vgav, 0);

@@ -21,6 +21,7 @@
 #include "google/protobuf/io/coded_stream.h"
 #include "google/protobuf/arena.h"
 #include "google/protobuf/arenastring.h"
+#include "google/protobuf/generated_message_bases.h"
 #include "google/protobuf/generated_message_tctable_decl.h"
 #include "google/protobuf/generated_message_util.h"
 #include "google/protobuf/metadata_lite.h"
@@ -59,6 +60,14 @@ extern const ::google::protobuf::internal::ClassDataFull Agent_class_data_;
 #else
 extern const AgentGlobalsTypeInternal Agent_globals_;
 #endif  // PROTOBUF_MESSAGE_GLOBALS
+class AgentEvent;
+struct AgentEventGlobalsTypeInternal;
+#ifndef PROTOBUF_MESSAGE_GLOBALS
+extern AgentEventGlobalsTypeInternal AgentEvent_globals_;
+extern const ::google::protobuf::internal::ClassDataFull AgentEvent_class_data_;
+#else
+extern const AgentEventGlobalsTypeInternal AgentEvent_globals_;
+#endif  // PROTOBUF_MESSAGE_GLOBALS
 class AgentsRequest;
 struct AgentsRequestGlobalsTypeInternal;
 #ifndef PROTOBUF_MESSAGE_GLOBALS
@@ -83,6 +92,14 @@ extern const ::google::protobuf::internal::ClassDataFull KillAgentRequest_class_
 #else
 extern const KillAgentRequestGlobalsTypeInternal KillAgentRequest_globals_;
 #endif  // PROTOBUF_MESSAGE_GLOBALS
+class WatchAgentEventsRequest;
+struct WatchAgentEventsRequestGlobalsTypeInternal;
+#ifndef PROTOBUF_MESSAGE_GLOBALS
+extern WatchAgentEventsRequestGlobalsTypeInternal WatchAgentEventsRequest_globals_;
+extern const ::google::protobuf::internal::ClassDataFull WatchAgentEventsRequest_class_data_;
+#else
+extern const WatchAgentEventsRequestGlobalsTypeInternal WatchAgentEventsRequest_globals_;
+#endif  // PROTOBUF_MESSAGE_GLOBALS
 }  // namespace vgav
 }  // namespace proto
 }  // namespace rpc
@@ -100,6 +117,144 @@ namespace vgav {
 // ===================================================================
 
 
+// -------------------------------------------------------------------
+
+class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED WatchAgentEventsRequest final : public ::google::protobuf::internal::ZeroFieldsBase
+/* @@protoc_insertion_point(class_definition:fusion.rpc.proto.vgav.WatchAgentEventsRequest) */ {
+  using Super_ = ::google::protobuf::internal::ZeroFieldsBase;
+
+ public:
+  inline WatchAgentEventsRequest() : WatchAgentEventsRequest(nullptr) {}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(WatchAgentEventsRequest* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(WatchAgentEventsRequest));
+  }
+#endif
+
+  template <typename = void>
+  explicit constexpr WatchAgentEventsRequest(::google::protobuf::internal::ConstantInitialized,
+                           const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+                               class_data);
+
+  inline WatchAgentEventsRequest(const WatchAgentEventsRequest& from) : WatchAgentEventsRequest(nullptr, from) {}
+  inline WatchAgentEventsRequest(WatchAgentEventsRequest&& from) noexcept : WatchAgentEventsRequest(nullptr, ::std::move(from)) {}
+  inline WatchAgentEventsRequest& operator=(const WatchAgentEventsRequest& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline WatchAgentEventsRequest& operator=(WatchAgentEventsRequest&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  [[nodiscard]] inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  [[nodiscard]] inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL
+  mutable_unknown_fields() ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  [[nodiscard]] static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  [[nodiscard]] static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL
+  GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  [[nodiscard]] static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  [[nodiscard]] static const WatchAgentEventsRequest& default_instance() {
+    return *::google::protobuf::internal::MessageGlobalsBase::ToDefaultInstance<WatchAgentEventsRequest>(&WatchAgentEventsRequest_globals_);
+  }
+  static constexpr int kIndexInFileMessages = 0;
+  friend void swap(WatchAgentEventsRequest& a, WatchAgentEventsRequest& b) { a.Swap(&b); }
+  inline void Swap(WatchAgentEventsRequest* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(WatchAgentEventsRequest* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  [[nodiscard]] WatchAgentEventsRequest* PROTOBUF_NONNULL
+  New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return Super_::DefaultConstruct<WatchAgentEventsRequest>(arena);
+  }
+  using Super_::CopyFrom;
+  inline void CopyFrom(const WatchAgentEventsRequest& from) { Super_::CopyImpl(*this, from); }
+  using Super_::MergeFrom;
+  void MergeFrom(const WatchAgentEventsRequest& from) { Super_::MergeImpl(*this, from); }
+
+  public:
+  [[nodiscard]] bool IsInitialized() const {
+    return true;
+  }
+ private:
+  static ::absl::string_view FullMessageName() { return "fusion.rpc.proto.vgav.WatchAgentEventsRequest"; }
+
+  explicit WatchAgentEventsRequest(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  WatchAgentEventsRequest(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const WatchAgentEventsRequest& from);
+  WatchAgentEventsRequest(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, WatchAgentEventsRequest&& from) noexcept
+      : WatchAgentEventsRequest(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_(
+      const MessageLite& prototype,
+      const ::google::protobuf::internal::TcParseTableBase* PROTOBUF_NULLABLE tc_table = nullptr);
+
+  [[nodiscard]] ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  // @@protoc_insertion_point(class_scope:fusion.rpc.proto.vgav.WatchAgentEventsRequest)
+ private:
+  class _Internal;
+  using ParseTableT_ =
+      ::google::protobuf::internal::TcParseTable<0, 0,
+                          0, 0,
+                          2>;
+  static constexpr ParseTableT_ InternalGenerateParseTable_(
+      const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL class_data);
+  friend class ::google::protobuf::internal::TcParser;
+  #ifndef PROTOBUF_MESSAGE_GLOBALS
+  static const ParseTableT_ _table_;
+  #endif
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  friend ::google::protobuf::internal::PrivateAccess;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  friend struct ::TableStruct_vgav_2fvgav_2eproto;
+};
 // -------------------------------------------------------------------
 
 class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED KillAgentRequest final : public ::google::protobuf::Message
@@ -160,7 +315,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED KillAgentRequest final : public ::g
   [[nodiscard]] static const KillAgentRequest& default_instance() {
     return *::google::protobuf::internal::MessageGlobalsBase::ToDefaultInstance<KillAgentRequest>(&KillAgentRequest_globals_);
   }
-  static constexpr int kIndexInFileMessages = 0;
+  static constexpr int kIndexInFileMessages = 1;
   friend void swap(KillAgentRequest& a, KillAgentRequest& b) { a.Swap(&b); }
   inline void Swap(KillAgentRequest* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -366,7 +521,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED AgentsRequest final : public ::goog
   [[nodiscard]] static const AgentsRequest& default_instance() {
     return *::google::protobuf::internal::MessageGlobalsBase::ToDefaultInstance<AgentsRequest>(&AgentsRequest_globals_);
   }
-  static constexpr int kIndexInFileMessages = 1;
+  static constexpr int kIndexInFileMessages = 2;
   friend void swap(AgentsRequest& a, AgentsRequest& b) { a.Swap(&b); }
   inline void Swap(AgentsRequest* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -596,7 +751,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED Agent final : public ::google::prot
   [[nodiscard]] static const Agent& default_instance() {
     return *::google::protobuf::internal::MessageGlobalsBase::ToDefaultInstance<Agent>(&Agent_globals_);
   }
-  static constexpr int kIndexInFileMessages = 3;
+  static constexpr int kIndexInFileMessages = 4;
   friend void swap(Agent& a, Agent& b) { a.Swap(&b); }
   inline void Swap(Agent* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -865,7 +1020,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED AgentsResponse final : public ::goo
   [[nodiscard]] static const AgentsResponse& default_instance() {
     return *::google::protobuf::internal::MessageGlobalsBase::ToDefaultInstance<AgentsResponse>(&AgentsResponse_globals_);
   }
-  static constexpr int kIndexInFileMessages = 2;
+  static constexpr int kIndexInFileMessages = 3;
   friend void swap(AgentsResponse& a, AgentsResponse& b) { a.Swap(&b); }
   inline void Swap(AgentsResponse* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -1033,6 +1188,229 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED AgentsResponse final : public ::goo
   union { Impl_ _impl_; };
   friend struct ::TableStruct_vgav_2fvgav_2eproto;
 };
+// -------------------------------------------------------------------
+
+class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED AgentEvent final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:fusion.rpc.proto.vgav.AgentEvent) */ {
+  using Super_ = ::google::protobuf::Message;
+
+ public:
+  inline AgentEvent() : AgentEvent(nullptr) {}
+  ~AgentEvent() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(AgentEvent* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(AgentEvent));
+  }
+#endif
+
+  template <typename = void>
+  explicit constexpr AgentEvent(::google::protobuf::internal::ConstantInitialized,
+                           const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+                               class_data);
+
+  inline AgentEvent(const AgentEvent& from) : AgentEvent(nullptr, from) {}
+  inline AgentEvent(AgentEvent&& from) noexcept : AgentEvent(nullptr, ::std::move(from)) {}
+  inline AgentEvent& operator=(const AgentEvent& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline AgentEvent& operator=(AgentEvent&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  [[nodiscard]] inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  [[nodiscard]] inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL
+  mutable_unknown_fields() ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  [[nodiscard]] static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  [[nodiscard]] static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL
+  GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  [[nodiscard]] static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  [[nodiscard]] static const AgentEvent& default_instance() {
+    return *::google::protobuf::internal::MessageGlobalsBase::ToDefaultInstance<AgentEvent>(&AgentEvent_globals_);
+  }
+  static constexpr int kIndexInFileMessages = 5;
+  friend void swap(AgentEvent& a, AgentEvent& b) { a.Swap(&b); }
+  inline void Swap(AgentEvent* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(AgentEvent* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  [[nodiscard]] AgentEvent* PROTOBUF_NONNULL
+  New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return Super_::DefaultConstruct<AgentEvent>(arena);
+  }
+  using Super_::CopyFrom;
+  void CopyFrom(const AgentEvent& from);
+  using Super_::MergeFrom;
+  void MergeFrom(const AgentEvent& from) { AgentEvent::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  [[nodiscard]] bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  [[nodiscard]] static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  [[nodiscard]] static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  [[nodiscard]] ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  [[nodiscard]] ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  [[nodiscard]] ::size_t ByteSizeLong() const final;
+  [[nodiscard]] ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  [[nodiscard]] int GetCachedSize() const {
+    return _impl_._cached_size_.Get();
+  }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(AgentEvent* PROTOBUF_NONNULL other);
+ private:
+  static ::absl::string_view FullMessageName() { return "fusion.rpc.proto.vgav.AgentEvent"; }
+
+  explicit AgentEvent(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  AgentEvent(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const AgentEvent& from);
+  AgentEvent(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, AgentEvent&& from) noexcept
+      : AgentEvent(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_(
+      const MessageLite& prototype,
+      const ::google::protobuf::internal::TcParseTableBase* PROTOBUF_NULLABLE tc_table = nullptr);
+
+  [[nodiscard]] ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kOptFieldNumber = 1,
+    kAgentFieldNumber = 2,
+  };
+  // string opt = 1 [json_name = "opt"];
+  void clear_opt() ;
+  [[nodiscard]] const ::std::string& opt() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_opt(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_opt();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_opt();
+  void set_allocated_opt(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_opt() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_opt(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_opt();
+
+  public:
+  // .fusion.rpc.proto.vgav.Agent agent = 2 [json_name = "agent"];
+  [[nodiscard]] bool has_agent() const;
+  void clear_agent() ;
+  [[nodiscard]] const ::fusion::rpc::proto::vgav::Agent& agent() const;
+  [[nodiscard]] ::fusion::rpc::proto::vgav::Agent* PROTOBUF_NULLABLE release_agent();
+  ::fusion::rpc::proto::vgav::Agent* PROTOBUF_NONNULL mutable_agent();
+  void set_allocated_agent(::fusion::rpc::proto::vgav::Agent* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_agent(::fusion::rpc::proto::vgav::Agent* PROTOBUF_NULLABLE value);
+  ::fusion::rpc::proto::vgav::Agent* PROTOBUF_NULLABLE unsafe_arena_release_agent();
+
+  private:
+  const ::fusion::rpc::proto::vgav::Agent& _internal_agent() const;
+  ::fusion::rpc::proto::vgav::Agent* PROTOBUF_NONNULL _internal_mutable_agent();
+
+  public:
+  // @@protoc_insertion_point(class_scope:fusion.rpc.proto.vgav.AgentEvent)
+ private:
+  class _Internal;
+  using ParseTableT_ =
+      ::google::protobuf::internal::TcParseTable<1, 2,
+                          1, 44,
+                          2>;
+  static constexpr ParseTableT_ InternalGenerateParseTable_(
+      const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL class_data);
+  friend class ::google::protobuf::internal::TcParser;
+  #ifndef PROTOBUF_MESSAGE_GLOBALS
+  static const ParseTableT_ _table_;
+  #endif
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  friend ::google::protobuf::internal::PrivateAccess;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::InternalVisibility visibility,
+                                    ::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const AgentEvent& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::google::protobuf::internal::ArenaStringPtr opt_;
+    ::fusion::rpc::proto::vgav::Agent* PROTOBUF_NULLABLE agent_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_vgav_2fvgav_2eproto;
+};
 
 // ===================================================================
 
@@ -1046,6 +1424,10 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED AgentsResponse final : public ::goo
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wstrict-aliasing"
 #endif  // __GNUC__
+// -------------------------------------------------------------------
+
+// WatchAgentEventsRequest
+
 // -------------------------------------------------------------------
 
 // KillAgentRequest
@@ -1693,6 +2075,172 @@ inline void Agent::set_allocated_online_time(::google::protobuf::Timestamp* PROT
 
   _impl_.online_time_ = reinterpret_cast<::google::protobuf::Timestamp*>(value);
   // @@protoc_insertion_point(field_set_allocated:fusion.rpc.proto.vgav.Agent.online_time)
+}
+
+// -------------------------------------------------------------------
+
+// AgentEvent
+
+// string opt = 1 [json_name = "opt"];
+inline void AgentEvent::clear_opt() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.opt_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+}
+inline const ::std::string& AgentEvent::opt() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:fusion.rpc.proto.vgav.AgentEvent.opt)
+  return _internal_opt();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void AgentEvent::set_opt(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  _impl_.opt_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:fusion.rpc.proto.vgav.AgentEvent.opt)
+}
+inline ::std::string* PROTOBUF_NONNULL AgentEvent::mutable_opt()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ::std::string* _s = _internal_mutable_opt();
+  // @@protoc_insertion_point(field_mutable:fusion.rpc.proto.vgav.AgentEvent.opt)
+  return _s;
+}
+inline const ::std::string& AgentEvent::_internal_opt() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.opt_.Get();
+}
+inline void AgentEvent::_internal_set_opt(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.opt_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL AgentEvent::_internal_mutable_opt() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.opt_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE AgentEvent::release_opt() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:fusion.rpc.proto.vgav.AgentEvent.opt)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000001U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  auto* released = _impl_.opt_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.opt_.Set("", GetArena());
+  }
+  return released;
+}
+inline void AgentEvent::set_allocated_opt(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  }
+  _impl_.opt_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.opt_.IsDefault()) {
+    _impl_.opt_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:fusion.rpc.proto.vgav.AgentEvent.opt)
+}
+
+// .fusion.rpc.proto.vgav.Agent agent = 2 [json_name = "agent"];
+inline bool AgentEvent::has_agent() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000002U);
+  PROTOBUF_ASSUME(!value || _impl_.agent_ != nullptr);
+  return value;
+}
+inline void AgentEvent::clear_agent() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.agent_ != nullptr) _impl_.agent_->Clear();
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+}
+inline const ::fusion::rpc::proto::vgav::Agent& AgentEvent::_internal_agent() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::fusion::rpc::proto::vgav::Agent* p = _impl_.agent_;
+  return p != nullptr ? *p : *::google::protobuf::internal::MessageGlobalsBase::ToDefaultInstance<::fusion::rpc::proto::vgav::Agent>(&::fusion::rpc::proto::vgav::Agent_globals_);
+}
+inline const ::fusion::rpc::proto::vgav::Agent& AgentEvent::agent() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:fusion.rpc.proto.vgav.AgentEvent.agent)
+  return _internal_agent();
+}
+inline void AgentEvent::unsafe_arena_set_allocated_agent(
+    ::fusion::rpc::proto::vgav::Agent* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.agent_);
+  }
+  _impl_.agent_ = reinterpret_cast<::fusion::rpc::proto::vgav::Agent*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:fusion.rpc.proto.vgav.AgentEvent.agent)
+}
+inline ::fusion::rpc::proto::vgav::Agent* PROTOBUF_NULLABLE AgentEvent::release_agent() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ::fusion::rpc::proto::vgav::Agent* released = _impl_.agent_;
+  _impl_.agent_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::fusion::rpc::proto::vgav::Agent* PROTOBUF_NULLABLE AgentEvent::unsafe_arena_release_agent() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:fusion.rpc.proto.vgav.AgentEvent.agent)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ::fusion::rpc::proto::vgav::Agent* temp = _impl_.agent_;
+  _impl_.agent_ = nullptr;
+  return temp;
+}
+inline ::fusion::rpc::proto::vgav::Agent* PROTOBUF_NONNULL AgentEvent::_internal_mutable_agent() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.agent_ == nullptr) {
+    auto* p = Super_::DefaultConstruct<::fusion::rpc::proto::vgav::Agent>(GetArena());
+    _impl_.agent_ = reinterpret_cast<::fusion::rpc::proto::vgav::Agent*>(p);
+  }
+  return _impl_.agent_;
+}
+inline ::fusion::rpc::proto::vgav::Agent* PROTOBUF_NONNULL AgentEvent::mutable_agent()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ::fusion::rpc::proto::vgav::Agent* _msg = _internal_mutable_agent();
+  // @@protoc_insertion_point(field_mutable:fusion.rpc.proto.vgav.AgentEvent.agent)
+  return _msg;
+}
+inline void AgentEvent::set_allocated_agent(::fusion::rpc::proto::vgav::Agent* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.agent_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = value->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  }
+
+  _impl_.agent_ = reinterpret_cast<::fusion::rpc::proto::vgav::Agent*>(value);
+  // @@protoc_insertion_point(field_set_allocated:fusion.rpc.proto.vgav.AgentEvent.agent)
 }
 
 #ifdef __GNUC__

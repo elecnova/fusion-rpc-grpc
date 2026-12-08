@@ -29,6 +29,10 @@ const (
 	NPServiceClientsProcedure = "/fusion.rpc.proto.vgav.NPService/Clients"
 	// NPServiceAddClientProcedure is the procedure name of the NPService's AddClient RPC.
 	NPServiceAddClientProcedure = "/fusion.rpc.proto.vgav.NPService/AddClient"
+	// NPServiceUpdateClientProcedure is the procedure name of the NPService's UpdateClient RPC.
+	NPServiceUpdateClientProcedure = "/fusion.rpc.proto.vgav.NPService/UpdateClient"
+	// NPServiceDeleteClientProcedure is the procedure name of the NPService's DeleteClient RPC.
+	NPServiceDeleteClientProcedure = "/fusion.rpc.proto.vgav.NPService/DeleteClient"
 	// NPServiceTunnelsProcedure is the procedure name of the NPService's Tunnels RPC.
 	NPServiceTunnelsProcedure = "/fusion.rpc.proto.vgav.NPService/Tunnels"
 	// NPServiceDelTunnelProcedure is the procedure name of the NPService's DelTunnel RPC.
@@ -48,6 +52,20 @@ var (
 			StreamType: connect.StreamTypeUnary,
 			Schema:     vgav.File_vgav_nps_proto.Services().ByName("NPService").Methods().ByName("AddClient"),
 			Procedure:  NPServiceAddClientProcedure,
+		}
+	})
+	nPServiceUpdateClientSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     vgav.File_vgav_nps_proto.Services().ByName("NPService").Methods().ByName("UpdateClient"),
+			Procedure:  NPServiceUpdateClientProcedure,
+		}
+	})
+	nPServiceDeleteClientSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     vgav.File_vgav_nps_proto.Services().ByName("NPService").Methods().ByName("DeleteClient"),
+			Procedure:  NPServiceDeleteClientProcedure,
 		}
 	})
 	nPServiceTunnelsSpec = sync.OnceValue(func() connect.Spec {
@@ -70,6 +88,8 @@ var (
 type NPServiceClient interface {
 	Clients(context.Context, *vgav.NPSClientsRequest) (*vgav.NPSClientsResponse, error)
 	AddClient(context.Context, *vgav.AddNPSClientRequest) (*emptypb.Empty, error)
+	UpdateClient(context.Context, *vgav.UpdateNPSClientRequest) (*emptypb.Empty, error)
+	DeleteClient(context.Context, *vgav.DeleteNPSClientRequest) (*emptypb.Empty, error)
 	Tunnels(context.Context, *vgav.NPSTunnelsRequest) (*vgav.NPSTunnelsResponse, error)
 	DelTunnel(context.Context, *vgav.NPSDelTunnelRequest) (*emptypb.Empty, error)
 }
@@ -84,6 +104,8 @@ func NewNPServiceClient(client *connect.Client) NPServiceClient {
 type NPServiceHandler interface {
 	Clients(context.Context, *vgav.NPSClientsRequest) (*vgav.NPSClientsResponse, error)
 	AddClient(context.Context, *vgav.AddNPSClientRequest) (*emptypb.Empty, error)
+	UpdateClient(context.Context, *vgav.UpdateNPSClientRequest) (*emptypb.Empty, error)
+	DeleteClient(context.Context, *vgav.DeleteNPSClientRequest) (*emptypb.Empty, error)
 	Tunnels(context.Context, *vgav.NPSTunnelsRequest) (*vgav.NPSTunnelsResponse, error)
 	DelTunnel(context.Context, *vgav.NPSDelTunnelRequest) (*emptypb.Empty, error)
 }
@@ -95,6 +117,8 @@ func RegisterNPServiceHandler(server *connect.Server, svc NPServiceHandler) {
 	server.Register(
 		connect.Method{Spec: nPServiceClientsSpec(), Handler: adapter.clients},
 		connect.Method{Spec: nPServiceAddClientSpec(), Handler: adapter.addClient},
+		connect.Method{Spec: nPServiceUpdateClientSpec(), Handler: adapter.updateClient},
+		connect.Method{Spec: nPServiceDeleteClientSpec(), Handler: adapter.deleteClient},
 		connect.Method{Spec: nPServiceTunnelsSpec(), Handler: adapter.tunnels},
 		connect.Method{Spec: nPServiceDelTunnelSpec(), Handler: adapter.delTunnel},
 	)
@@ -109,6 +133,14 @@ func (UnimplementedNPServiceHandler) Clients(context.Context, *vgav.NPSClientsRe
 
 func (UnimplementedNPServiceHandler) AddClient(context.Context, *vgav.AddNPSClientRequest) (*emptypb.Empty, error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, "fusion.rpc.proto.vgav.NPService.AddClient is not implemented")
+}
+
+func (UnimplementedNPServiceHandler) UpdateClient(context.Context, *vgav.UpdateNPSClientRequest) (*emptypb.Empty, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "fusion.rpc.proto.vgav.NPService.UpdateClient is not implemented")
+}
+
+func (UnimplementedNPServiceHandler) DeleteClient(context.Context, *vgav.DeleteNPSClientRequest) (*emptypb.Empty, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "fusion.rpc.proto.vgav.NPService.DeleteClient is not implemented")
 }
 
 func (UnimplementedNPServiceHandler) Tunnels(context.Context, *vgav.NPSTunnelsRequest) (*vgav.NPSTunnelsResponse, error) {
@@ -134,6 +166,22 @@ func (c *nPServiceClient) Clients(ctx context.Context, req *vgav.NPSClientsReque
 func (c *nPServiceClient) AddClient(ctx context.Context, req *vgav.AddNPSClientRequest) (*emptypb.Empty, error) {
 	var res emptypb.Empty
 	if err := c.client.CallUnary(ctx, nPServiceAddClientSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *nPServiceClient) UpdateClient(ctx context.Context, req *vgav.UpdateNPSClientRequest) (*emptypb.Empty, error) {
+	var res emptypb.Empty
+	if err := c.client.CallUnary(ctx, nPServiceUpdateClientSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *nPServiceClient) DeleteClient(ctx context.Context, req *vgav.DeleteNPSClientRequest) (*emptypb.Empty, error) {
+	var res emptypb.Empty
+	if err := c.client.CallUnary(ctx, nPServiceDeleteClientSpec(), req, &res); err != nil {
 		return nil, err
 	}
 	return &res, nil
@@ -175,6 +223,30 @@ func (h nPServiceHandler) addClient(ctx context.Context, _ connect.Spec, stream 
 		return err
 	}
 	res, err := h.svc.AddClient(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h nPServiceHandler) updateClient(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req vgav.UpdateNPSClientRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.UpdateClient(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h nPServiceHandler) deleteClient(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req vgav.DeleteNPSClientRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.DeleteClient(ctx, &req)
 	if err != nil {
 		return err
 	}

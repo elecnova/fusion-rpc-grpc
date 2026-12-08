@@ -29,6 +29,8 @@ namespace _fl = ::google::protobuf::internal::field_layout;
 namespace {
 PROTOBUF_CONSTINIT ::google::protobuf::internal::ReflectionData
     file_reflection_data[] = {
+        // ::fusion::rpc::proto::vgav::WatchAgentEventsRequest
+        {&::_pbi::kDescriptorMethods, &::descriptor_table_vgav_2fvgav_2eproto, /* tracker*/ nullptr,},
         // ::fusion::rpc::proto::vgav::KillAgentRequest
         {&::_pbi::kDescriptorMethods, &::descriptor_table_vgav_2fvgav_2eproto, /* tracker*/ nullptr,},
         // ::fusion::rpc::proto::vgav::AgentsRequest
@@ -37,6 +39,8 @@ PROTOBUF_CONSTINIT ::google::protobuf::internal::ReflectionData
         {&::_pbi::kDescriptorMethods, &::descriptor_table_vgav_2fvgav_2eproto, /* tracker*/ nullptr,},
         // ::fusion::rpc::proto::vgav::Agent
         {&::_pbi::kDescriptorMethods, &::descriptor_table_vgav_2fvgav_2eproto, /* tracker*/ nullptr,},
+        // ::fusion::rpc::proto::vgav::AgentEvent
+        {&::_pbi::kDescriptorMethods, &::descriptor_table_vgav_2fvgav_2eproto, /* tracker*/ nullptr,},
 };
 }  // namespace
 #endif
@@ -44,6 +48,130 @@ namespace fusion {
 namespace rpc {
 namespace proto {
 namespace vgav {
+class WatchAgentEventsRequest::_Internal {
+ public:
+};
+
+constexpr WatchAgentEventsRequest::ParseTableT_ WatchAgentEventsRequest::InternalGenerateParseTable_(const ::_pbi::ClassData* class_data) {
+  return ParseTableT_{
+    {
+      PROTOBUF_FIELD_OFFSET(WatchAgentEventsRequest,
+                            _impl_._cached_size_),  // no hasbits
+      0, // no _extensions_
+      0, 0,  // max_field_number, fast_idx_mask
+      offsetof(ParseTableT_, field_lookup_table),
+      4294967295,  // skipmap
+      offsetof(ParseTableT_, field_names),  // no field_entries
+      0,  // num_field_entries
+      0,  // num_aux_entries
+      offsetof(ParseTableT_, field_names),  // no aux_entries
+      class_data,
+      nullptr,  // post_loop_handler
+      ::_pbi::TcParser::MpUnknownFields,  // fallback
+      #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+      ::_pbi::TcParser::GetTable<::fusion::rpc::proto::vgav::WatchAgentEventsRequest>(),  // to_prefetch
+      #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+    }, {{
+      {::_pbi::TcParser::MiniParse, {}},
+    }}, {{
+      65535, 65535
+    }}, // no field_entries, or aux_entries
+    {{
+    }},
+  };
+}
+
+template <typename>
+constexpr WatchAgentEventsRequest::WatchAgentEventsRequest(::_pbi::ConstantInitialized,
+                       const ::_pbi::ClassData* PROTOBUF_NONNULL class_data)
+    : Super_(
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          class_data
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      ) {
+}
+inline void* PROTOBUF_NONNULL WatchAgentEventsRequest::PlacementNew_(
+    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
+  return ::new (mem) WatchAgentEventsRequest(arena);
+}
+constexpr auto WatchAgentEventsRequest::InternalNewImpl_() {
+  return ::google::protobuf::internal::MessageCreator::ZeroInit(sizeof(WatchAgentEventsRequest), alignof(WatchAgentEventsRequest));
+}
+constexpr auto WatchAgentEventsRequest::InternalGenerateClassData_(
+    const MessageLite& prototype,
+    const ::google::protobuf::internal::TcParseTableBase* tc_table) {
+  return ::google::protobuf::internal::ClassDataFull{
+      ::google::protobuf::internal::ClassData{
+          &prototype,
+#ifndef PROTOBUF_MESSAGE_GLOBALS
+          &_table_.header,
+#else
+          tc_table,
+#endif
+          nullptr,  // IsInitialized
+          &WatchAgentEventsRequest::MergeImpl,
+          Super_::GetNewImpl<WatchAgentEventsRequest>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          &WatchAgentEventsRequest::SharedDtor,
+          Super_::GetClearImpl<WatchAgentEventsRequest>(), &WatchAgentEventsRequest::ByteSizeLong,
+              &WatchAgentEventsRequest::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          PROTOBUF_FIELD_OFFSET(WatchAgentEventsRequest, _impl_._cached_size_),
+          false,
+      },
+#ifdef PROTOBUF_MESSAGE_GLOBALS
+      &file_reflection_data[0],
+#else   // !PROTOBUF_MESSAGE_GLOBALS
+      &::_pbi::kDescriptorMethods,
+      &descriptor_table_vgav_2fvgav_2eproto,
+      nullptr,  // tracker
+#endif  // PROTOBUF_MESSAGE_GLOBALS
+  };
+}
+struct WatchAgentEventsRequestGlobalsTypeInternal : ::_pbi::MessageGlobalsBase {
+  constexpr WatchAgentEventsRequestGlobalsTypeInternal()
+      :
+#ifndef PROTOBUF_MESSAGE_GLOBALS
+        _default(::_pbi::ConstantInitialized{},
+                 WatchAgentEventsRequest_class_data_.base())
+#else   // !PROTOBUF_MESSAGE_GLOBALS
+        MessageGlobalsBase(WatchAgentEventsRequest::InternalGenerateClassData_(
+            _default, &WatchAgentEventsRequest_globals_._table.header)),
+        _default(::_pbi::ConstantInitialized{}, GetClassData()),
+        _table(::_pbi::PrivateAccess::GenerateParseTable<WatchAgentEventsRequest>(
+            GetClassData()))
+#endif  // PROTOBUF_MESSAGE_GLOBALS
+  {
+  }
+  ~WatchAgentEventsRequestGlobalsTypeInternal() {}
+  union {
+    alignas(::_pbi::kMaxMessageAlignment) WatchAgentEventsRequest _default;
+  };
+#ifdef PROTOBUF_MESSAGE_GLOBALS
+  decltype(::_pbi::PrivateAccess::GenerateParseTable<WatchAgentEventsRequest>(
+      ::std::declval<const ::_pbi::ClassData*>())) _table;
+#endif
+};
+#ifdef PROTOBUF_MESSAGE_GLOBALS
+static_assert(PROTOBUF_FIELD_OFFSET(WatchAgentEventsRequestGlobalsTypeInternal, _default) ==
+              ::_pbi::MessageGlobalsBase::OffsetToDefault());
+#endif  // PROTOBUF_MESSAGE_GLOBALS
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 PROTOBUF_MESSAGE_GLOBALS_CONST WatchAgentEventsRequestGlobalsTypeInternal WatchAgentEventsRequest_globals_
+        PROTOBUF_MESSAGE_GLOBALS_SECTION(.data.rel.ro);
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+namespace {
+const ::_pbi::ClassData* WatchAgentEventsRequest_get_class_data() {
+#ifdef PROTOBUF_MESSAGE_GLOBALS
+  return WatchAgentEventsRequest_globals_.GetClassData();
+#else
+  return WatchAgentEventsRequest_class_data_.base();
+#endif  // PROTOBUF_MESSAGE_GLOBALS
+}
+}  // namespace
+#endif  // PROTOBUF_CUSTOM_VTABLE
 class KillAgentRequest::_Internal {
  public:
   using HasBits = decltype(::std::declval<KillAgentRequest>()._impl_._has_bits_);
@@ -138,7 +266,7 @@ constexpr auto KillAgentRequest::InternalGenerateClassData_(
           false,
       },
 #ifdef PROTOBUF_MESSAGE_GLOBALS
-      &file_reflection_data[0],
+      &file_reflection_data[1],
 #else   // !PROTOBUF_MESSAGE_GLOBALS
       &::_pbi::kDescriptorMethods,
       &descriptor_table_vgav_2fvgav_2eproto,
@@ -298,7 +426,7 @@ constexpr auto AgentsRequest::InternalGenerateClassData_(
           false,
       },
 #ifdef PROTOBUF_MESSAGE_GLOBALS
-      &file_reflection_data[1],
+      &file_reflection_data[2],
 #else   // !PROTOBUF_MESSAGE_GLOBALS
       &::_pbi::kDescriptorMethods,
       &descriptor_table_vgav_2fvgav_2eproto,
@@ -486,7 +614,7 @@ constexpr auto Agent::InternalGenerateClassData_(
           false,
       },
 #ifdef PROTOBUF_MESSAGE_GLOBALS
-      &file_reflection_data[3],
+      &file_reflection_data[4],
 #else   // !PROTOBUF_MESSAGE_GLOBALS
       &::_pbi::kDescriptorMethods,
       &descriptor_table_vgav_2fvgav_2eproto,
@@ -648,7 +776,7 @@ constexpr auto AgentsResponse::InternalGenerateClassData_(
           false,
       },
 #ifdef PROTOBUF_MESSAGE_GLOBALS
-      &file_reflection_data[2],
+      &file_reflection_data[3],
 #else   // !PROTOBUF_MESSAGE_GLOBALS
       &::_pbi::kDescriptorMethods,
       &descriptor_table_vgav_2fvgav_2eproto,
@@ -699,6 +827,164 @@ const ::_pbi::ClassData* AgentsResponse_get_class_data() {
 }
 }  // namespace
 #endif  // PROTOBUF_CUSTOM_VTABLE
+class AgentEvent::_Internal {
+ public:
+  using HasBits = decltype(::std::declval<AgentEvent>()._impl_._has_bits_);
+  static constexpr ::int32_t kHasBitsOffset =
+      8 * PROTOBUF_FIELD_OFFSET(AgentEvent, _impl_._has_bits_);
+};
+
+constexpr AgentEvent::ParseTableT_ AgentEvent::InternalGenerateParseTable_(const ::_pbi::ClassData* class_data) {
+  return ParseTableT_{
+    {
+      PROTOBUF_FIELD_OFFSET(AgentEvent, _impl_._has_bits_),
+      0, // no _extensions_
+      2, 8,  // max_field_number, fast_idx_mask
+      offsetof(ParseTableT_, field_lookup_table),
+      4294967292,  // skipmap
+      offsetof(ParseTableT_, field_entries),
+      2,  // num_field_entries
+      1,  // num_aux_entries
+      offsetof(ParseTableT_, aux_entries),
+      class_data,
+      nullptr,  // post_loop_handler
+      ::_pbi::TcParser::MpUnknownFields,  // fallback
+      #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+      ::_pbi::TcParser::GetTable<::fusion::rpc::proto::vgav::AgentEvent>(),  // to_prefetch
+      #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+    }, {{
+      // .fusion.rpc.proto.vgav.Agent agent = 2 [json_name = "agent"];
+      {::_pbi::TcParser::FastMtS1,
+       {18, 1, 0,
+        PROTOBUF_FIELD_OFFSET(AgentEvent, _impl_.agent_)}},
+      // string opt = 1 [json_name = "opt"];
+      {::_pbi::TcParser::FastUS1,
+       {10, 0, 0,
+        PROTOBUF_FIELD_OFFSET(AgentEvent, _impl_.opt_)}},
+    }}, {{
+      65535, 65535
+    }}, {{
+      // string opt = 1 [json_name = "opt"];
+      {PROTOBUF_FIELD_OFFSET(AgentEvent, _impl_.opt_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      // .fusion.rpc.proto.vgav.Agent agent = 2 [json_name = "agent"];
+      {PROTOBUF_FIELD_OFFSET(AgentEvent, _impl_.agent_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    }},
+    {{
+        #ifndef PROTOBUF_MESSAGE_GLOBALS
+        {::_pbi::TcParser::GetTable<::fusion::rpc::proto::vgav::Agent>()},
+        #else
+        {::_pbi::FieldAuxMessageGlobals(), &::fusion::rpc::proto::vgav::Agent_globals_},
+        #endif
+    }},
+    {{
+      "\40\3\0\0\0\0\0\0"
+      "fusion.rpc.proto.vgav.AgentEvent"
+      "opt"
+    }},
+  };
+}
+
+
+inline constexpr AgentEvent::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    ::_pbi::ConstantInitialized) noexcept
+      : opt_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        agent_{nullptr} {}
+
+template <typename>
+constexpr AgentEvent::AgentEvent(::_pbi::ConstantInitialized,
+                       const ::_pbi::ClassData* PROTOBUF_NONNULL class_data)
+    : Super_(
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          class_data
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          ),
+      _impl_(internal_visibility(), ::_pbi::ConstantInitialized()) {
+}
+inline void* PROTOBUF_NONNULL AgentEvent::PlacementNew_(
+    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
+  return ::new (mem) AgentEvent(arena);
+}
+constexpr auto AgentEvent::InternalNewImpl_() {
+  return ::google::protobuf::internal::MessageCreator::CopyInit(sizeof(AgentEvent), alignof(AgentEvent));
+}
+constexpr auto AgentEvent::InternalGenerateClassData_(
+    const MessageLite& prototype,
+    const ::google::protobuf::internal::TcParseTableBase* tc_table) {
+  return ::google::protobuf::internal::ClassDataFull{
+      ::google::protobuf::internal::ClassData{
+          &prototype,
+#ifndef PROTOBUF_MESSAGE_GLOBALS
+          &_table_.header,
+#else
+          tc_table,
+#endif
+          nullptr,  // IsInitialized
+          &AgentEvent::MergeImpl,
+          Super_::GetNewImpl<AgentEvent>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          &AgentEvent::SharedDtor,
+          Super_::GetClearImpl<AgentEvent>(), &AgentEvent::ByteSizeLong,
+              &AgentEvent::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          PROTOBUF_FIELD_OFFSET(AgentEvent, _impl_._cached_size_),
+          false,
+      },
+#ifdef PROTOBUF_MESSAGE_GLOBALS
+      &file_reflection_data[5],
+#else   // !PROTOBUF_MESSAGE_GLOBALS
+      &::_pbi::kDescriptorMethods,
+      &descriptor_table_vgav_2fvgav_2eproto,
+      nullptr,  // tracker
+#endif  // PROTOBUF_MESSAGE_GLOBALS
+  };
+}
+struct AgentEventGlobalsTypeInternal : ::_pbi::MessageGlobalsBase {
+  constexpr AgentEventGlobalsTypeInternal()
+      :
+#ifndef PROTOBUF_MESSAGE_GLOBALS
+        _default(::_pbi::ConstantInitialized{},
+                 AgentEvent_class_data_.base())
+#else   // !PROTOBUF_MESSAGE_GLOBALS
+        MessageGlobalsBase(AgentEvent::InternalGenerateClassData_(
+            _default, &AgentEvent_globals_._table.header)),
+        _default(::_pbi::ConstantInitialized{}, GetClassData()),
+        _table(::_pbi::PrivateAccess::GenerateParseTable<AgentEvent>(
+            GetClassData()))
+#endif  // PROTOBUF_MESSAGE_GLOBALS
+  {
+  }
+  ~AgentEventGlobalsTypeInternal() {}
+  union {
+    alignas(::_pbi::kMaxMessageAlignment) AgentEvent _default;
+  };
+#ifdef PROTOBUF_MESSAGE_GLOBALS
+  decltype(::_pbi::PrivateAccess::GenerateParseTable<AgentEvent>(
+      ::std::declval<const ::_pbi::ClassData*>())) _table;
+#endif
+};
+#ifdef PROTOBUF_MESSAGE_GLOBALS
+static_assert(PROTOBUF_FIELD_OFFSET(AgentEventGlobalsTypeInternal, _default) ==
+              ::_pbi::MessageGlobalsBase::OffsetToDefault());
+#endif  // PROTOBUF_MESSAGE_GLOBALS
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 PROTOBUF_MESSAGE_GLOBALS_CONST AgentEventGlobalsTypeInternal AgentEvent_globals_
+        PROTOBUF_MESSAGE_GLOBALS_SECTION(.data.rel.ro);
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+namespace {
+const ::_pbi::ClassData* AgentEvent_get_class_data() {
+#ifdef PROTOBUF_MESSAGE_GLOBALS
+  return AgentEvent_globals_.GetClassData();
+#else
+  return AgentEvent_class_data_.base();
+#endif  // PROTOBUF_MESSAGE_GLOBALS
+}
+}  // namespace
+#endif  // PROTOBUF_CUSTOM_VTABLE
 }  // namespace vgav
 }  // namespace proto
 }  // namespace rpc
@@ -710,6 +996,7 @@ static constexpr const ::_pb::ServiceDescriptor* PROTOBUF_NONNULL* PROTOBUF_NULL
 const ::uint32_t
     TableStruct_vgav_2fvgav_2eproto::offsets[] ABSL_ATTRIBUTE_SECTION_VARIABLE(
         protodesc_cold) = {
+        0x000, // bitmap
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::fusion::rpc::proto::vgav::KillAgentRequest, _impl_._has_bits_),
         4, // hasbit index offset
@@ -744,48 +1031,65 @@ const ::uint32_t
         2,
         4,
         3,
+        0x081, // bitmap
+        PROTOBUF_FIELD_OFFSET(::fusion::rpc::proto::vgav::AgentEvent, _impl_._has_bits_),
+        5, // hasbit index offset
+        PROTOBUF_FIELD_OFFSET(::fusion::rpc::proto::vgav::AgentEvent, _impl_.opt_),
+        PROTOBUF_FIELD_OFFSET(::fusion::rpc::proto::vgav::AgentEvent, _impl_.agent_),
+        0,
+        1,
 };
 
 static const ::_pbi::MigrationSchema
     schemas[] ABSL_ATTRIBUTE_SECTION_VARIABLE(protodesc_cold) = {
-        {0, sizeof(::fusion::rpc::proto::vgav::KillAgentRequest)},
-        {5, sizeof(::fusion::rpc::proto::vgav::AgentsRequest)},
-        {14, sizeof(::fusion::rpc::proto::vgav::AgentsResponse)},
-        {21, sizeof(::fusion::rpc::proto::vgav::Agent)},
+        {0, sizeof(::fusion::rpc::proto::vgav::WatchAgentEventsRequest)},
+        {1, sizeof(::fusion::rpc::proto::vgav::KillAgentRequest)},
+        {6, sizeof(::fusion::rpc::proto::vgav::AgentsRequest)},
+        {15, sizeof(::fusion::rpc::proto::vgav::AgentsResponse)},
+        {22, sizeof(::fusion::rpc::proto::vgav::Agent)},
+        {35, sizeof(::fusion::rpc::proto::vgav::AgentEvent)},
 };
 static const ::_pbi::MessageGlobalsBase* PROTOBUF_NONNULL const
     file_message_globals[] = {
+        &::fusion::rpc::proto::vgav::WatchAgentEventsRequest_globals_,
         &::fusion::rpc::proto::vgav::KillAgentRequest_globals_,
         &::fusion::rpc::proto::vgav::AgentsRequest_globals_,
         &::fusion::rpc::proto::vgav::AgentsResponse_globals_,
         &::fusion::rpc::proto::vgav::Agent_globals_,
+        &::fusion::rpc::proto::vgav::AgentEvent_globals_,
 };
 const char descriptor_table_protodef_vgav_2fvgav_2eproto[] ABSL_ATTRIBUTE_SECTION_VARIABLE(
     protodesc_cold) = {
     "\n\017vgav/vgav.proto\022\025fusion.rpc.proto.vgav"
     "\032\021vgav/common.proto\032\033google/protobuf/emp"
     "ty.proto\032\037google/protobuf/timestamp.prot"
-    "o\"\"\n\020KillAgentRequest\022\016\n\002id\030\001 \001(\tR\002id\"X\n"
-    "\rAgentsRequest\022\022\n\004page\030\001 \001(\005R\004page\022\033\n\tpa"
-    "ge_size\030\002 \001(\005R\010pageSize\022\026\n\006search\030\003 \001(\tR"
-    "\006search\"\204\001\n\016AgentsResponse\0224\n\006agents\030\001 \003"
-    "(\0132\034.fusion.rpc.proto.vgav.AgentR\006agents"
-    "\022<\n\tpage_info\030\002 \001(\0132\037.fusion.rpc.proto.v"
-    "gav.PageInfoR\010pageInfo\"\233\001\n\005Agent\022\016\n\002id\030\001"
-    " \001(\tR\002id\022\026\n\006remark\030\002 \001(\tR\006remark\022\016\n\002ip\030\004"
-    " \001(\tR\002ip\022\035\n\nis_connect\030\005 \001(\010R\tisConnect\022"
-    ";\n\013online_time\030\003 \001(\0132\032.google.protobuf.T"
-    "imestampR\nonlineTime2\266\001\n\013VGAVService\022W\n\006"
-    "Agents\022$.fusion.rpc.proto.vgav.AgentsReq"
-    "uest\032%.fusion.rpc.proto.vgav.AgentsRespo"
-    "nse\"\000\022N\n\tKillAgent\022\'.fusion.rpc.proto.vg"
-    "av.KillAgentRequest\032\026.google.protobuf.Em"
-    "pty\"\000B\320\001\n\031com.fusion.rpc.proto.vgavB\tVga"
-    "vProtoP\001Z0github.com/elecnova/fusion-rpc"
-    "-grpc/go/vgav;vgav\242\002\004FRPV\252\002\025Fusion.Rpc.P"
-    "roto.Vgav\312\002\025Fusion\\Rpc\\Proto\\Vgav\342\002!Fusi"
-    "on\\Rpc\\Proto\\Vgav\\GPBMetadata\352\002\030Fusion::"
-    "Rpc::Proto::Vgavb\006proto3"
+    "o\"\031\n\027WatchAgentEventsRequest\"\"\n\020KillAgen"
+    "tRequest\022\016\n\002id\030\001 \001(\tR\002id\"X\n\rAgentsReques"
+    "t\022\022\n\004page\030\001 \001(\005R\004page\022\033\n\tpage_size\030\002 \001(\005"
+    "R\010pageSize\022\026\n\006search\030\003 \001(\tR\006search\"\204\001\n\016A"
+    "gentsResponse\0224\n\006agents\030\001 \003(\0132\034.fusion.r"
+    "pc.proto.vgav.AgentR\006agents\022<\n\tpage_info"
+    "\030\002 \001(\0132\037.fusion.rpc.proto.vgav.PageInfoR"
+    "\010pageInfo\"\233\001\n\005Agent\022\016\n\002id\030\001 \001(\tR\002id\022\026\n\006r"
+    "emark\030\002 \001(\tR\006remark\022\016\n\002ip\030\004 \001(\tR\002ip\022\035\n\ni"
+    "s_connect\030\005 \001(\010R\tisConnect\022;\n\013online_tim"
+    "e\030\003 \001(\0132\032.google.protobuf.TimestampR\nonl"
+    "ineTime\"R\n\nAgentEvent\022\020\n\003opt\030\001 \001(\tR\003opt\022"
+    "2\n\005agent\030\002 \001(\0132\034.fusion.rpc.proto.vgav.A"
+    "gentR\005agent2\241\002\n\013VGAVService\022W\n\006Agents\022$."
+    "fusion.rpc.proto.vgav.AgentsRequest\032%.fu"
+    "sion.rpc.proto.vgav.AgentsResponse\"\000\022N\n\t"
+    "KillAgent\022\'.fusion.rpc.proto.vgav.KillAg"
+    "entRequest\032\026.google.protobuf.Empty\"\000\022i\n\020"
+    "WatchAgentEvents\022..fusion.rpc.proto.vgav"
+    ".WatchAgentEventsRequest\032!.fusion.rpc.pr"
+    "oto.vgav.AgentEvent\"\0000\001B\320\001\n\031com.fusion.r"
+    "pc.proto.vgavB\tVgavProtoP\001Z0github.com/e"
+    "lecnova/fusion-rpc-grpc/go/vgav;vgav\242\002\004F"
+    "RPV\252\002\025Fusion.Rpc.Proto.Vgav\312\002\025Fusion\\Rpc"
+    "\\Proto\\Vgav\342\002!Fusion\\Rpc\\Proto\\Vgav\\GPBM"
+    "etadata\352\002\030Fusion::Rpc::Proto::Vgavb\006prot"
+    "o3"
 };
 static const ::_pbi::DescriptorTable* PROTOBUF_NONNULL const
     descriptor_table_vgav_2fvgav_2eproto_deps[3] = {
@@ -797,13 +1101,13 @@ static ::absl::once_flag descriptor_table_vgav_2fvgav_2eproto_once;
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_vgav_2fvgav_2eproto = {
     false,
     false,
-    944,
+    1162,
     descriptor_table_protodef_vgav_2fvgav_2eproto,
     "vgav/vgav.proto",
     &descriptor_table_vgav_2fvgav_2eproto_once,
     descriptor_table_vgav_2fvgav_2eproto_deps,
     3,
-    4,
+    6,
     schemas,
     file_message_globals,
     TableStruct_vgav_2fvgav_2eproto::offsets,
@@ -814,6 +1118,69 @@ namespace fusion {
 namespace rpc {
 namespace proto {
 namespace vgav {
+// ===================================================================
+
+WatchAgentEventsRequest::WatchAgentEventsRequest(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : Super_(arena, WatchAgentEventsRequest_get_class_data()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : Super_(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  // @@protoc_insertion_point(arena_constructor:fusion.rpc.proto.vgav.WatchAgentEventsRequest)
+}
+WatchAgentEventsRequest::WatchAgentEventsRequest(
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
+    const WatchAgentEventsRequest& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : Super_(arena, WatchAgentEventsRequest_get_class_data()) {
+
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : Super_(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  WatchAgentEventsRequest* const _this = this;
+  (void)_this;
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+
+  // @@protoc_insertion_point(copy_constructor:fusion.rpc.proto.vgav.WatchAgentEventsRequest)
+}
+
+#ifndef PROTOBUF_MESSAGE_GLOBALS
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const
+    ::google::protobuf::internal::ClassDataFull WatchAgentEventsRequest_class_data_ =
+        WatchAgentEventsRequest::InternalGenerateClassData_(WatchAgentEventsRequest_globals_._default);
+
+PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+WatchAgentEventsRequest::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&WatchAgentEventsRequest_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(WatchAgentEventsRequest_class_data_.tc_table);
+  return WatchAgentEventsRequest_class_data_.base();
+}
+#else
+PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+WatchAgentEventsRequest::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&WatchAgentEventsRequest_globals_);
+  ::google::protobuf::internal::PrefetchToLocalCache(
+      ::google::protobuf::internal::MessageGlobalsBase::ToParseTableBase(&WatchAgentEventsRequest_globals_));
+  return WatchAgentEventsRequest_globals_.GetClassData();
+}
+#endif  // !PROTOBUF_MESSAGE_GLOBALS
+#ifndef PROTOBUF_MESSAGE_GLOBALS
+PROTOBUF_CONSTINIT
+PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const WatchAgentEventsRequest::ParseTableT_
+    WatchAgentEventsRequest::_table_ =
+        WatchAgentEventsRequest::InternalGenerateParseTable_(WatchAgentEventsRequest_class_data_.base());
+#endif  // !PROTOBUF_MESSAGE_GLOBALS
+
+
+
+
+
+
+
+::google::protobuf::Metadata WatchAgentEventsRequest::GetMetadata() const {
+  return Super_::GetMetadataImpl(GetClassData()->full());
+}
 // ===================================================================
 
 KillAgentRequest::KillAgentRequest(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
@@ -1906,6 +2273,252 @@ void Agent::InternalSwap(Agent* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
 }
 
 ::google::protobuf::Metadata Agent::GetMetadata() const {
+  return Super_::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
+AgentEvent::AgentEvent(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : Super_(arena, AgentEvent_get_class_data()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : Super_(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:fusion.rpc.proto.vgav.AgentEvent)
+}
+PROTOBUF_NDEBUG_INLINE AgentEvent::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+    [[maybe_unused]] const ::fusion::rpc::proto::vgav::AgentEvent& from_msg)
+      : _has_bits_{from._has_bits_},
+        opt_(arena, from.opt_) {}
+
+AgentEvent::AgentEvent(
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
+    const AgentEvent& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : Super_(arena, AgentEvent_get_class_data()) {
+
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : Super_(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  AgentEvent* const _this = this;
+  (void)_this;
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+  ::uint32_t cached_has_bits = _impl_._has_bits_[0];
+  _impl_.agent_ = (CheckHasBit(cached_has_bits, 0x00000002U))
+                 ? Super_::CopyConstruct(arena, *from._impl_.agent_)
+                 : nullptr;
+
+  // @@protoc_insertion_point(copy_constructor:fusion.rpc.proto.vgav.AgentEvent)
+}
+PROTOBUF_NDEBUG_INLINE AgentEvent::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+      : opt_(arena) {}
+
+inline void AgentEvent::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+  _impl_.agent_ = {};
+}
+AgentEvent::~AgentEvent() {
+  // @@protoc_insertion_point(destructor:fusion.rpc.proto.vgav.AgentEvent)
+  SharedDtor(*this);
+}
+inline void AgentEvent::SharedDtor(MessageLite& self) {
+  AgentEvent& this_ = static_cast<AgentEvent&>(self);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  this_._impl_.opt_.Destroy();
+  delete this_._impl_.agent_;
+  this_._impl_.~Impl_();
+}
+
+#ifndef PROTOBUF_MESSAGE_GLOBALS
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const
+    ::google::protobuf::internal::ClassDataFull AgentEvent_class_data_ =
+        AgentEvent::InternalGenerateClassData_(AgentEvent_globals_._default);
+
+PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+AgentEvent::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&AgentEvent_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(AgentEvent_class_data_.tc_table);
+  return AgentEvent_class_data_.base();
+}
+#else
+PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+AgentEvent::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&AgentEvent_globals_);
+  ::google::protobuf::internal::PrefetchToLocalCache(
+      ::google::protobuf::internal::MessageGlobalsBase::ToParseTableBase(&AgentEvent_globals_));
+  return AgentEvent_globals_.GetClassData();
+}
+#endif  // !PROTOBUF_MESSAGE_GLOBALS
+#ifndef PROTOBUF_MESSAGE_GLOBALS
+PROTOBUF_CONSTINIT
+PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const AgentEvent::ParseTableT_
+    AgentEvent::_table_ =
+        AgentEvent::InternalGenerateParseTable_(AgentEvent_class_data_.base());
+#endif  // !PROTOBUF_MESSAGE_GLOBALS
+PROTOBUF_NOINLINE void AgentEvent::Clear() {
+  auto& this_ [[maybe_unused]] = *this;
+  // @@protoc_insertion_point(message_clear_start:fusion.rpc.proto.vgav.AgentEvent)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits [[maybe_unused]] = 0;
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x00000003U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      this_._impl_.opt_.ClearNonDefaultToEmpty();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      ABSL_DCHECK(this_._impl_.agent_ != nullptr);
+      this_._impl_.agent_->Clear();
+    }
+  }
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::uint8_t* PROTOBUF_NONNULL AgentEvent::_InternalSerialize(
+    const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
+  const AgentEvent& this_ = static_cast<const AgentEvent&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::uint8_t* PROTOBUF_NONNULL AgentEvent::_InternalSerialize(
+    ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+  const AgentEvent& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(serialize_to_array_start:fusion.rpc.proto.vgav.AgentEvent)
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  // string opt = 1 [json_name = "opt"];
+  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    if (!this_._internal_opt().empty()) {
+      const ::std::string& _s = this_._internal_opt();
+      ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+          _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "fusion.rpc.proto.vgav.AgentEvent.opt");
+      target = stream->WriteStringMaybeAliased(1, _s, target);
+    }
+  }
+
+  // .fusion.rpc.proto.vgav.Agent agent = 2 [json_name = "agent"];
+  if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+        2, *this_._impl_.agent_, this_._impl_.agent_->GetCachedSize(), target,
+        stream);
+  }
+
+  if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+    target =
+        ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+            this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:fusion.rpc.proto.vgav.AgentEvent)
+  return target;
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::size_t AgentEvent::ByteSizeLong(const MessageLite& base) {
+  const AgentEvent& this_ = static_cast<const AgentEvent&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::size_t AgentEvent::ByteSizeLong() const {
+  const AgentEvent& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  // @@protoc_insertion_point(message_byte_size_start:fusion.rpc.proto.vgav.AgentEvent)
+  ::size_t total_size = 0;
+
+  ::uint32_t cached_has_bits [[maybe_unused]] = 0;
+
+  ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+  cached_has_bits = this_._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x00000003U)) {
+    // string opt = 1 [json_name = "opt"];
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      if (!this_._internal_opt().empty()) {
+        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                        this_._internal_opt());
+      }
+    }
+    // .fusion.rpc.proto.vgav.Agent agent = 2 [json_name = "agent"];
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      total_size += 1 +
+                    ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.agent_);
+    }
+  }
+  return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                             &this_._impl_._cached_size_);
+}
+
+void AgentEvent::MergeImpl(::google::protobuf::MessageLite& to_msg,
+                      const ::google::protobuf::MessageLite& from_msg) {
+   auto* const _this = static_cast<AgentEvent*>(&to_msg);
+  auto& from = static_cast<const AgentEvent&>(from_msg);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    from.CheckHasBitConsistency();
+  }
+  ::google::protobuf::Arena* arena = _this->GetArena();
+  // @@protoc_insertion_point(class_specific_merge_from_start:fusion.rpc.proto.vgav.AgentEvent)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x00000003U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      if (!from._internal_opt().empty()) {
+        _this->_internal_set_opt(from._internal_opt());
+      } else {
+        if (_this->_impl_.opt_.IsDefault()) {
+          _this->_internal_set_opt("");
+        }
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      ABSL_DCHECK(from._impl_.agent_ != nullptr);
+      if (_this->_impl_.agent_ == nullptr) {
+        _this->_impl_.agent_ = Super_::CopyConstruct(arena, *from._impl_.agent_);
+      } else {
+        _this->_impl_.agent_->MergeFrom(*from._impl_.agent_);
+      }
+    }
+  }
+  _this->_impl_._has_bits_[0] |= cached_has_bits;
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+
+void AgentEvent::CopyFrom(const AgentEvent& from) {
+  // @@protoc_insertion_point(class_specific_copy_from_start:fusion.rpc.proto.vgav.AgentEvent)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void AgentEvent::InternalSwap(AgentEvent* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
+  using ::std::swap;
+  auto* arena = GetArena();
+  ABSL_DCHECK_EQ(arena, other->GetArena());
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.opt_, &other->_impl_.opt_, arena);
+  swap(_impl_.agent_, other->_impl_.agent_);
+}
+
+::google::protobuf::Metadata AgentEvent::GetMetadata() const {
   return Super_::GetMetadataImpl(GetClassData()->full());
 }
 // @@protoc_insertion_point(namespace_scope)

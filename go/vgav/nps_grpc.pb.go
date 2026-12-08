@@ -20,10 +20,12 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	NPService_Clients_FullMethodName   = "/fusion.rpc.proto.vgav.NPService/Clients"
-	NPService_AddClient_FullMethodName = "/fusion.rpc.proto.vgav.NPService/AddClient"
-	NPService_Tunnels_FullMethodName   = "/fusion.rpc.proto.vgav.NPService/Tunnels"
-	NPService_DelTunnel_FullMethodName = "/fusion.rpc.proto.vgav.NPService/DelTunnel"
+	NPService_Clients_FullMethodName      = "/fusion.rpc.proto.vgav.NPService/Clients"
+	NPService_AddClient_FullMethodName    = "/fusion.rpc.proto.vgav.NPService/AddClient"
+	NPService_UpdateClient_FullMethodName = "/fusion.rpc.proto.vgav.NPService/UpdateClient"
+	NPService_DeleteClient_FullMethodName = "/fusion.rpc.proto.vgav.NPService/DeleteClient"
+	NPService_Tunnels_FullMethodName      = "/fusion.rpc.proto.vgav.NPService/Tunnels"
+	NPService_DelTunnel_FullMethodName    = "/fusion.rpc.proto.vgav.NPService/DelTunnel"
 )
 
 // NPServiceClient is the client API for NPService service.
@@ -32,6 +34,8 @@ const (
 type NPServiceClient interface {
 	Clients(ctx context.Context, in *NPSClientsRequest, opts ...grpc.CallOption) (*NPSClientsResponse, error)
 	AddClient(ctx context.Context, in *AddNPSClientRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	UpdateClient(ctx context.Context, in *UpdateNPSClientRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	DeleteClient(ctx context.Context, in *DeleteNPSClientRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	Tunnels(ctx context.Context, in *NPSTunnelsRequest, opts ...grpc.CallOption) (*NPSTunnelsResponse, error)
 	DelTunnel(ctx context.Context, in *NPSDelTunnelRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 }
@@ -64,6 +68,26 @@ func (c *nPServiceClient) AddClient(ctx context.Context, in *AddNPSClientRequest
 	return out, nil
 }
 
+func (c *nPServiceClient) UpdateClient(ctx context.Context, in *UpdateNPSClientRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, NPService_UpdateClient_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *nPServiceClient) DeleteClient(ctx context.Context, in *DeleteNPSClientRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, NPService_DeleteClient_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *nPServiceClient) Tunnels(ctx context.Context, in *NPSTunnelsRequest, opts ...grpc.CallOption) (*NPSTunnelsResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(NPSTunnelsResponse)
@@ -90,6 +114,8 @@ func (c *nPServiceClient) DelTunnel(ctx context.Context, in *NPSDelTunnelRequest
 type NPServiceServer interface {
 	Clients(context.Context, *NPSClientsRequest) (*NPSClientsResponse, error)
 	AddClient(context.Context, *AddNPSClientRequest) (*emptypb.Empty, error)
+	UpdateClient(context.Context, *UpdateNPSClientRequest) (*emptypb.Empty, error)
+	DeleteClient(context.Context, *DeleteNPSClientRequest) (*emptypb.Empty, error)
 	Tunnels(context.Context, *NPSTunnelsRequest) (*NPSTunnelsResponse, error)
 	DelTunnel(context.Context, *NPSDelTunnelRequest) (*emptypb.Empty, error)
 	mustEmbedUnimplementedNPServiceServer()
@@ -107,6 +133,12 @@ func (UnimplementedNPServiceServer) Clients(context.Context, *NPSClientsRequest)
 }
 func (UnimplementedNPServiceServer) AddClient(context.Context, *AddNPSClientRequest) (*emptypb.Empty, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddClient not implemented")
+}
+func (UnimplementedNPServiceServer) UpdateClient(context.Context, *UpdateNPSClientRequest) (*emptypb.Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method UpdateClient not implemented")
+}
+func (UnimplementedNPServiceServer) DeleteClient(context.Context, *DeleteNPSClientRequest) (*emptypb.Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method DeleteClient not implemented")
 }
 func (UnimplementedNPServiceServer) Tunnels(context.Context, *NPSTunnelsRequest) (*NPSTunnelsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method Tunnels not implemented")
@@ -171,6 +203,42 @@ func _NPService_AddClient_Handler(srv interface{}, ctx context.Context, dec func
 	return interceptor(ctx, in, info, handler)
 }
 
+func _NPService_UpdateClient_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateNPSClientRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(NPServiceServer).UpdateClient(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: NPService_UpdateClient_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(NPServiceServer).UpdateClient(ctx, req.(*UpdateNPSClientRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _NPService_DeleteClient_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteNPSClientRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(NPServiceServer).DeleteClient(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: NPService_DeleteClient_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(NPServiceServer).DeleteClient(ctx, req.(*DeleteNPSClientRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _NPService_Tunnels_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(NPSTunnelsRequest)
 	if err := dec(in); err != nil {
@@ -221,6 +289,14 @@ var NPService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "AddClient",
 			Handler:    _NPService_AddClient_Handler,
+		},
+		{
+			MethodName: "UpdateClient",
+			Handler:    _NPService_UpdateClient_Handler,
+		},
+		{
+			MethodName: "DeleteClient",
+			Handler:    _NPService_DeleteClient_Handler,
 		},
 		{
 			MethodName: "Tunnels",

@@ -20,8 +20,9 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	VGAVService_Agents_FullMethodName    = "/fusion.rpc.proto.vgav.VGAVService/Agents"
-	VGAVService_KillAgent_FullMethodName = "/fusion.rpc.proto.vgav.VGAVService/KillAgent"
+	VGAVService_Agents_FullMethodName           = "/fusion.rpc.proto.vgav.VGAVService/Agents"
+	VGAVService_KillAgent_FullMethodName        = "/fusion.rpc.proto.vgav.VGAVService/KillAgent"
+	VGAVService_WatchAgentEvents_FullMethodName = "/fusion.rpc.proto.vgav.VGAVService/WatchAgentEvents"
 )
 
 // VGAVServiceClient is the client API for VGAVService service.
@@ -30,6 +31,7 @@ const (
 type VGAVServiceClient interface {
 	Agents(ctx context.Context, in *AgentsRequest, opts ...grpc.CallOption) (*AgentsResponse, error)
 	KillAgent(ctx context.Context, in *KillAgentRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	WatchAgentEvents(ctx context.Context, in *WatchAgentEventsRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[AgentEvent], error)
 }
 
 type vGAVServiceClient struct {
@@ -60,12 +62,32 @@ func (c *vGAVServiceClient) KillAgent(ctx context.Context, in *KillAgentRequest,
 	return out, nil
 }
 
+func (c *vGAVServiceClient) WatchAgentEvents(ctx context.Context, in *WatchAgentEventsRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[AgentEvent], error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	stream, err := c.cc.NewStream(ctx, &VGAVService_ServiceDesc.Streams[0], VGAVService_WatchAgentEvents_FullMethodName, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	x := &grpc.GenericClientStream[WatchAgentEventsRequest, AgentEvent]{ClientStream: stream}
+	if err := x.ClientStream.SendMsg(in); err != nil {
+		return nil, err
+	}
+	if err := x.ClientStream.CloseSend(); err != nil {
+		return nil, err
+	}
+	return x, nil
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type VGAVService_WatchAgentEventsClient = grpc.ServerStreamingClient[AgentEvent]
+
 // VGAVServiceServer is the server API for VGAVService service.
 // All implementations must embed UnimplementedVGAVServiceServer
 // for forward compatibility.
 type VGAVServiceServer interface {
 	Agents(context.Context, *AgentsRequest) (*AgentsResponse, error)
 	KillAgent(context.Context, *KillAgentRequest) (*emptypb.Empty, error)
+	WatchAgentEvents(*WatchAgentEventsRequest, grpc.ServerStreamingServer[AgentEvent]) error
 	mustEmbedUnimplementedVGAVServiceServer()
 }
 
@@ -81,6 +103,9 @@ func (UnimplementedVGAVServiceServer) Agents(context.Context, *AgentsRequest) (*
 }
 func (UnimplementedVGAVServiceServer) KillAgent(context.Context, *KillAgentRequest) (*emptypb.Empty, error) {
 	return nil, status.Error(codes.Unimplemented, "method KillAgent not implemented")
+}
+func (UnimplementedVGAVServiceServer) WatchAgentEvents(*WatchAgentEventsRequest, grpc.ServerStreamingServer[AgentEvent]) error {
+	return status.Error(codes.Unimplemented, "method WatchAgentEvents not implemented")
 }
 func (UnimplementedVGAVServiceServer) mustEmbedUnimplementedVGAVServiceServer() {}
 func (UnimplementedVGAVServiceServer) testEmbeddedByValue()                     {}
@@ -139,6 +164,17 @@ func _VGAVService_KillAgent_Handler(srv interface{}, ctx context.Context, dec fu
 	return interceptor(ctx, in, info, handler)
 }
 
+func _VGAVService_WatchAgentEvents_Handler(srv interface{}, stream grpc.ServerStream) error {
+	m := new(WatchAgentEventsRequest)
+	if err := stream.RecvMsg(m); err != nil {
+		return err
+	}
+	return srv.(VGAVServiceServer).WatchAgentEvents(m, &grpc.GenericServerStream[WatchAgentEventsRequest, AgentEvent]{ServerStream: stream})
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type VGAVService_WatchAgentEventsServer = grpc.ServerStreamingServer[AgentEvent]
+
 // VGAVService_ServiceDesc is the grpc.ServiceDesc for VGAVService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -155,6 +191,12 @@ var VGAVService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _VGAVService_KillAgent_Handler,
 		},
 	},
-	Streams:  []grpc.StreamDesc{},
+	Streams: []grpc.StreamDesc{
+		{
+			StreamName:    "WatchAgentEvents",
+			Handler:       _VGAVService_WatchAgentEvents_Handler,
+			ServerStreams: true,
+		},
+	},
 	Metadata: "vgav/vgav.proto",
 }

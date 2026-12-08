@@ -29,6 +29,9 @@ const (
 	VGAVServiceAgentsProcedure = "/fusion.rpc.proto.vgav.VGAVService/Agents"
 	// VGAVServiceKillAgentProcedure is the procedure name of the VGAVService's KillAgent RPC.
 	VGAVServiceKillAgentProcedure = "/fusion.rpc.proto.vgav.VGAVService/KillAgent"
+	// VGAVServiceWatchAgentEventsProcedure is the procedure name of the VGAVService's WatchAgentEvents
+	// RPC.
+	VGAVServiceWatchAgentEventsProcedure = "/fusion.rpc.proto.vgav.VGAVService/WatchAgentEvents"
 )
 
 var (
@@ -46,12 +49,20 @@ var (
 			Procedure:  VGAVServiceKillAgentProcedure,
 		}
 	})
+	vGAVServiceWatchAgentEventsSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeServer,
+			Schema:     vgav.File_vgav_vgav_proto.Services().ByName("VGAVService").Methods().ByName("WatchAgentEvents"),
+			Procedure:  VGAVServiceWatchAgentEventsProcedure,
+		}
+	})
 )
 
 // VGAVServiceClient is a client for the fusion.rpc.proto.vgav.VGAVService service.
 type VGAVServiceClient interface {
 	Agents(context.Context, *vgav.AgentsRequest) (*vgav.AgentsResponse, error)
 	KillAgent(context.Context, *vgav.KillAgentRequest) (*emptypb.Empty, error)
+	WatchAgentEvents(context.Context, *vgav.WatchAgentEventsRequest) (VGAVServiceWatchAgentEventsClientStream, error)
 }
 
 // NewVGAVServiceClient constructs a client for the fusion.rpc.proto.vgav.VGAVService service.
@@ -60,10 +71,32 @@ func NewVGAVServiceClient(client *connect.Client) VGAVServiceClient {
 	return &vGAVServiceClient{client: client}
 }
 
+// VGAVServiceWatchAgentEventsClientStream is the client stream for the VGAVService's
+// WatchAgentEvents RPC.
+type VGAVServiceWatchAgentEventsClientStream struct {
+	stream connect.ClientStream
+}
+
+// Receive returns the next response message from the server.
+func (s VGAVServiceWatchAgentEventsClientStream) Receive() (*vgav.AgentEvent, error) {
+	var res vgav.AgentEvent
+	if err := s.stream.Receive(&res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+// Close releases the stream's resources. It is idempotent and is typically deferred to clean up a
+// stream abandoned before io.EOF.
+func (s VGAVServiceWatchAgentEventsClientStream) Close() error {
+	return s.stream.Close()
+}
+
 // VGAVServiceHandler is an implementation of the fusion.rpc.proto.vgav.VGAVService service.
 type VGAVServiceHandler interface {
 	Agents(context.Context, *vgav.AgentsRequest) (*vgav.AgentsResponse, error)
 	KillAgent(context.Context, *vgav.KillAgentRequest) (*emptypb.Empty, error)
+	WatchAgentEvents(context.Context, *vgav.WatchAgentEventsRequest, VGAVServiceWatchAgentEventsServerStream) error
 }
 
 // RegisterVGAVServiceHandler registers svc as the fusion.rpc.proto.vgav.VGAVService implementation
@@ -73,7 +106,24 @@ func RegisterVGAVServiceHandler(server *connect.Server, svc VGAVServiceHandler) 
 	server.Register(
 		connect.Method{Spec: vGAVServiceAgentsSpec(), Handler: adapter.agents},
 		connect.Method{Spec: vGAVServiceKillAgentSpec(), Handler: adapter.killAgent},
+		connect.Method{Spec: vGAVServiceWatchAgentEventsSpec(), Handler: adapter.watchAgentEvents},
 	)
+}
+
+// VGAVServiceWatchAgentEventsServerStream is the server stream for the VGAVService's
+// WatchAgentEvents RPC.
+type VGAVServiceWatchAgentEventsServerStream struct {
+	stream connect.ServerStream
+}
+
+// SendHeaders flushes the response headers without a message. The first Send does this implicitly.
+func (s VGAVServiceWatchAgentEventsServerStream) SendHeaders() error {
+	return s.stream.SendHeaders()
+}
+
+// Send sends a response message to the client.
+func (s VGAVServiceWatchAgentEventsServerStream) Send(res *vgav.AgentEvent) error {
+	return s.stream.Send(res)
 }
 
 // UnimplementedVGAVServiceHandler returns CodeUnimplemented from all methods.
@@ -85,6 +135,10 @@ func (UnimplementedVGAVServiceHandler) Agents(context.Context, *vgav.AgentsReque
 
 func (UnimplementedVGAVServiceHandler) KillAgent(context.Context, *vgav.KillAgentRequest) (*emptypb.Empty, error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, "fusion.rpc.proto.vgav.VGAVService.KillAgent is not implemented")
+}
+
+func (UnimplementedVGAVServiceHandler) WatchAgentEvents(context.Context, *vgav.WatchAgentEventsRequest, VGAVServiceWatchAgentEventsServerStream) error {
+	return connect.NewError(connect.CodeUnimplemented, "fusion.rpc.proto.vgav.VGAVService.WatchAgentEvents is not implemented")
 }
 
 type vGAVServiceClient struct {
@@ -105,6 +159,14 @@ func (c *vGAVServiceClient) KillAgent(ctx context.Context, req *vgav.KillAgentRe
 		return nil, err
 	}
 	return &res, nil
+}
+
+func (c *vGAVServiceClient) WatchAgentEvents(ctx context.Context, req *vgav.WatchAgentEventsRequest) (VGAVServiceWatchAgentEventsClientStream, error) {
+	stream, err := c.client.CallServerStream(ctx, vGAVServiceWatchAgentEventsSpec(), req)
+	if err != nil {
+		return VGAVServiceWatchAgentEventsClientStream{}, err
+	}
+	return VGAVServiceWatchAgentEventsClientStream{stream: stream}, nil
 }
 
 type vGAVServiceHandler struct{ svc VGAVServiceHandler }
@@ -131,4 +193,12 @@ func (h vGAVServiceHandler) killAgent(ctx context.Context, _ connect.Spec, strea
 		return err
 	}
 	return stream.Send(res)
+}
+
+func (h vGAVServiceHandler) watchAgentEvents(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req vgav.WatchAgentEventsRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	return h.svc.WatchAgentEvents(ctx, &req, VGAVServiceWatchAgentEventsServerStream{stream: stream})
 }

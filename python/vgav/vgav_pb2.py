@@ -27,7 +27,7 @@ from google.protobuf import empty_pb2 as google_dot_protobuf_dot_empty__pb2
 from google.protobuf import timestamp_pb2 as google_dot_protobuf_dot_timestamp__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x0fvgav/vgav.proto\x12\x15\x66usion.rpc.proto.vgav\x1a\x11vgav/common.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\"\n\x10KillAgentRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\"X\n\rAgentsRequest\x12\x12\n\x04page\x18\x01 \x01(\x05R\x04page\x12\x1b\n\tpage_size\x18\x02 \x01(\x05R\x08pageSize\x12\x16\n\x06search\x18\x03 \x01(\tR\x06search\"\x84\x01\n\x0e\x41gentsResponse\x12\x34\n\x06\x61gents\x18\x01 \x03(\x0b\x32\x1c.fusion.rpc.proto.vgav.AgentR\x06\x61gents\x12<\n\tpage_info\x18\x02 \x01(\x0b\x32\x1f.fusion.rpc.proto.vgav.PageInfoR\x08pageInfo\"\x9b\x01\n\x05\x41gent\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n\x06remark\x18\x02 \x01(\tR\x06remark\x12\x0e\n\x02ip\x18\x04 \x01(\tR\x02ip\x12\x1d\n\nis_connect\x18\x05 \x01(\x08R\tisConnect\x12;\n\x0bonline_time\x18\x03 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\nonlineTime2\xb6\x01\n\x0bVGAVService\x12W\n\x06\x41gents\x12$.fusion.rpc.proto.vgav.AgentsRequest\x1a%.fusion.rpc.proto.vgav.AgentsResponse\"\x00\x12N\n\tKillAgent\x12\'.fusion.rpc.proto.vgav.KillAgentRequest\x1a\x16.google.protobuf.Empty\"\x00\x42\xd0\x01\n\x19\x63om.fusion.rpc.proto.vgavB\tVgavProtoP\x01Z0github.com/elecnova/fusion-rpc-grpc/go/vgav;vgav\xa2\x02\x04\x46RPV\xaa\x02\x15\x46usion.Rpc.Proto.Vgav\xca\x02\x15\x46usion\\Rpc\\Proto\\Vgav\xe2\x02!Fusion\\Rpc\\Proto\\Vgav\\GPBMetadata\xea\x02\x18\x46usion::Rpc::Proto::Vgavb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x0fvgav/vgav.proto\x12\x15\x66usion.rpc.proto.vgav\x1a\x11vgav/common.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x19\n\x17WatchAgentEventsRequest\"\"\n\x10KillAgentRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\"X\n\rAgentsRequest\x12\x12\n\x04page\x18\x01 \x01(\x05R\x04page\x12\x1b\n\tpage_size\x18\x02 \x01(\x05R\x08pageSize\x12\x16\n\x06search\x18\x03 \x01(\tR\x06search\"\x84\x01\n\x0e\x41gentsResponse\x12\x34\n\x06\x61gents\x18\x01 \x03(\x0b\x32\x1c.fusion.rpc.proto.vgav.AgentR\x06\x61gents\x12<\n\tpage_info\x18\x02 \x01(\x0b\x32\x1f.fusion.rpc.proto.vgav.PageInfoR\x08pageInfo\"\x9b\x01\n\x05\x41gent\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n\x06remark\x18\x02 \x01(\tR\x06remark\x12\x0e\n\x02ip\x18\x04 \x01(\tR\x02ip\x12\x1d\n\nis_connect\x18\x05 \x01(\x08R\tisConnect\x12;\n\x0bonline_time\x18\x03 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\nonlineTime\"R\n\nAgentEvent\x12\x10\n\x03opt\x18\x01 \x01(\tR\x03opt\x12\x32\n\x05\x61gent\x18\x02 \x01(\x0b\x32\x1c.fusion.rpc.proto.vgav.AgentR\x05\x61gent2\xa1\x02\n\x0bVGAVService\x12W\n\x06\x41gents\x12$.fusion.rpc.proto.vgav.AgentsRequest\x1a%.fusion.rpc.proto.vgav.AgentsResponse\"\x00\x12N\n\tKillAgent\x12\'.fusion.rpc.proto.vgav.KillAgentRequest\x1a\x16.google.protobuf.Empty\"\x00\x12i\n\x10WatchAgentEvents\x12..fusion.rpc.proto.vgav.WatchAgentEventsRequest\x1a!.fusion.rpc.proto.vgav.AgentEvent\"\x00\x30\x01\x42\xd0\x01\n\x19\x63om.fusion.rpc.proto.vgavB\tVgavProtoP\x01Z0github.com/elecnova/fusion-rpc-grpc/go/vgav;vgav\xa2\x02\x04\x46RPV\xaa\x02\x15\x46usion.Rpc.Proto.Vgav\xca\x02\x15\x46usion\\Rpc\\Proto\\Vgav\xe2\x02!Fusion\\Rpc\\Proto\\Vgav\\GPBMetadata\xea\x02\x18\x46usion::Rpc::Proto::Vgavb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -35,14 +35,18 @@ _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'vgav.vgav_pb2', _globals)
 if not _descriptor._USE_C_DESCRIPTORS:
   _globals['DESCRIPTOR']._loaded_options = None
   _globals['DESCRIPTOR']._serialized_options = b'\n\031com.fusion.rpc.proto.vgavB\tVgavProtoP\001Z0github.com/elecnova/fusion-rpc-grpc/go/vgav;vgav\242\002\004FRPV\252\002\025Fusion.Rpc.Proto.Vgav\312\002\025Fusion\\Rpc\\Proto\\Vgav\342\002!Fusion\\Rpc\\Proto\\Vgav\\GPBMetadata\352\002\030Fusion::Rpc::Proto::Vgav'
-  _globals['_KILLAGENTREQUEST']._serialized_start=123
-  _globals['_KILLAGENTREQUEST']._serialized_end=157
-  _globals['_AGENTSREQUEST']._serialized_start=159
-  _globals['_AGENTSREQUEST']._serialized_end=247
-  _globals['_AGENTSRESPONSE']._serialized_start=250
-  _globals['_AGENTSRESPONSE']._serialized_end=382
-  _globals['_AGENT']._serialized_start=385
-  _globals['_AGENT']._serialized_end=540
-  _globals['_VGAVSERVICE']._serialized_start=543
-  _globals['_VGAVSERVICE']._serialized_end=725
+  _globals['_WATCHAGENTEVENTSREQUEST']._serialized_start=123
+  _globals['_WATCHAGENTEVENTSREQUEST']._serialized_end=148
+  _globals['_KILLAGENTREQUEST']._serialized_start=150
+  _globals['_KILLAGENTREQUEST']._serialized_end=184
+  _globals['_AGENTSREQUEST']._serialized_start=186
+  _globals['_AGENTSREQUEST']._serialized_end=274
+  _globals['_AGENTSRESPONSE']._serialized_start=277
+  _globals['_AGENTSRESPONSE']._serialized_end=409
+  _globals['_AGENT']._serialized_start=412
+  _globals['_AGENT']._serialized_end=567
+  _globals['_AGENTEVENT']._serialized_start=569
+  _globals['_AGENTEVENT']._serialized_end=651
+  _globals['_VGAVSERVICE']._serialized_start=654
+  _globals['_VGAVSERVICE']._serialized_end=943
 # @@protoc_insertion_point(module_scope)

@@ -568,6 +568,102 @@ func (x *NPSClient) GetOnlineTime() *timestamppb.Timestamp {
 	return nil
 }
 
+type UpdateNPSClientRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Remark        string                 `protobuf:"bytes,2,opt,name=remark,proto3" json:"remark,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateNPSClientRequest) Reset() {
+	*x = UpdateNPSClientRequest{}
+	mi := &file_vgav_nps_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateNPSClientRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateNPSClientRequest) ProtoMessage() {}
+
+func (x *UpdateNPSClientRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_vgav_nps_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateNPSClientRequest.ProtoReflect.Descriptor instead.
+func (*UpdateNPSClientRequest) Descriptor() ([]byte, []int) {
+	return file_vgav_nps_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *UpdateNPSClientRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *UpdateNPSClientRequest) GetRemark() string {
+	if x != nil {
+		return x.Remark
+	}
+	return ""
+}
+
+type DeleteNPSClientRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteNPSClientRequest) Reset() {
+	*x = DeleteNPSClientRequest{}
+	mi := &file_vgav_nps_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteNPSClientRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteNPSClientRequest) ProtoMessage() {}
+
+func (x *DeleteNPSClientRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_vgav_nps_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteNPSClientRequest.ProtoReflect.Descriptor instead.
+func (*DeleteNPSClientRequest) Descriptor() ([]byte, []int) {
+	return file_vgav_nps_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *DeleteNPSClientRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
 var File_vgav_nps_proto protoreflect.FileDescriptor
 
 const file_vgav_nps_proto_rawDesc = "" +
@@ -615,10 +711,17 @@ const file_vgav_nps_proto_rawDesc = "" +
 	"is_connect\x18\b \x01(\bR\tisConnect\x12(\n" +
 	"\x10last_online_time\x18\t \x01(\tR\x0elastOnlineTime\x12;\n" +
 	"\vonline_time\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"onlineTime2\xf5\x02\n" +
+	"onlineTime\"@\n" +
+	"\x16UpdateNPSClientRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
+	"\x06remark\x18\x02 \x01(\tR\x06remark\"(\n" +
+	"\x16DeleteNPSClientRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id2\xa7\x04\n" +
 	"\tNPService\x12`\n" +
 	"\aClients\x12(.fusion.rpc.proto.vgav.NPSClientsRequest\x1a).fusion.rpc.proto.vgav.NPSClientsResponse\"\x00\x12Q\n" +
-	"\tAddClient\x12*.fusion.rpc.proto.vgav.AddNPSClientRequest\x1a\x16.google.protobuf.Empty\"\x00\x12`\n" +
+	"\tAddClient\x12*.fusion.rpc.proto.vgav.AddNPSClientRequest\x1a\x16.google.protobuf.Empty\"\x00\x12W\n" +
+	"\fUpdateClient\x12-.fusion.rpc.proto.vgav.UpdateNPSClientRequest\x1a\x16.google.protobuf.Empty\"\x00\x12W\n" +
+	"\fDeleteClient\x12-.fusion.rpc.proto.vgav.DeleteNPSClientRequest\x1a\x16.google.protobuf.Empty\"\x00\x12`\n" +
 	"\aTunnels\x12(.fusion.rpc.proto.vgav.NPSTunnelsRequest\x1a).fusion.rpc.proto.vgav.NPSTunnelsResponse\"\x00\x12Q\n" +
 	"\tDelTunnel\x12*.fusion.rpc.proto.vgav.NPSDelTunnelRequest\x1a\x16.google.protobuf.Empty\"\x00B\xcf\x01\n" +
 	"\x19com.fusion.rpc.proto.vgavB\bNpsProtoP\x01Z0github.com/elecnova/fusion-rpc-grpc/go/vgav;vgav\xa2\x02\x04FRPV\xaa\x02\x15Fusion.Rpc.Proto.Vgav\xca\x02\x15Fusion\\Rpc\\Proto\\Vgav\xe2\x02!Fusion\\Rpc\\Proto\\Vgav\\GPBMetadata\xea\x02\x18Fusion::Rpc::Proto::Vgavb\x06proto3"
@@ -635,36 +738,42 @@ func file_vgav_nps_proto_rawDescGZIP() []byte {
 	return file_vgav_nps_proto_rawDescData
 }
 
-var file_vgav_nps_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
+var file_vgav_nps_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
 var file_vgav_nps_proto_goTypes = []any{
-	(*NPSDelTunnelRequest)(nil),   // 0: fusion.rpc.proto.vgav.NPSDelTunnelRequest
-	(*NPSTunnelsRequest)(nil),     // 1: fusion.rpc.proto.vgav.NPSTunnelsRequest
-	(*NPSTunnelsResponse)(nil),    // 2: fusion.rpc.proto.vgav.NPSTunnelsResponse
-	(*NPSTunnel)(nil),             // 3: fusion.rpc.proto.vgav.NPSTunnel
-	(*AddNPSClientRequest)(nil),   // 4: fusion.rpc.proto.vgav.AddNPSClientRequest
-	(*NPSClientsRequest)(nil),     // 5: fusion.rpc.proto.vgav.NPSClientsRequest
-	(*NPSClientsResponse)(nil),    // 6: fusion.rpc.proto.vgav.NPSClientsResponse
-	(*NPSClient)(nil),             // 7: fusion.rpc.proto.vgav.NPSClient
-	(*PageInfo)(nil),              // 8: fusion.rpc.proto.vgav.PageInfo
-	(*timestamppb.Timestamp)(nil), // 9: google.protobuf.Timestamp
-	(*emptypb.Empty)(nil),         // 10: google.protobuf.Empty
+	(*NPSDelTunnelRequest)(nil),    // 0: fusion.rpc.proto.vgav.NPSDelTunnelRequest
+	(*NPSTunnelsRequest)(nil),      // 1: fusion.rpc.proto.vgav.NPSTunnelsRequest
+	(*NPSTunnelsResponse)(nil),     // 2: fusion.rpc.proto.vgav.NPSTunnelsResponse
+	(*NPSTunnel)(nil),              // 3: fusion.rpc.proto.vgav.NPSTunnel
+	(*AddNPSClientRequest)(nil),    // 4: fusion.rpc.proto.vgav.AddNPSClientRequest
+	(*NPSClientsRequest)(nil),      // 5: fusion.rpc.proto.vgav.NPSClientsRequest
+	(*NPSClientsResponse)(nil),     // 6: fusion.rpc.proto.vgav.NPSClientsResponse
+	(*NPSClient)(nil),              // 7: fusion.rpc.proto.vgav.NPSClient
+	(*UpdateNPSClientRequest)(nil), // 8: fusion.rpc.proto.vgav.UpdateNPSClientRequest
+	(*DeleteNPSClientRequest)(nil), // 9: fusion.rpc.proto.vgav.DeleteNPSClientRequest
+	(*PageInfo)(nil),               // 10: fusion.rpc.proto.vgav.PageInfo
+	(*timestamppb.Timestamp)(nil),  // 11: google.protobuf.Timestamp
+	(*emptypb.Empty)(nil),          // 12: google.protobuf.Empty
 }
 var file_vgav_nps_proto_depIdxs = []int32{
 	3,  // 0: fusion.rpc.proto.vgav.NPSTunnelsResponse.tunnels:type_name -> fusion.rpc.proto.vgav.NPSTunnel
-	8,  // 1: fusion.rpc.proto.vgav.NPSTunnelsResponse.page_info:type_name -> fusion.rpc.proto.vgav.PageInfo
+	10, // 1: fusion.rpc.proto.vgav.NPSTunnelsResponse.page_info:type_name -> fusion.rpc.proto.vgav.PageInfo
 	7,  // 2: fusion.rpc.proto.vgav.NPSClientsResponse.clients:type_name -> fusion.rpc.proto.vgav.NPSClient
-	8,  // 3: fusion.rpc.proto.vgav.NPSClientsResponse.page_info:type_name -> fusion.rpc.proto.vgav.PageInfo
-	9,  // 4: fusion.rpc.proto.vgav.NPSClient.online_time:type_name -> google.protobuf.Timestamp
+	10, // 3: fusion.rpc.proto.vgav.NPSClientsResponse.page_info:type_name -> fusion.rpc.proto.vgav.PageInfo
+	11, // 4: fusion.rpc.proto.vgav.NPSClient.online_time:type_name -> google.protobuf.Timestamp
 	5,  // 5: fusion.rpc.proto.vgav.NPService.Clients:input_type -> fusion.rpc.proto.vgav.NPSClientsRequest
 	4,  // 6: fusion.rpc.proto.vgav.NPService.AddClient:input_type -> fusion.rpc.proto.vgav.AddNPSClientRequest
-	1,  // 7: fusion.rpc.proto.vgav.NPService.Tunnels:input_type -> fusion.rpc.proto.vgav.NPSTunnelsRequest
-	0,  // 8: fusion.rpc.proto.vgav.NPService.DelTunnel:input_type -> fusion.rpc.proto.vgav.NPSDelTunnelRequest
-	6,  // 9: fusion.rpc.proto.vgav.NPService.Clients:output_type -> fusion.rpc.proto.vgav.NPSClientsResponse
-	10, // 10: fusion.rpc.proto.vgav.NPService.AddClient:output_type -> google.protobuf.Empty
-	2,  // 11: fusion.rpc.proto.vgav.NPService.Tunnels:output_type -> fusion.rpc.proto.vgav.NPSTunnelsResponse
-	10, // 12: fusion.rpc.proto.vgav.NPService.DelTunnel:output_type -> google.protobuf.Empty
-	9,  // [9:13] is the sub-list for method output_type
-	5,  // [5:9] is the sub-list for method input_type
+	8,  // 7: fusion.rpc.proto.vgav.NPService.UpdateClient:input_type -> fusion.rpc.proto.vgav.UpdateNPSClientRequest
+	9,  // 8: fusion.rpc.proto.vgav.NPService.DeleteClient:input_type -> fusion.rpc.proto.vgav.DeleteNPSClientRequest
+	1,  // 9: fusion.rpc.proto.vgav.NPService.Tunnels:input_type -> fusion.rpc.proto.vgav.NPSTunnelsRequest
+	0,  // 10: fusion.rpc.proto.vgav.NPService.DelTunnel:input_type -> fusion.rpc.proto.vgav.NPSDelTunnelRequest
+	6,  // 11: fusion.rpc.proto.vgav.NPService.Clients:output_type -> fusion.rpc.proto.vgav.NPSClientsResponse
+	12, // 12: fusion.rpc.proto.vgav.NPService.AddClient:output_type -> google.protobuf.Empty
+	12, // 13: fusion.rpc.proto.vgav.NPService.UpdateClient:output_type -> google.protobuf.Empty
+	12, // 14: fusion.rpc.proto.vgav.NPService.DeleteClient:output_type -> google.protobuf.Empty
+	2,  // 15: fusion.rpc.proto.vgav.NPService.Tunnels:output_type -> fusion.rpc.proto.vgav.NPSTunnelsResponse
+	12, // 16: fusion.rpc.proto.vgav.NPService.DelTunnel:output_type -> google.protobuf.Empty
+	11, // [11:17] is the sub-list for method output_type
+	5,  // [5:11] is the sub-list for method input_type
 	5,  // [5:5] is the sub-list for extension type_name
 	5,  // [5:5] is the sub-list for extension extendee
 	0,  // [0:5] is the sub-list for field type_name
@@ -682,7 +791,7 @@ func file_vgav_nps_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_vgav_nps_proto_rawDesc), len(file_vgav_nps_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   8,
+			NumMessages:   10,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
