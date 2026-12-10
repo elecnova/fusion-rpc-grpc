@@ -31,6 +31,7 @@ private static final long serialVersionUID = 0L;
     id_ = "";
     remark_ = "";
     ip_ = "";
+    version_ = "";
   }
 
   public static final com.google.protobuf.Descriptors.Descriptor
@@ -193,6 +194,53 @@ private static final long serialVersionUID = 0L;
     }
   }
 
+  public static final int VERSION_FIELD_NUMBER = 6;
+  @SuppressWarnings("serial")
+  private volatile java.lang.Object version_ = "";
+  /**
+   * <pre>
+   * 版本号
+   * </pre>
+   *
+   * <code>string version = 6 [json_name = "version"];</code>
+   * @return The version.
+   */
+  @java.lang.Override
+  public java.lang.String getVersion() {
+    java.lang.Object ref = version_;
+    if (ref instanceof java.lang.String) {
+      return (java.lang.String) ref;
+    } else {
+      com.google.protobuf.ByteString bs = 
+          (com.google.protobuf.ByteString) ref;
+      java.lang.String s = bs.toStringUtf8();
+      version_ = s;
+      return s;
+    }
+  }
+  /**
+   * <pre>
+   * 版本号
+   * </pre>
+   *
+   * <code>string version = 6 [json_name = "version"];</code>
+   * @return The bytes for version.
+   */
+  @java.lang.Override
+  public com.google.protobuf.ByteString
+      getVersionBytes() {
+    java.lang.Object ref = version_;
+    if (ref instanceof java.lang.String) {
+      com.google.protobuf.ByteString b = 
+          com.google.protobuf.ByteString.copyFromUtf8(
+              (java.lang.String) ref);
+      version_ = b;
+      return b;
+    } else {
+      return (com.google.protobuf.ByteString) ref;
+    }
+  }
+
   public static final int IS_CONNECT_FIELD_NUMBER = 5;
   private boolean isConnect_ = false;
   /**
@@ -275,6 +323,9 @@ private static final long serialVersionUID = 0L;
     if (isConnect_ != false) {
       output.writeBool(5, isConnect_);
     }
+    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(version_)) {
+      com.google.protobuf.GeneratedMessage.writeString(output, 6, version_);
+    }
     getUnknownFields().writeTo(output);
   }
   private int computeSerializedSize_0() {
@@ -295,6 +346,9 @@ private static final long serialVersionUID = 0L;
     if (isConnect_ != false) {
       size += com.google.protobuf.CodedOutputStream
         .computeBoolSize(5, isConnect_);
+    }
+    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(version_)) {
+      size += com.google.protobuf.GeneratedMessage.computeStringSize(6, version_);
     }
     return size;
   }
@@ -326,6 +380,8 @@ private static final long serialVersionUID = 0L;
         .equals(other.getRemark())) return false;
     if (!getIp()
         .equals(other.getIp())) return false;
+    if (!getVersion()
+        .equals(other.getVersion())) return false;
     if (getIsConnect()
         != other.getIsConnect()) return false;
     if (hasOnlineTime() != other.hasOnlineTime()) return false;
@@ -350,6 +406,8 @@ private static final long serialVersionUID = 0L;
     hash = (53 * hash) + getRemark().hashCode();
     hash = (37 * hash) + IP_FIELD_NUMBER;
     hash = (53 * hash) + getIp().hashCode();
+    hash = (37 * hash) + VERSION_FIELD_NUMBER;
+    hash = (53 * hash) + getVersion().hashCode();
     hash = (37 * hash) + IS_CONNECT_FIELD_NUMBER;
     hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
         getIsConnect());
@@ -497,6 +555,7 @@ private static final long serialVersionUID = 0L;
       id_ = "";
       remark_ = "";
       ip_ = "";
+      version_ = "";
       isConnect_ = false;
       onlineTime_ = null;
       if (onlineTimeBuilder_ != null) {
@@ -546,10 +605,13 @@ private static final long serialVersionUID = 0L;
         result.ip_ = ip_;
       }
       if (((from_bitField0_ & 0x00000008) != 0)) {
+        result.version_ = version_;
+      }
+      if (((from_bitField0_ & 0x00000010) != 0)) {
         result.isConnect_ = isConnect_;
       }
       int to_bitField0_ = 0;
-      if (((from_bitField0_ & 0x00000010) != 0)) {
+      if (((from_bitField0_ & 0x00000020) != 0)) {
         result.onlineTime_ = onlineTimeBuilder_ == null
             ? onlineTime_
             : onlineTimeBuilder_.build();
@@ -583,6 +645,11 @@ private static final long serialVersionUID = 0L;
       if (!other.getIp().isEmpty()) {
         ip_ = other.ip_;
         bitField0_ |= 0x00000004;
+        onChanged();
+      }
+      if (!other.getVersion().isEmpty()) {
+        version_ = other.version_;
+        bitField0_ |= 0x00000008;
         onChanged();
       }
       if (other.getIsConnect() != false) {
@@ -629,7 +696,7 @@ private static final long serialVersionUID = 0L;
               input.readMessage(
                   internalGetOnlineTimeFieldBuilder().getBuilder(),
                   extensionRegistry);
-              bitField0_ |= 0x00000010;
+              bitField0_ |= 0x00000020;
               break;
             } // case 26
             case 34: {
@@ -639,9 +706,14 @@ private static final long serialVersionUID = 0L;
             } // case 34
             case 40: {
               isConnect_ = input.readBool();
-              bitField0_ |= 0x00000008;
+              bitField0_ |= 0x00000010;
               break;
             } // case 40
+            case 50: {
+              version_ = input.readStringRequireUtf8();
+              bitField0_ |= 0x00000008;
+              break;
+            } // case 50
             default: {
               if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                 done = true; // was an endgroup tag
@@ -935,6 +1007,98 @@ private static final long serialVersionUID = 0L;
       return this;
     }
 
+    private java.lang.Object version_ = "";
+    /**
+     * <pre>
+     * 版本号
+     * </pre>
+     *
+     * <code>string version = 6 [json_name = "version"];</code>
+     * @return The version.
+     */
+    public java.lang.String getVersion() {
+      java.lang.Object ref = version_;
+      if (!(ref instanceof java.lang.String)) {
+        com.google.protobuf.ByteString bs =
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        version_ = s;
+        return s;
+      } else {
+        return (java.lang.String) ref;
+      }
+    }
+    /**
+     * <pre>
+     * 版本号
+     * </pre>
+     *
+     * <code>string version = 6 [json_name = "version"];</code>
+     * @return The bytes for version.
+     */
+    public com.google.protobuf.ByteString
+        getVersionBytes() {
+      java.lang.Object ref = version_;
+      if (ref instanceof String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        version_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+    /**
+     * <pre>
+     * 版本号
+     * </pre>
+     *
+     * <code>string version = 6 [json_name = "version"];</code>
+     * @param value The version to set.
+     * @return This builder for chaining.
+     */
+    public Builder setVersion(
+        java.lang.String value) {
+      java.util.Objects.requireNonNull(value);
+      version_ = value;
+      bitField0_ |= 0x00000008;
+      onChanged();
+      return this;
+    }
+    /**
+     * <pre>
+     * 版本号
+     * </pre>
+     *
+     * <code>string version = 6 [json_name = "version"];</code>
+     * @return This builder for chaining.
+     */
+    public Builder clearVersion() {
+      version_ = getDefaultInstance().getVersion();
+      bitField0_ = (bitField0_ & ~0x00000008);
+      onChanged();
+      return this;
+    }
+    /**
+     * <pre>
+     * 版本号
+     * </pre>
+     *
+     * <code>string version = 6 [json_name = "version"];</code>
+     * @param value The bytes for version to set.
+     * @return This builder for chaining.
+     */
+    public Builder setVersionBytes(
+        com.google.protobuf.ByteString value) {
+      java.util.Objects.requireNonNull(value);
+      checkByteStringIsUtf8(value);
+      version_ = value;
+      bitField0_ |= 0x00000008;
+      onChanged();
+      return this;
+    }
+
     private boolean isConnect_ ;
     /**
      * <pre>
@@ -960,7 +1124,7 @@ private static final long serialVersionUID = 0L;
     public Builder setIsConnect(boolean value) {
 
       isConnect_ = value;
-      bitField0_ |= 0x00000008;
+      bitField0_ |= 0x00000010;
       onChanged();
       return this;
     }
@@ -973,7 +1137,7 @@ private static final long serialVersionUID = 0L;
      * @return This builder for chaining.
      */
     public Builder clearIsConnect() {
-      bitField0_ = (bitField0_ & ~0x00000008);
+      bitField0_ = (bitField0_ & ~0x00000010);
       isConnect_ = false;
       onChanged();
       return this;
@@ -991,7 +1155,7 @@ private static final long serialVersionUID = 0L;
      * @return Whether the onlineTime field is set.
      */
     public boolean hasOnlineTime() {
-      return ((bitField0_ & 0x00000010) != 0);
+      return ((bitField0_ & 0x00000020) != 0);
     }
     /**
      * <pre>
@@ -1022,7 +1186,7 @@ private static final long serialVersionUID = 0L;
       } else {
         onlineTimeBuilder_.setMessage(value);
       }
-      bitField0_ |= 0x00000010;
+      bitField0_ |= 0x00000020;
       onChanged();
       return this;
     }
@@ -1040,7 +1204,7 @@ private static final long serialVersionUID = 0L;
       } else {
         onlineTimeBuilder_.setMessage(builderForValue.build());
       }
-      bitField0_ |= 0x00000010;
+      bitField0_ |= 0x00000020;
       onChanged();
       return this;
     }
@@ -1053,7 +1217,7 @@ private static final long serialVersionUID = 0L;
      */
     public Builder mergeOnlineTime(com.google.protobuf.Timestamp value) {
       if (onlineTimeBuilder_ == null) {
-        if (((bitField0_ & 0x00000010) != 0) &&
+        if (((bitField0_ & 0x00000020) != 0) &&
           onlineTime_ != null &&
           onlineTime_ != com.google.protobuf.Timestamp.getDefaultInstance()) {
           getOnlineTimeBuilder().mergeFrom(value);
@@ -1064,7 +1228,7 @@ private static final long serialVersionUID = 0L;
         onlineTimeBuilder_.mergeFrom(value);
       }
       if (onlineTime_ != null) {
-        bitField0_ |= 0x00000010;
+        bitField0_ |= 0x00000020;
         onChanged();
       }
       return this;
@@ -1077,7 +1241,7 @@ private static final long serialVersionUID = 0L;
      * <code>.google.protobuf.Timestamp online_time = 3 [json_name = "onlineTime"];</code>
      */
     public Builder clearOnlineTime() {
-      bitField0_ = (bitField0_ & ~0x00000010);
+      bitField0_ = (bitField0_ & ~0x00000020);
       onlineTime_ = null;
       if (onlineTimeBuilder_ != null) {
         onlineTimeBuilder_.dispose();
@@ -1094,7 +1258,7 @@ private static final long serialVersionUID = 0L;
      * <code>.google.protobuf.Timestamp online_time = 3 [json_name = "onlineTime"];</code>
      */
     public com.google.protobuf.Timestamp.Builder getOnlineTimeBuilder() {
-      bitField0_ |= 0x00000010;
+      bitField0_ |= 0x00000020;
       onChanged();
       return internalGetOnlineTimeFieldBuilder().getBuilder();
     }

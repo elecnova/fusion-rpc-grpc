@@ -12,7 +12,7 @@ public interface NPSClientOrBuilder extends
 
   /**
    * <pre>
-   * agent ID 同 nps vkey 全局唯一
+   * nps client id
    * </pre>
    *
    * <code>string id = 1 [json_name = "id"];</code>
@@ -21,7 +21,7 @@ public interface NPSClientOrBuilder extends
   java.lang.String getId();
   /**
    * <pre>
-   * agent ID 同 nps vkey 全局唯一
+   * nps client id
    * </pre>
    *
    * <code>string id = 1 [json_name = "id"];</code>

@@ -92,6 +92,46 @@ public interface NPSTunnelOrBuilder extends
 
   /**
    * <pre>
+   * 隧道密码
+   * </pre>
+   *
+   * <code>string password = 9 [json_name = "password"];</code>
+   * @return The password.
+   */
+  java.lang.String getPassword();
+  /**
+   * <pre>
+   * 隧道密码
+   * </pre>
+   *
+   * <code>string password = 9 [json_name = "password"];</code>
+   * @return The bytes for password.
+   */
+  com.google.protobuf.ByteString
+      getPasswordBytes();
+
+  /**
+   * <pre>
+   * VerifyKey
+   * </pre>
+   *
+   * <code>string verify_key = 10 [json_name = "verifyKey"];</code>
+   * @return The verifyKey.
+   */
+  java.lang.String getVerifyKey();
+  /**
+   * <pre>
+   * VerifyKey
+   * </pre>
+   *
+   * <code>string verify_key = 10 [json_name = "verifyKey"];</code>
+   * @return The bytes for verifyKey.
+   */
+  com.google.protobuf.ByteString
+      getVerifyKeyBytes();
+
+  /**
+   * <pre>
    * 隧道状态
    * </pre>
    *
@@ -129,24 +169,4 @@ public interface NPSTunnelOrBuilder extends
    * @return The isConnect.
    */
   boolean getIsConnect();
-
-  /**
-   * <pre>
-   * 隧道密码
-   * </pre>
-   *
-   * <code>string password = 9 [json_name = "password"];</code>
-   * @return The password.
-   */
-  java.lang.String getPassword();
-  /**
-   * <pre>
-   * 隧道密码
-   * </pre>
-   *
-   * <code>string password = 9 [json_name = "password"];</code>
-   * @return The bytes for password.
-   */
-  com.google.protobuf.ByteString
-      getPasswordBytes();
 }

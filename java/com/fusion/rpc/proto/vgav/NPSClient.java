@@ -59,7 +59,7 @@ private static final long serialVersionUID = 0L;
   private volatile java.lang.Object id_ = "";
   /**
    * <pre>
-   * agent ID 同 nps vkey 全局唯一
+   * nps client id
    * </pre>
    *
    * <code>string id = 1 [json_name = "id"];</code>
@@ -80,7 +80,7 @@ private static final long serialVersionUID = 0L;
   }
   /**
    * <pre>
-   * agent ID 同 nps vkey 全局唯一
+   * nps client id
    * </pre>
    *
    * <code>string id = 1 [json_name = "id"];</code>
@@ -845,7 +845,7 @@ private static final long serialVersionUID = 0L;
     private java.lang.Object id_ = "";
     /**
      * <pre>
-     * agent ID 同 nps vkey 全局唯一
+     * nps client id
      * </pre>
      *
      * <code>string id = 1 [json_name = "id"];</code>
@@ -865,7 +865,7 @@ private static final long serialVersionUID = 0L;
     }
     /**
      * <pre>
-     * agent ID 同 nps vkey 全局唯一
+     * nps client id
      * </pre>
      *
      * <code>string id = 1 [json_name = "id"];</code>
@@ -886,7 +886,7 @@ private static final long serialVersionUID = 0L;
     }
     /**
      * <pre>
-     * agent ID 同 nps vkey 全局唯一
+     * nps client id
      * </pre>
      *
      * <code>string id = 1 [json_name = "id"];</code>
@@ -903,7 +903,7 @@ private static final long serialVersionUID = 0L;
     }
     /**
      * <pre>
-     * agent ID 同 nps vkey 全局唯一
+     * nps client id
      * </pre>
      *
      * <code>string id = 1 [json_name = "id"];</code>
@@ -917,7 +917,7 @@ private static final long serialVersionUID = 0L;
     }
     /**
      * <pre>
-     * agent ID 同 nps vkey 全局唯一
+     * nps client id
      * </pre>
      *
      * <code>string id = 1 [json_name = "id"];</code>

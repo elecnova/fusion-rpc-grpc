@@ -224,6 +224,8 @@ type Agent struct {
 	Remark string `protobuf:"bytes,2,opt,name=remark,proto3" json:"remark,omitempty"`
 	// Agent 地址
 	Ip string `protobuf:"bytes,4,opt,name=ip,proto3" json:"ip,omitempty"`
+	// 版本号
+	Version string `protobuf:"bytes,6,opt,name=version,proto3" json:"version,omitempty"`
 	// 连接
 	IsConnect bool `protobuf:"varint,5,opt,name=is_connect,json=isConnect,proto3" json:"is_connect,omitempty"`
 	// 上线时间
@@ -279,6 +281,13 @@ func (x *Agent) GetRemark() string {
 func (x *Agent) GetIp() string {
 	if x != nil {
 		return x.Ip
+	}
+	return ""
+}
+
+func (x *Agent) GetVersion() string {
+	if x != nil {
+		return x.Version
 	}
 	return ""
 }
@@ -364,11 +373,12 @@ const file_vgav_vgav_proto_rawDesc = "" +
 	"\x06search\x18\x03 \x01(\tR\x06search\"\x84\x01\n" +
 	"\x0eAgentsResponse\x124\n" +
 	"\x06agents\x18\x01 \x03(\v2\x1c.fusion.rpc.proto.vgav.AgentR\x06agents\x12<\n" +
-	"\tpage_info\x18\x02 \x01(\v2\x1f.fusion.rpc.proto.vgav.PageInfoR\bpageInfo\"\x9b\x01\n" +
+	"\tpage_info\x18\x02 \x01(\v2\x1f.fusion.rpc.proto.vgav.PageInfoR\bpageInfo\"\xb5\x01\n" +
 	"\x05Agent\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
 	"\x06remark\x18\x02 \x01(\tR\x06remark\x12\x0e\n" +
-	"\x02ip\x18\x04 \x01(\tR\x02ip\x12\x1d\n" +
+	"\x02ip\x18\x04 \x01(\tR\x02ip\x12\x18\n" +
+	"\aversion\x18\x06 \x01(\tR\aversion\x12\x1d\n" +
 	"\n" +
 	"is_connect\x18\x05 \x01(\bR\tisConnect\x12;\n" +
 	"\vonline_time\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\n" +

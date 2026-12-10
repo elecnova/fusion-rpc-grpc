@@ -189,6 +189,10 @@ type NPSTunnel struct {
 	Remark string `protobuf:"bytes,3,opt,name=remark,proto3" json:"remark,omitempty"`
 	// 目标地址 ip:port
 	TargetStr string `protobuf:"bytes,4,opt,name=target_str,json=targetStr,proto3" json:"target_str,omitempty"`
+	// 隧道密码
+	Password string `protobuf:"bytes,9,opt,name=password,proto3" json:"password,omitempty"`
+	// VerifyKey
+	VerifyKey string `protobuf:"bytes,10,opt,name=verify_key,json=verifyKey,proto3" json:"verify_key,omitempty"`
 	// 隧道状态
 	Status bool `protobuf:"varint,5,opt,name=status,proto3" json:"status,omitempty"`
 	// 客户端状态
@@ -196,9 +200,7 @@ type NPSTunnel struct {
 	// 客户端连接状态
 	ClientIsConnect bool `protobuf:"varint,7,opt,name=client_is_connect,json=clientIsConnect,proto3" json:"client_is_connect,omitempty"`
 	// 隧道连接状态
-	IsConnect bool `protobuf:"varint,8,opt,name=is_connect,json=isConnect,proto3" json:"is_connect,omitempty"`
-	// 隧道密码
-	Password      string `protobuf:"bytes,9,opt,name=password,proto3" json:"password,omitempty"`
+	IsConnect     bool `protobuf:"varint,8,opt,name=is_connect,json=isConnect,proto3" json:"is_connect,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -261,6 +263,20 @@ func (x *NPSTunnel) GetTargetStr() string {
 	return ""
 }
 
+func (x *NPSTunnel) GetPassword() string {
+	if x != nil {
+		return x.Password
+	}
+	return ""
+}
+
+func (x *NPSTunnel) GetVerifyKey() string {
+	if x != nil {
+		return x.VerifyKey
+	}
+	return ""
+}
+
 func (x *NPSTunnel) GetStatus() bool {
 	if x != nil {
 		return x.Status
@@ -287,13 +303,6 @@ func (x *NPSTunnel) GetIsConnect() bool {
 		return x.IsConnect
 	}
 	return false
-}
-
-func (x *NPSTunnel) GetPassword() string {
-	if x != nil {
-		return x.Password
-	}
-	return ""
 }
 
 type AddNPSClientRequest struct {
@@ -462,7 +471,7 @@ func (x *NPSClientsResponse) GetPageInfo() *PageInfo {
 
 type NPSClient struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// agent ID 同 nps vkey 全局唯一
+	// nps client id
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	// 备注
 	Remark string `protobuf:"bytes,2,opt,name=remark,proto3" json:"remark,omitempty"`
@@ -677,19 +686,22 @@ const file_vgav_nps_proto_rawDesc = "" +
 	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\"\x8e\x01\n" +
 	"\x12NPSTunnelsResponse\x12:\n" +
 	"\atunnels\x18\x01 \x03(\v2 .fusion.rpc.proto.vgav.NPSTunnelR\atunnels\x12<\n" +
-	"\tpage_info\x18\x02 \x01(\v2\x1f.fusion.rpc.proto.vgav.PageInfoR\bpageInfo\"\x93\x02\n" +
+	"\tpage_info\x18\x02 \x01(\v2\x1f.fusion.rpc.proto.vgav.PageInfoR\bpageInfo\"\xb2\x02\n" +
 	"\tNPSTunnel\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1b\n" +
 	"\tclient_id\x18\x02 \x01(\tR\bclientId\x12\x16\n" +
 	"\x06remark\x18\x03 \x01(\tR\x06remark\x12\x1d\n" +
 	"\n" +
-	"target_str\x18\x04 \x01(\tR\ttargetStr\x12\x16\n" +
+	"target_str\x18\x04 \x01(\tR\ttargetStr\x12\x1a\n" +
+	"\bpassword\x18\t \x01(\tR\bpassword\x12\x1d\n" +
+	"\n" +
+	"verify_key\x18\n" +
+	" \x01(\tR\tverifyKey\x12\x16\n" +
 	"\x06status\x18\x05 \x01(\bR\x06status\x12#\n" +
 	"\rclient_status\x18\x06 \x01(\bR\fclientStatus\x12*\n" +
 	"\x11client_is_connect\x18\a \x01(\bR\x0fclientIsConnect\x12\x1d\n" +
 	"\n" +
-	"is_connect\x18\b \x01(\bR\tisConnect\x12\x1a\n" +
-	"\bpassword\x18\t \x01(\tR\bpassword\"A\n" +
+	"is_connect\x18\b \x01(\bR\tisConnect\"A\n" +
 	"\x13AddNPSClientRequest\x12\x16\n" +
 	"\x06remark\x18\x01 \x01(\tR\x06remark\x12\x12\n" +
 	"\x04vkey\x18\x02 \x01(\tR\x04vkey\"\\\n" +

@@ -33,6 +33,12 @@ class Agent extends \Google\Protobuf\Internal\Message
      */
     protected $ip = '';
     /**
+     * 版本号
+     *
+     * Generated from protobuf field <code>string version = 6 [json_name = "version"];</code>
+     */
+    protected $version = '';
+    /**
      * 连接
      *
      * Generated from protobuf field <code>bool is_connect = 5 [json_name = "isConnect"];</code>
@@ -57,6 +63,8 @@ class Agent extends \Google\Protobuf\Internal\Message
      *           备注
      *     @type string $ip
      *           Agent 地址
+     *     @type string $version
+     *           版本号
      *     @type bool $is_connect
      *           连接
      *     @type \Google\Protobuf\Timestamp $online_time
@@ -143,6 +151,32 @@ class Agent extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkString($var, true);
         $this->ip = $var;
+
+        return $this;
+    }
+
+    /**
+     * 版本号
+     *
+     * Generated from protobuf field <code>string version = 6 [json_name = "version"];</code>
+     * @return string
+     */
+    public function getVersion()
+    {
+        return $this->version;
+    }
+
+    /**
+     * 版本号
+     *
+     * Generated from protobuf field <code>string version = 6 [json_name = "version"];</code>
+     * @param string $var
+     * @return $this
+     */
+    public function setVersion(string $var)
+    {
+        GPBUtil::checkString($var, true);
+        $this->version = $var;
 
         return $this;
     }

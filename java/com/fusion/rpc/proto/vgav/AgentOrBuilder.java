@@ -72,6 +72,26 @@ public interface AgentOrBuilder extends
 
   /**
    * <pre>
+   * 版本号
+   * </pre>
+   *
+   * <code>string version = 6 [json_name = "version"];</code>
+   * @return The version.
+   */
+  java.lang.String getVersion();
+  /**
+   * <pre>
+   * 版本号
+   * </pre>
+   *
+   * <code>string version = 6 [json_name = "version"];</code>
+   * @return The bytes for version.
+   */
+  com.google.protobuf.ByteString
+      getVersionBytes();
+
+  /**
+   * <pre>
    * 连接
    * </pre>
    *

@@ -756,6 +756,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED NPSTunnel final : public ::google::
     kRemarkFieldNumber = 3,
     kTargetStrFieldNumber = 4,
     kPasswordFieldNumber = 9,
+    kVerifyKeyFieldNumber = 10,
     kStatusFieldNumber = 5,
     kClientStatusFieldNumber = 6,
     kClientIsConnectFieldNumber = 7,
@@ -836,6 +837,21 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED NPSTunnel final : public ::google::
   ::std::string* PROTOBUF_NONNULL _internal_mutable_password();
 
   public:
+  // string verify_key = 10 [json_name = "verifyKey"];
+  void clear_verify_key() ;
+  [[nodiscard]] const ::std::string& verify_key() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_verify_key(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_verify_key();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_verify_key();
+  void set_allocated_verify_key(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_verify_key() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_verify_key(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_verify_key();
+
+  public:
   // bool status = 5 [json_name = "status"];
   void clear_status() ;
   [[nodiscard]] bool status() const;
@@ -880,8 +896,8 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED NPSTunnel final : public ::google::
  private:
   class _Internal;
   using ParseTableT_ =
-      ::google::protobuf::internal::TcParseTable<4, 9,
-                          0, 83,
+      ::google::protobuf::internal::TcParseTable<4, 10,
+                          0, 93,
                           2>;
   static constexpr ParseTableT_ InternalGenerateParseTable_(
       const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL class_data);
@@ -914,6 +930,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED NPSTunnel final : public ::google::
     ::google::protobuf::internal::ArenaStringPtr remark_;
     ::google::protobuf::internal::ArenaStringPtr target_str_;
     ::google::protobuf::internal::ArenaStringPtr password_;
+    ::google::protobuf::internal::ArenaStringPtr verify_key_;
     bool status_;
     bool client_status_;
     bool client_is_connect_;
@@ -3168,102 +3185,6 @@ inline void NPSTunnel::set_allocated_target_str(::std::string* PROTOBUF_NULLABLE
   // @@protoc_insertion_point(field_set_allocated:fusion.rpc.proto.vgav.NPSTunnel.target_str)
 }
 
-// bool status = 5 [json_name = "status"];
-inline void NPSTunnel::clear_status() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.status_ = false;
-  ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
-}
-inline bool NPSTunnel::status() const {
-  // @@protoc_insertion_point(field_get:fusion.rpc.proto.vgav.NPSTunnel.status)
-  return _internal_status();
-}
-inline void NPSTunnel::set_status(bool value) {
-  _internal_set_status(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
-  // @@protoc_insertion_point(field_set:fusion.rpc.proto.vgav.NPSTunnel.status)
-}
-inline bool NPSTunnel::_internal_status() const {
-  ::google::protobuf::internal::TSanRead(&_impl_);
-  return _impl_.status_;
-}
-inline void NPSTunnel::_internal_set_status(bool value) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.status_ = value;
-}
-
-// bool client_status = 6 [json_name = "clientStatus"];
-inline void NPSTunnel::clear_client_status() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.client_status_ = false;
-  ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
-}
-inline bool NPSTunnel::client_status() const {
-  // @@protoc_insertion_point(field_get:fusion.rpc.proto.vgav.NPSTunnel.client_status)
-  return _internal_client_status();
-}
-inline void NPSTunnel::set_client_status(bool value) {
-  _internal_set_client_status(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
-  // @@protoc_insertion_point(field_set:fusion.rpc.proto.vgav.NPSTunnel.client_status)
-}
-inline bool NPSTunnel::_internal_client_status() const {
-  ::google::protobuf::internal::TSanRead(&_impl_);
-  return _impl_.client_status_;
-}
-inline void NPSTunnel::_internal_set_client_status(bool value) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.client_status_ = value;
-}
-
-// bool client_is_connect = 7 [json_name = "clientIsConnect"];
-inline void NPSTunnel::clear_client_is_connect() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.client_is_connect_ = false;
-  ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
-}
-inline bool NPSTunnel::client_is_connect() const {
-  // @@protoc_insertion_point(field_get:fusion.rpc.proto.vgav.NPSTunnel.client_is_connect)
-  return _internal_client_is_connect();
-}
-inline void NPSTunnel::set_client_is_connect(bool value) {
-  _internal_set_client_is_connect(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
-  // @@protoc_insertion_point(field_set:fusion.rpc.proto.vgav.NPSTunnel.client_is_connect)
-}
-inline bool NPSTunnel::_internal_client_is_connect() const {
-  ::google::protobuf::internal::TSanRead(&_impl_);
-  return _impl_.client_is_connect_;
-}
-inline void NPSTunnel::_internal_set_client_is_connect(bool value) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.client_is_connect_ = value;
-}
-
-// bool is_connect = 8 [json_name = "isConnect"];
-inline void NPSTunnel::clear_is_connect() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.is_connect_ = false;
-  ClearHasBit(_impl_._has_bits_[0], 0x00000100U);
-}
-inline bool NPSTunnel::is_connect() const {
-  // @@protoc_insertion_point(field_get:fusion.rpc.proto.vgav.NPSTunnel.is_connect)
-  return _internal_is_connect();
-}
-inline void NPSTunnel::set_is_connect(bool value) {
-  _internal_set_is_connect(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000100U);
-  // @@protoc_insertion_point(field_set:fusion.rpc.proto.vgav.NPSTunnel.is_connect)
-}
-inline bool NPSTunnel::_internal_is_connect() const {
-  ::google::protobuf::internal::TSanRead(&_impl_);
-  return _impl_.is_connect_;
-}
-inline void NPSTunnel::_internal_set_is_connect(bool value) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.is_connect_ = value;
-}
-
 // string password = 9 [json_name = "password"];
 inline void NPSTunnel::clear_password() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
@@ -3326,6 +3247,166 @@ inline void NPSTunnel::set_allocated_password(::std::string* PROTOBUF_NULLABLE v
     _impl_.password_.Set("", GetArena());
   }
   // @@protoc_insertion_point(field_set_allocated:fusion.rpc.proto.vgav.NPSTunnel.password)
+}
+
+// string verify_key = 10 [json_name = "verifyKey"];
+inline void NPSTunnel::clear_verify_key() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.verify_key_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+}
+inline const ::std::string& NPSTunnel::verify_key() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:fusion.rpc.proto.vgav.NPSTunnel.verify_key)
+  return _internal_verify_key();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void NPSTunnel::set_verify_key(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  _impl_.verify_key_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:fusion.rpc.proto.vgav.NPSTunnel.verify_key)
+}
+inline ::std::string* PROTOBUF_NONNULL NPSTunnel::mutable_verify_key()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  ::std::string* _s = _internal_mutable_verify_key();
+  // @@protoc_insertion_point(field_mutable:fusion.rpc.proto.vgav.NPSTunnel.verify_key)
+  return _s;
+}
+inline const ::std::string& NPSTunnel::_internal_verify_key() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.verify_key_.Get();
+}
+inline void NPSTunnel::_internal_set_verify_key(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.verify_key_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL NPSTunnel::_internal_mutable_verify_key() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.verify_key_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE NPSTunnel::release_verify_key() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:fusion.rpc.proto.vgav.NPSTunnel.verify_key)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000020U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+  auto* released = _impl_.verify_key_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.verify_key_.Set("", GetArena());
+  }
+  return released;
+}
+inline void NPSTunnel::set_allocated_verify_key(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+  }
+  _impl_.verify_key_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.verify_key_.IsDefault()) {
+    _impl_.verify_key_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:fusion.rpc.proto.vgav.NPSTunnel.verify_key)
+}
+
+// bool status = 5 [json_name = "status"];
+inline void NPSTunnel::clear_status() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.status_ = false;
+  ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
+}
+inline bool NPSTunnel::status() const {
+  // @@protoc_insertion_point(field_get:fusion.rpc.proto.vgav.NPSTunnel.status)
+  return _internal_status();
+}
+inline void NPSTunnel::set_status(bool value) {
+  _internal_set_status(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  // @@protoc_insertion_point(field_set:fusion.rpc.proto.vgav.NPSTunnel.status)
+}
+inline bool NPSTunnel::_internal_status() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.status_;
+}
+inline void NPSTunnel::_internal_set_status(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.status_ = value;
+}
+
+// bool client_status = 6 [json_name = "clientStatus"];
+inline void NPSTunnel::clear_client_status() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.client_status_ = false;
+  ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
+}
+inline bool NPSTunnel::client_status() const {
+  // @@protoc_insertion_point(field_get:fusion.rpc.proto.vgav.NPSTunnel.client_status)
+  return _internal_client_status();
+}
+inline void NPSTunnel::set_client_status(bool value) {
+  _internal_set_client_status(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  // @@protoc_insertion_point(field_set:fusion.rpc.proto.vgav.NPSTunnel.client_status)
+}
+inline bool NPSTunnel::_internal_client_status() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.client_status_;
+}
+inline void NPSTunnel::_internal_set_client_status(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.client_status_ = value;
+}
+
+// bool client_is_connect = 7 [json_name = "clientIsConnect"];
+inline void NPSTunnel::clear_client_is_connect() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.client_is_connect_ = false;
+  ClearHasBit(_impl_._has_bits_[0], 0x00000100U);
+}
+inline bool NPSTunnel::client_is_connect() const {
+  // @@protoc_insertion_point(field_get:fusion.rpc.proto.vgav.NPSTunnel.client_is_connect)
+  return _internal_client_is_connect();
+}
+inline void NPSTunnel::set_client_is_connect(bool value) {
+  _internal_set_client_is_connect(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000100U);
+  // @@protoc_insertion_point(field_set:fusion.rpc.proto.vgav.NPSTunnel.client_is_connect)
+}
+inline bool NPSTunnel::_internal_client_is_connect() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.client_is_connect_;
+}
+inline void NPSTunnel::_internal_set_client_is_connect(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.client_is_connect_ = value;
+}
+
+// bool is_connect = 8 [json_name = "isConnect"];
+inline void NPSTunnel::clear_is_connect() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.is_connect_ = false;
+  ClearHasBit(_impl_._has_bits_[0], 0x00000200U);
+}
+inline bool NPSTunnel::is_connect() const {
+  // @@protoc_insertion_point(field_get:fusion.rpc.proto.vgav.NPSTunnel.is_connect)
+  return _internal_is_connect();
+}
+inline void NPSTunnel::set_is_connect(bool value) {
+  _internal_set_is_connect(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000200U);
+  // @@protoc_insertion_point(field_set:fusion.rpc.proto.vgav.NPSTunnel.is_connect)
+}
+inline bool NPSTunnel::_internal_is_connect() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.is_connect_;
+}
+inline void NPSTunnel::_internal_set_is_connect(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.is_connect_ = value;
 }
 
 // -------------------------------------------------------------------

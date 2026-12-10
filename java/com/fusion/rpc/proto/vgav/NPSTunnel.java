@@ -33,6 +33,7 @@ private static final long serialVersionUID = 0L;
     remark_ = "";
     targetStr_ = "";
     password_ = "";
+    verifyKey_ = "";
   }
 
   public static final com.google.protobuf.Descriptors.Descriptor
@@ -241,6 +242,100 @@ private static final long serialVersionUID = 0L;
     }
   }
 
+  public static final int PASSWORD_FIELD_NUMBER = 9;
+  @SuppressWarnings("serial")
+  private volatile java.lang.Object password_ = "";
+  /**
+   * <pre>
+   * 隧道密码
+   * </pre>
+   *
+   * <code>string password = 9 [json_name = "password"];</code>
+   * @return The password.
+   */
+  @java.lang.Override
+  public java.lang.String getPassword() {
+    java.lang.Object ref = password_;
+    if (ref instanceof java.lang.String) {
+      return (java.lang.String) ref;
+    } else {
+      com.google.protobuf.ByteString bs = 
+          (com.google.protobuf.ByteString) ref;
+      java.lang.String s = bs.toStringUtf8();
+      password_ = s;
+      return s;
+    }
+  }
+  /**
+   * <pre>
+   * 隧道密码
+   * </pre>
+   *
+   * <code>string password = 9 [json_name = "password"];</code>
+   * @return The bytes for password.
+   */
+  @java.lang.Override
+  public com.google.protobuf.ByteString
+      getPasswordBytes() {
+    java.lang.Object ref = password_;
+    if (ref instanceof java.lang.String) {
+      com.google.protobuf.ByteString b = 
+          com.google.protobuf.ByteString.copyFromUtf8(
+              (java.lang.String) ref);
+      password_ = b;
+      return b;
+    } else {
+      return (com.google.protobuf.ByteString) ref;
+    }
+  }
+
+  public static final int VERIFY_KEY_FIELD_NUMBER = 10;
+  @SuppressWarnings("serial")
+  private volatile java.lang.Object verifyKey_ = "";
+  /**
+   * <pre>
+   * VerifyKey
+   * </pre>
+   *
+   * <code>string verify_key = 10 [json_name = "verifyKey"];</code>
+   * @return The verifyKey.
+   */
+  @java.lang.Override
+  public java.lang.String getVerifyKey() {
+    java.lang.Object ref = verifyKey_;
+    if (ref instanceof java.lang.String) {
+      return (java.lang.String) ref;
+    } else {
+      com.google.protobuf.ByteString bs = 
+          (com.google.protobuf.ByteString) ref;
+      java.lang.String s = bs.toStringUtf8();
+      verifyKey_ = s;
+      return s;
+    }
+  }
+  /**
+   * <pre>
+   * VerifyKey
+   * </pre>
+   *
+   * <code>string verify_key = 10 [json_name = "verifyKey"];</code>
+   * @return The bytes for verifyKey.
+   */
+  @java.lang.Override
+  public com.google.protobuf.ByteString
+      getVerifyKeyBytes() {
+    java.lang.Object ref = verifyKey_;
+    if (ref instanceof java.lang.String) {
+      com.google.protobuf.ByteString b = 
+          com.google.protobuf.ByteString.copyFromUtf8(
+              (java.lang.String) ref);
+      verifyKey_ = b;
+      return b;
+    } else {
+      return (com.google.protobuf.ByteString) ref;
+    }
+  }
+
   public static final int STATUS_FIELD_NUMBER = 5;
   private boolean status_ = false;
   /**
@@ -301,53 +396,6 @@ private static final long serialVersionUID = 0L;
     return isConnect_;
   }
 
-  public static final int PASSWORD_FIELD_NUMBER = 9;
-  @SuppressWarnings("serial")
-  private volatile java.lang.Object password_ = "";
-  /**
-   * <pre>
-   * 隧道密码
-   * </pre>
-   *
-   * <code>string password = 9 [json_name = "password"];</code>
-   * @return The password.
-   */
-  @java.lang.Override
-  public java.lang.String getPassword() {
-    java.lang.Object ref = password_;
-    if (ref instanceof java.lang.String) {
-      return (java.lang.String) ref;
-    } else {
-      com.google.protobuf.ByteString bs = 
-          (com.google.protobuf.ByteString) ref;
-      java.lang.String s = bs.toStringUtf8();
-      password_ = s;
-      return s;
-    }
-  }
-  /**
-   * <pre>
-   * 隧道密码
-   * </pre>
-   *
-   * <code>string password = 9 [json_name = "password"];</code>
-   * @return The bytes for password.
-   */
-  @java.lang.Override
-  public com.google.protobuf.ByteString
-      getPasswordBytes() {
-    java.lang.Object ref = password_;
-    if (ref instanceof java.lang.String) {
-      com.google.protobuf.ByteString b = 
-          com.google.protobuf.ByteString.copyFromUtf8(
-              (java.lang.String) ref);
-      password_ = b;
-      return b;
-    } else {
-      return (com.google.protobuf.ByteString) ref;
-    }
-  }
-
   private byte memoizedIsInitialized = -1;
   @java.lang.Override
   public final boolean isInitialized() {
@@ -389,6 +437,9 @@ private static final long serialVersionUID = 0L;
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(password_)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 9, password_);
     }
+    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(verifyKey_)) {
+      com.google.protobuf.GeneratedMessage.writeString(output, 10, verifyKey_);
+    }
     getUnknownFields().writeTo(output);
   }
   private int computeSerializedSize_0() {
@@ -424,6 +475,9 @@ private static final long serialVersionUID = 0L;
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(password_)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(9, password_);
     }
+    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(verifyKey_)) {
+      size += com.google.protobuf.GeneratedMessage.computeStringSize(10, verifyKey_);
+    }
     return size;
   }
   @java.lang.Override
@@ -456,6 +510,10 @@ private static final long serialVersionUID = 0L;
         .equals(other.getRemark())) return false;
     if (!getTargetStr()
         .equals(other.getTargetStr())) return false;
+    if (!getPassword()
+        .equals(other.getPassword())) return false;
+    if (!getVerifyKey()
+        .equals(other.getVerifyKey())) return false;
     if (getStatus()
         != other.getStatus()) return false;
     if (getClientStatus()
@@ -464,8 +522,6 @@ private static final long serialVersionUID = 0L;
         != other.getClientIsConnect()) return false;
     if (getIsConnect()
         != other.getIsConnect()) return false;
-    if (!getPassword()
-        .equals(other.getPassword())) return false;
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
   }
@@ -485,6 +541,10 @@ private static final long serialVersionUID = 0L;
     hash = (53 * hash) + getRemark().hashCode();
     hash = (37 * hash) + TARGET_STR_FIELD_NUMBER;
     hash = (53 * hash) + getTargetStr().hashCode();
+    hash = (37 * hash) + PASSWORD_FIELD_NUMBER;
+    hash = (53 * hash) + getPassword().hashCode();
+    hash = (37 * hash) + VERIFY_KEY_FIELD_NUMBER;
+    hash = (53 * hash) + getVerifyKey().hashCode();
     hash = (37 * hash) + STATUS_FIELD_NUMBER;
     hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
         getStatus());
@@ -497,8 +557,6 @@ private static final long serialVersionUID = 0L;
     hash = (37 * hash) + IS_CONNECT_FIELD_NUMBER;
     hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
         getIsConnect());
-    hash = (37 * hash) + PASSWORD_FIELD_NUMBER;
-    hash = (53 * hash) + getPassword().hashCode();
     hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
     return hash;
@@ -634,11 +692,12 @@ private static final long serialVersionUID = 0L;
       clientId_ = "";
       remark_ = "";
       targetStr_ = "";
+      password_ = "";
+      verifyKey_ = "";
       status_ = false;
       clientStatus_ = false;
       clientIsConnect_ = false;
       isConnect_ = false;
-      password_ = "";
       return this;
     }
 
@@ -685,19 +744,22 @@ private static final long serialVersionUID = 0L;
         result.targetStr_ = targetStr_;
       }
       if (((from_bitField0_ & 0x00000010) != 0)) {
-        result.status_ = status_;
+        result.password_ = password_;
       }
       if (((from_bitField0_ & 0x00000020) != 0)) {
-        result.clientStatus_ = clientStatus_;
+        result.verifyKey_ = verifyKey_;
       }
       if (((from_bitField0_ & 0x00000040) != 0)) {
-        result.clientIsConnect_ = clientIsConnect_;
+        result.status_ = status_;
       }
       if (((from_bitField0_ & 0x00000080) != 0)) {
-        result.isConnect_ = isConnect_;
+        result.clientStatus_ = clientStatus_;
       }
       if (((from_bitField0_ & 0x00000100) != 0)) {
-        result.password_ = password_;
+        result.clientIsConnect_ = clientIsConnect_;
+      }
+      if (((from_bitField0_ & 0x00000200) != 0)) {
+        result.isConnect_ = isConnect_;
       }
     }
 
@@ -733,6 +795,16 @@ private static final long serialVersionUID = 0L;
         bitField0_ |= 0x00000008;
         onChanged();
       }
+      if (!other.getPassword().isEmpty()) {
+        password_ = other.password_;
+        bitField0_ |= 0x00000010;
+        onChanged();
+      }
+      if (!other.getVerifyKey().isEmpty()) {
+        verifyKey_ = other.verifyKey_;
+        bitField0_ |= 0x00000020;
+        onChanged();
+      }
       if (other.getStatus() != false) {
         setStatus(other.getStatus());
       }
@@ -744,11 +816,6 @@ private static final long serialVersionUID = 0L;
       }
       if (other.getIsConnect() != false) {
         setIsConnect(other.getIsConnect());
-      }
-      if (!other.getPassword().isEmpty()) {
-        password_ = other.password_;
-        bitField0_ |= 0x00000100;
-        onChanged();
       }
       this.mergeUnknownFields(other.getUnknownFields());
       onChanged();
@@ -796,29 +863,34 @@ private static final long serialVersionUID = 0L;
             } // case 34
             case 40: {
               status_ = input.readBool();
-              bitField0_ |= 0x00000010;
+              bitField0_ |= 0x00000040;
               break;
             } // case 40
             case 48: {
               clientStatus_ = input.readBool();
-              bitField0_ |= 0x00000020;
+              bitField0_ |= 0x00000080;
               break;
             } // case 48
             case 56: {
               clientIsConnect_ = input.readBool();
-              bitField0_ |= 0x00000040;
+              bitField0_ |= 0x00000100;
               break;
             } // case 56
             case 64: {
               isConnect_ = input.readBool();
-              bitField0_ |= 0x00000080;
+              bitField0_ |= 0x00000200;
               break;
             } // case 64
             case 74: {
               password_ = input.readStringRequireUtf8();
-              bitField0_ |= 0x00000100;
+              bitField0_ |= 0x00000010;
               break;
             } // case 74
+            case 82: {
+              verifyKey_ = input.readStringRequireUtf8();
+              bitField0_ |= 0x00000020;
+              break;
+            } // case 82
             default: {
               if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                 done = true; // was an endgroup tag
@@ -1204,182 +1276,6 @@ private static final long serialVersionUID = 0L;
       return this;
     }
 
-    private boolean status_ ;
-    /**
-     * <pre>
-     * 隧道状态
-     * </pre>
-     *
-     * <code>bool status = 5 [json_name = "status"];</code>
-     * @return The status.
-     */
-    @java.lang.Override
-    public boolean getStatus() {
-      return status_;
-    }
-    /**
-     * <pre>
-     * 隧道状态
-     * </pre>
-     *
-     * <code>bool status = 5 [json_name = "status"];</code>
-     * @param value The status to set.
-     * @return This builder for chaining.
-     */
-    public Builder setStatus(boolean value) {
-
-      status_ = value;
-      bitField0_ |= 0x00000010;
-      onChanged();
-      return this;
-    }
-    /**
-     * <pre>
-     * 隧道状态
-     * </pre>
-     *
-     * <code>bool status = 5 [json_name = "status"];</code>
-     * @return This builder for chaining.
-     */
-    public Builder clearStatus() {
-      bitField0_ = (bitField0_ & ~0x00000010);
-      status_ = false;
-      onChanged();
-      return this;
-    }
-
-    private boolean clientStatus_ ;
-    /**
-     * <pre>
-     * 客户端状态
-     * </pre>
-     *
-     * <code>bool client_status = 6 [json_name = "clientStatus"];</code>
-     * @return The clientStatus.
-     */
-    @java.lang.Override
-    public boolean getClientStatus() {
-      return clientStatus_;
-    }
-    /**
-     * <pre>
-     * 客户端状态
-     * </pre>
-     *
-     * <code>bool client_status = 6 [json_name = "clientStatus"];</code>
-     * @param value The clientStatus to set.
-     * @return This builder for chaining.
-     */
-    public Builder setClientStatus(boolean value) {
-
-      clientStatus_ = value;
-      bitField0_ |= 0x00000020;
-      onChanged();
-      return this;
-    }
-    /**
-     * <pre>
-     * 客户端状态
-     * </pre>
-     *
-     * <code>bool client_status = 6 [json_name = "clientStatus"];</code>
-     * @return This builder for chaining.
-     */
-    public Builder clearClientStatus() {
-      bitField0_ = (bitField0_ & ~0x00000020);
-      clientStatus_ = false;
-      onChanged();
-      return this;
-    }
-
-    private boolean clientIsConnect_ ;
-    /**
-     * <pre>
-     * 客户端连接状态
-     * </pre>
-     *
-     * <code>bool client_is_connect = 7 [json_name = "clientIsConnect"];</code>
-     * @return The clientIsConnect.
-     */
-    @java.lang.Override
-    public boolean getClientIsConnect() {
-      return clientIsConnect_;
-    }
-    /**
-     * <pre>
-     * 客户端连接状态
-     * </pre>
-     *
-     * <code>bool client_is_connect = 7 [json_name = "clientIsConnect"];</code>
-     * @param value The clientIsConnect to set.
-     * @return This builder for chaining.
-     */
-    public Builder setClientIsConnect(boolean value) {
-
-      clientIsConnect_ = value;
-      bitField0_ |= 0x00000040;
-      onChanged();
-      return this;
-    }
-    /**
-     * <pre>
-     * 客户端连接状态
-     * </pre>
-     *
-     * <code>bool client_is_connect = 7 [json_name = "clientIsConnect"];</code>
-     * @return This builder for chaining.
-     */
-    public Builder clearClientIsConnect() {
-      bitField0_ = (bitField0_ & ~0x00000040);
-      clientIsConnect_ = false;
-      onChanged();
-      return this;
-    }
-
-    private boolean isConnect_ ;
-    /**
-     * <pre>
-     * 隧道连接状态
-     * </pre>
-     *
-     * <code>bool is_connect = 8 [json_name = "isConnect"];</code>
-     * @return The isConnect.
-     */
-    @java.lang.Override
-    public boolean getIsConnect() {
-      return isConnect_;
-    }
-    /**
-     * <pre>
-     * 隧道连接状态
-     * </pre>
-     *
-     * <code>bool is_connect = 8 [json_name = "isConnect"];</code>
-     * @param value The isConnect to set.
-     * @return This builder for chaining.
-     */
-    public Builder setIsConnect(boolean value) {
-
-      isConnect_ = value;
-      bitField0_ |= 0x00000080;
-      onChanged();
-      return this;
-    }
-    /**
-     * <pre>
-     * 隧道连接状态
-     * </pre>
-     *
-     * <code>bool is_connect = 8 [json_name = "isConnect"];</code>
-     * @return This builder for chaining.
-     */
-    public Builder clearIsConnect() {
-      bitField0_ = (bitField0_ & ~0x00000080);
-      isConnect_ = false;
-      onChanged();
-      return this;
-    }
-
     private java.lang.Object password_ = "";
     /**
      * <pre>
@@ -1435,7 +1331,7 @@ private static final long serialVersionUID = 0L;
         java.lang.String value) {
       java.util.Objects.requireNonNull(value);
       password_ = value;
-      bitField0_ |= 0x00000100;
+      bitField0_ |= 0x00000010;
       onChanged();
       return this;
     }
@@ -1449,7 +1345,7 @@ private static final long serialVersionUID = 0L;
      */
     public Builder clearPassword() {
       password_ = getDefaultInstance().getPassword();
-      bitField0_ = (bitField0_ & ~0x00000100);
+      bitField0_ = (bitField0_ & ~0x00000010);
       onChanged();
       return this;
     }
@@ -1467,7 +1363,275 @@ private static final long serialVersionUID = 0L;
       java.util.Objects.requireNonNull(value);
       checkByteStringIsUtf8(value);
       password_ = value;
+      bitField0_ |= 0x00000010;
+      onChanged();
+      return this;
+    }
+
+    private java.lang.Object verifyKey_ = "";
+    /**
+     * <pre>
+     * VerifyKey
+     * </pre>
+     *
+     * <code>string verify_key = 10 [json_name = "verifyKey"];</code>
+     * @return The verifyKey.
+     */
+    public java.lang.String getVerifyKey() {
+      java.lang.Object ref = verifyKey_;
+      if (!(ref instanceof java.lang.String)) {
+        com.google.protobuf.ByteString bs =
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        verifyKey_ = s;
+        return s;
+      } else {
+        return (java.lang.String) ref;
+      }
+    }
+    /**
+     * <pre>
+     * VerifyKey
+     * </pre>
+     *
+     * <code>string verify_key = 10 [json_name = "verifyKey"];</code>
+     * @return The bytes for verifyKey.
+     */
+    public com.google.protobuf.ByteString
+        getVerifyKeyBytes() {
+      java.lang.Object ref = verifyKey_;
+      if (ref instanceof String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        verifyKey_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+    /**
+     * <pre>
+     * VerifyKey
+     * </pre>
+     *
+     * <code>string verify_key = 10 [json_name = "verifyKey"];</code>
+     * @param value The verifyKey to set.
+     * @return This builder for chaining.
+     */
+    public Builder setVerifyKey(
+        java.lang.String value) {
+      java.util.Objects.requireNonNull(value);
+      verifyKey_ = value;
+      bitField0_ |= 0x00000020;
+      onChanged();
+      return this;
+    }
+    /**
+     * <pre>
+     * VerifyKey
+     * </pre>
+     *
+     * <code>string verify_key = 10 [json_name = "verifyKey"];</code>
+     * @return This builder for chaining.
+     */
+    public Builder clearVerifyKey() {
+      verifyKey_ = getDefaultInstance().getVerifyKey();
+      bitField0_ = (bitField0_ & ~0x00000020);
+      onChanged();
+      return this;
+    }
+    /**
+     * <pre>
+     * VerifyKey
+     * </pre>
+     *
+     * <code>string verify_key = 10 [json_name = "verifyKey"];</code>
+     * @param value The bytes for verifyKey to set.
+     * @return This builder for chaining.
+     */
+    public Builder setVerifyKeyBytes(
+        com.google.protobuf.ByteString value) {
+      java.util.Objects.requireNonNull(value);
+      checkByteStringIsUtf8(value);
+      verifyKey_ = value;
+      bitField0_ |= 0x00000020;
+      onChanged();
+      return this;
+    }
+
+    private boolean status_ ;
+    /**
+     * <pre>
+     * 隧道状态
+     * </pre>
+     *
+     * <code>bool status = 5 [json_name = "status"];</code>
+     * @return The status.
+     */
+    @java.lang.Override
+    public boolean getStatus() {
+      return status_;
+    }
+    /**
+     * <pre>
+     * 隧道状态
+     * </pre>
+     *
+     * <code>bool status = 5 [json_name = "status"];</code>
+     * @param value The status to set.
+     * @return This builder for chaining.
+     */
+    public Builder setStatus(boolean value) {
+
+      status_ = value;
+      bitField0_ |= 0x00000040;
+      onChanged();
+      return this;
+    }
+    /**
+     * <pre>
+     * 隧道状态
+     * </pre>
+     *
+     * <code>bool status = 5 [json_name = "status"];</code>
+     * @return This builder for chaining.
+     */
+    public Builder clearStatus() {
+      bitField0_ = (bitField0_ & ~0x00000040);
+      status_ = false;
+      onChanged();
+      return this;
+    }
+
+    private boolean clientStatus_ ;
+    /**
+     * <pre>
+     * 客户端状态
+     * </pre>
+     *
+     * <code>bool client_status = 6 [json_name = "clientStatus"];</code>
+     * @return The clientStatus.
+     */
+    @java.lang.Override
+    public boolean getClientStatus() {
+      return clientStatus_;
+    }
+    /**
+     * <pre>
+     * 客户端状态
+     * </pre>
+     *
+     * <code>bool client_status = 6 [json_name = "clientStatus"];</code>
+     * @param value The clientStatus to set.
+     * @return This builder for chaining.
+     */
+    public Builder setClientStatus(boolean value) {
+
+      clientStatus_ = value;
+      bitField0_ |= 0x00000080;
+      onChanged();
+      return this;
+    }
+    /**
+     * <pre>
+     * 客户端状态
+     * </pre>
+     *
+     * <code>bool client_status = 6 [json_name = "clientStatus"];</code>
+     * @return This builder for chaining.
+     */
+    public Builder clearClientStatus() {
+      bitField0_ = (bitField0_ & ~0x00000080);
+      clientStatus_ = false;
+      onChanged();
+      return this;
+    }
+
+    private boolean clientIsConnect_ ;
+    /**
+     * <pre>
+     * 客户端连接状态
+     * </pre>
+     *
+     * <code>bool client_is_connect = 7 [json_name = "clientIsConnect"];</code>
+     * @return The clientIsConnect.
+     */
+    @java.lang.Override
+    public boolean getClientIsConnect() {
+      return clientIsConnect_;
+    }
+    /**
+     * <pre>
+     * 客户端连接状态
+     * </pre>
+     *
+     * <code>bool client_is_connect = 7 [json_name = "clientIsConnect"];</code>
+     * @param value The clientIsConnect to set.
+     * @return This builder for chaining.
+     */
+    public Builder setClientIsConnect(boolean value) {
+
+      clientIsConnect_ = value;
       bitField0_ |= 0x00000100;
+      onChanged();
+      return this;
+    }
+    /**
+     * <pre>
+     * 客户端连接状态
+     * </pre>
+     *
+     * <code>bool client_is_connect = 7 [json_name = "clientIsConnect"];</code>
+     * @return This builder for chaining.
+     */
+    public Builder clearClientIsConnect() {
+      bitField0_ = (bitField0_ & ~0x00000100);
+      clientIsConnect_ = false;
+      onChanged();
+      return this;
+    }
+
+    private boolean isConnect_ ;
+    /**
+     * <pre>
+     * 隧道连接状态
+     * </pre>
+     *
+     * <code>bool is_connect = 8 [json_name = "isConnect"];</code>
+     * @return The isConnect.
+     */
+    @java.lang.Override
+    public boolean getIsConnect() {
+      return isConnect_;
+    }
+    /**
+     * <pre>
+     * 隧道连接状态
+     * </pre>
+     *
+     * <code>bool is_connect = 8 [json_name = "isConnect"];</code>
+     * @param value The isConnect to set.
+     * @return This builder for chaining.
+     */
+    public Builder setIsConnect(boolean value) {
+
+      isConnect_ = value;
+      bitField0_ |= 0x00000200;
+      onChanged();
+      return this;
+    }
+    /**
+     * <pre>
+     * 隧道连接状态
+     * </pre>
+     *
+     * <code>bool is_connect = 8 [json_name = "isConnect"];</code>
+     * @return This builder for chaining.
+     */
+    public Builder clearIsConnect() {
+      bitField0_ = (bitField0_ & ~0x00000200);
+      isConnect_ = false;
       onChanged();
       return this;
     }

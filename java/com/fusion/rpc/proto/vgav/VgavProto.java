@@ -75,26 +75,26 @@ public final class VgavProto extends com.google.protobuf.GeneratedFile {
       "gentsResponse\0224\n\006agents\030\001 \003(\0132\034.fusion.r" +
       "pc.proto.vgav.AgentR\006agents\022<\n\tpage_info" +
       "\030\002 \001(\0132\037.fusion.rpc.proto.vgav.PageInfoR" +
-      "\010pageInfo\"\233\001\n\005Agent\022\016\n\002id\030\001 \001(\tR\002id\022\026\n\006r" +
-      "emark\030\002 \001(\tR\006remark\022\016\n\002ip\030\004 \001(\tR\002ip\022\035\n\ni" +
-      "s_connect\030\005 \001(\010R\tisConnect\022;\n\013online_tim" +
-      "e\030\003 \001(\0132\032.google.protobuf.TimestampR\nonl" +
-      "ineTime\"R\n\nAgentEvent\022\020\n\003opt\030\001 \001(\tR\003opt\022" +
-      "2\n\005agent\030\002 \001(\0132\034.fusion.rpc.proto.vgav.A" +
-      "gentR\005agent2\241\002\n\013VGAVService\022W\n\006Agents\022$." +
-      "fusion.rpc.proto.vgav.AgentsRequest\032%.fu" +
-      "sion.rpc.proto.vgav.AgentsResponse\"\000\022N\n\t" +
-      "KillAgent\022\'.fusion.rpc.proto.vgav.KillAg" +
-      "entRequest\032\026.google.protobuf.Empty\"\000\022i\n\020" +
-      "WatchAgentEvents\022..fusion.rpc.proto.vgav" +
-      ".WatchAgentEventsRequest\032!.fusion.rpc.pr" +
-      "oto.vgav.AgentEvent\"\0000\001B\320\001\n\031com.fusion.r" +
-      "pc.proto.vgavB\tVgavProtoP\001Z0github.com/e" +
-      "lecnova/fusion-rpc-grpc/go/vgav;vgav\242\002\004F" +
-      "RPV\252\002\025Fusion.Rpc.Proto.Vgav\312\002\025Fusion\\Rpc" +
-      "\\Proto\\Vgav\342\002!Fusion\\Rpc\\Proto\\Vgav\\GPBM" +
-      "etadata\352\002\030Fusion::Rpc::Proto::Vgavb\006prot" +
-      "o3"
+      "\010pageInfo\"\265\001\n\005Agent\022\016\n\002id\030\001 \001(\tR\002id\022\026\n\006r" +
+      "emark\030\002 \001(\tR\006remark\022\016\n\002ip\030\004 \001(\tR\002ip\022\030\n\007v" +
+      "ersion\030\006 \001(\tR\007version\022\035\n\nis_connect\030\005 \001(" +
+      "\010R\tisConnect\022;\n\013online_time\030\003 \001(\0132\032.goog" +
+      "le.protobuf.TimestampR\nonlineTime\"R\n\nAge" +
+      "ntEvent\022\020\n\003opt\030\001 \001(\tR\003opt\0222\n\005agent\030\002 \001(\013" +
+      "2\034.fusion.rpc.proto.vgav.AgentR\005agent2\241\002" +
+      "\n\013VGAVService\022W\n\006Agents\022$.fusion.rpc.pro" +
+      "to.vgav.AgentsRequest\032%.fusion.rpc.proto" +
+      ".vgav.AgentsResponse\"\000\022N\n\tKillAgent\022\'.fu" +
+      "sion.rpc.proto.vgav.KillAgentRequest\032\026.g" +
+      "oogle.protobuf.Empty\"\000\022i\n\020WatchAgentEven" +
+      "ts\022..fusion.rpc.proto.vgav.WatchAgentEve" +
+      "ntsRequest\032!.fusion.rpc.proto.vgav.Agent" +
+      "Event\"\0000\001B\320\001\n\031com.fusion.rpc.proto.vgavB" +
+      "\tVgavProtoP\001Z0github.com/elecnova/fusion" +
+      "-rpc-grpc/go/vgav;vgav\242\002\004FRPV\252\002\025Fusion.R" +
+      "pc.Proto.Vgav\312\002\025Fusion\\Rpc\\Proto\\Vgav\342\002!" +
+      "Fusion\\Rpc\\Proto\\Vgav\\GPBMetadata\352\002\030Fusi" +
+      "on::Rpc::Proto::Vgavb\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -132,7 +132,7 @@ public final class VgavProto extends com.google.protobuf.GeneratedFile {
     internal_static_fusion_rpc_proto_vgav_Agent_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_fusion_rpc_proto_vgav_Agent_descriptor,
-        new java.lang.String[] { "Id", "Remark", "Ip", "IsConnect", "OnlineTime", });
+        new java.lang.String[] { "Id", "Remark", "Ip", "Version", "IsConnect", "OnlineTime", });
     internal_static_fusion_rpc_proto_vgav_AgentEvent_descriptor =
       getDescriptor().getMessageType(5);
     internal_static_fusion_rpc_proto_vgav_AgentEvent_fieldAccessorTable = new

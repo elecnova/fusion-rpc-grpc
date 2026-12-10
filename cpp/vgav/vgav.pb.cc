@@ -489,11 +489,11 @@ constexpr Agent::ParseTableT_ Agent::InternalGenerateParseTable_(const ::_pbi::C
     {
       PROTOBUF_FIELD_OFFSET(Agent, _impl_._has_bits_),
       0, // no _extensions_
-      5, 56,  // max_field_number, fast_idx_mask
+      6, 56,  // max_field_number, fast_idx_mask
       offsetof(ParseTableT_, field_lookup_table),
-      4294967264,  // skipmap
+      4294967232,  // skipmap
       offsetof(ParseTableT_, field_entries),
-      5,  // num_field_entries
+      6,  // num_field_entries
       1,  // num_aux_entries
       offsetof(ParseTableT_, aux_entries),
       class_data,
@@ -514,17 +514,20 @@ constexpr Agent::ParseTableT_ Agent::InternalGenerateParseTable_(const ::_pbi::C
         PROTOBUF_FIELD_OFFSET(Agent, _impl_.remark_)}},
       // .google.protobuf.Timestamp online_time = 3 [json_name = "onlineTime"];
       {::_pbi::TcParser::FastMtS1,
-       {26, 3, 0,
+       {26, 4, 0,
         PROTOBUF_FIELD_OFFSET(Agent, _impl_.online_time_)}},
       // string ip = 4 [json_name = "ip"];
       {::_pbi::TcParser::FastUS1,
        {34, 2, 0,
         PROTOBUF_FIELD_OFFSET(Agent, _impl_.ip_)}},
       // bool is_connect = 5 [json_name = "isConnect"];
-      {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(Agent, _impl_.is_connect_), 4>(),
-       {40, 4, 0,
+      {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(Agent, _impl_.is_connect_), 5>(),
+       {40, 5, 0,
         PROTOBUF_FIELD_OFFSET(Agent, _impl_.is_connect_)}},
-      {::_pbi::TcParser::MiniParse, {}},
+      // string version = 6 [json_name = "version"];
+      {::_pbi::TcParser::FastUS1,
+       {50, 3, 0,
+        PROTOBUF_FIELD_OFFSET(Agent, _impl_.version_)}},
       {::_pbi::TcParser::MiniParse, {}},
     }}, {{
       65535, 65535
@@ -534,11 +537,13 @@ constexpr Agent::ParseTableT_ Agent::InternalGenerateParseTable_(const ::_pbi::C
       // string remark = 2 [json_name = "remark"];
       {PROTOBUF_FIELD_OFFSET(Agent, _impl_.remark_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
       // .google.protobuf.Timestamp online_time = 3 [json_name = "onlineTime"];
-      {PROTOBUF_FIELD_OFFSET(Agent, _impl_.online_time_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+      {PROTOBUF_FIELD_OFFSET(Agent, _impl_.online_time_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
       // string ip = 4 [json_name = "ip"];
       {PROTOBUF_FIELD_OFFSET(Agent, _impl_.ip_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
       // bool is_connect = 5 [json_name = "isConnect"];
-      {PROTOBUF_FIELD_OFFSET(Agent, _impl_.is_connect_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+      {PROTOBUF_FIELD_OFFSET(Agent, _impl_.is_connect_), _Internal::kHasBitsOffset + 5, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+      // string version = 6 [json_name = "version"];
+      {PROTOBUF_FIELD_OFFSET(Agent, _impl_.version_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
     }},
     {{
         #ifndef PROTOBUF_MESSAGE_GLOBALS
@@ -548,11 +553,12 @@ constexpr Agent::ParseTableT_ Agent::InternalGenerateParseTable_(const ::_pbi::C
         #endif
     }},
     {{
-      "\33\2\6\0\2\0\0\0"
+      "\33\2\6\0\2\0\7\0"
       "fusion.rpc.proto.vgav.Agent"
       "id"
       "remark"
       "ip"
+      "version"
     }},
   };
 }
@@ -568,6 +574,9 @@ inline constexpr Agent::Impl_::Impl_(
             &::google::protobuf::internal::fixed_address_empty_string,
             ::_pbi::ConstantInitialized()),
         ip_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        version_(
             &::google::protobuf::internal::fixed_address_empty_string,
             ::_pbi::ConstantInitialized()),
         online_time_{nullptr},
@@ -1020,17 +1029,19 @@ const ::uint32_t
         1,
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::fusion::rpc::proto::vgav::Agent, _impl_._has_bits_),
-        8, // hasbit index offset
+        9, // hasbit index offset
         PROTOBUF_FIELD_OFFSET(::fusion::rpc::proto::vgav::Agent, _impl_.id_),
         PROTOBUF_FIELD_OFFSET(::fusion::rpc::proto::vgav::Agent, _impl_.remark_),
         PROTOBUF_FIELD_OFFSET(::fusion::rpc::proto::vgav::Agent, _impl_.ip_),
+        PROTOBUF_FIELD_OFFSET(::fusion::rpc::proto::vgav::Agent, _impl_.version_),
         PROTOBUF_FIELD_OFFSET(::fusion::rpc::proto::vgav::Agent, _impl_.is_connect_),
         PROTOBUF_FIELD_OFFSET(::fusion::rpc::proto::vgav::Agent, _impl_.online_time_),
         0,
         1,
         2,
-        4,
         3,
+        5,
+        4,
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::fusion::rpc::proto::vgav::AgentEvent, _impl_._has_bits_),
         5, // hasbit index offset
@@ -1047,7 +1058,7 @@ static const ::_pbi::MigrationSchema
         {6, sizeof(::fusion::rpc::proto::vgav::AgentsRequest)},
         {15, sizeof(::fusion::rpc::proto::vgav::AgentsResponse)},
         {22, sizeof(::fusion::rpc::proto::vgav::Agent)},
-        {35, sizeof(::fusion::rpc::proto::vgav::AgentEvent)},
+        {37, sizeof(::fusion::rpc::proto::vgav::AgentEvent)},
 };
 static const ::_pbi::MessageGlobalsBase* PROTOBUF_NONNULL const
     file_message_globals[] = {
@@ -1070,26 +1081,26 @@ const char descriptor_table_protodef_vgav_2fvgav_2eproto[] ABSL_ATTRIBUTE_SECTIO
     "gentsResponse\0224\n\006agents\030\001 \003(\0132\034.fusion.r"
     "pc.proto.vgav.AgentR\006agents\022<\n\tpage_info"
     "\030\002 \001(\0132\037.fusion.rpc.proto.vgav.PageInfoR"
-    "\010pageInfo\"\233\001\n\005Agent\022\016\n\002id\030\001 \001(\tR\002id\022\026\n\006r"
-    "emark\030\002 \001(\tR\006remark\022\016\n\002ip\030\004 \001(\tR\002ip\022\035\n\ni"
-    "s_connect\030\005 \001(\010R\tisConnect\022;\n\013online_tim"
-    "e\030\003 \001(\0132\032.google.protobuf.TimestampR\nonl"
-    "ineTime\"R\n\nAgentEvent\022\020\n\003opt\030\001 \001(\tR\003opt\022"
-    "2\n\005agent\030\002 \001(\0132\034.fusion.rpc.proto.vgav.A"
-    "gentR\005agent2\241\002\n\013VGAVService\022W\n\006Agents\022$."
-    "fusion.rpc.proto.vgav.AgentsRequest\032%.fu"
-    "sion.rpc.proto.vgav.AgentsResponse\"\000\022N\n\t"
-    "KillAgent\022\'.fusion.rpc.proto.vgav.KillAg"
-    "entRequest\032\026.google.protobuf.Empty\"\000\022i\n\020"
-    "WatchAgentEvents\022..fusion.rpc.proto.vgav"
-    ".WatchAgentEventsRequest\032!.fusion.rpc.pr"
-    "oto.vgav.AgentEvent\"\0000\001B\320\001\n\031com.fusion.r"
-    "pc.proto.vgavB\tVgavProtoP\001Z0github.com/e"
-    "lecnova/fusion-rpc-grpc/go/vgav;vgav\242\002\004F"
-    "RPV\252\002\025Fusion.Rpc.Proto.Vgav\312\002\025Fusion\\Rpc"
-    "\\Proto\\Vgav\342\002!Fusion\\Rpc\\Proto\\Vgav\\GPBM"
-    "etadata\352\002\030Fusion::Rpc::Proto::Vgavb\006prot"
-    "o3"
+    "\010pageInfo\"\265\001\n\005Agent\022\016\n\002id\030\001 \001(\tR\002id\022\026\n\006r"
+    "emark\030\002 \001(\tR\006remark\022\016\n\002ip\030\004 \001(\tR\002ip\022\030\n\007v"
+    "ersion\030\006 \001(\tR\007version\022\035\n\nis_connect\030\005 \001("
+    "\010R\tisConnect\022;\n\013online_time\030\003 \001(\0132\032.goog"
+    "le.protobuf.TimestampR\nonlineTime\"R\n\nAge"
+    "ntEvent\022\020\n\003opt\030\001 \001(\tR\003opt\0222\n\005agent\030\002 \001(\013"
+    "2\034.fusion.rpc.proto.vgav.AgentR\005agent2\241\002"
+    "\n\013VGAVService\022W\n\006Agents\022$.fusion.rpc.pro"
+    "to.vgav.AgentsRequest\032%.fusion.rpc.proto"
+    ".vgav.AgentsResponse\"\000\022N\n\tKillAgent\022\'.fu"
+    "sion.rpc.proto.vgav.KillAgentRequest\032\026.g"
+    "oogle.protobuf.Empty\"\000\022i\n\020WatchAgentEven"
+    "ts\022..fusion.rpc.proto.vgav.WatchAgentEve"
+    "ntsRequest\032!.fusion.rpc.proto.vgav.Agent"
+    "Event\"\0000\001B\320\001\n\031com.fusion.rpc.proto.vgavB"
+    "\tVgavProtoP\001Z0github.com/elecnova/fusion"
+    "-rpc-grpc/go/vgav;vgav\242\002\004FRPV\252\002\025Fusion.R"
+    "pc.Proto.Vgav\312\002\025Fusion\\Rpc\\Proto\\Vgav\342\002!"
+    "Fusion\\Rpc\\Proto\\Vgav\\GPBMetadata\352\002\030Fusi"
+    "on::Rpc::Proto::Vgavb\006proto3"
 };
 static const ::_pbi::DescriptorTable* PROTOBUF_NONNULL const
     descriptor_table_vgav_2fvgav_2eproto_deps[3] = {
@@ -1101,7 +1112,7 @@ static ::absl::once_flag descriptor_table_vgav_2fvgav_2eproto_once;
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_vgav_2fvgav_2eproto = {
     false,
     false,
-    1162,
+    1188,
     descriptor_table_protodef_vgav_2fvgav_2eproto,
     "vgav/vgav.proto",
     &descriptor_table_vgav_2fvgav_2eproto_once,
@@ -1931,7 +1942,7 @@ void AgentsResponse::InternalSwap(AgentsResponse* PROTOBUF_RESTRICT PROTOBUF_NON
 void Agent::clear_online_time() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (_impl_.online_time_ != nullptr) _impl_.online_time_->Clear();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
 }
 Agent::Agent(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
 #if defined(PROTOBUF_CUSTOM_VTABLE)
@@ -1949,7 +1960,8 @@ PROTOBUF_NDEBUG_INLINE Agent::Impl_::Impl_(
       : _has_bits_{from._has_bits_},
         id_(arena, from.id_),
         remark_(arena, from.remark_),
-        ip_(arena, from.ip_) {}
+        ip_(arena, from.ip_),
+        version_(arena, from.version_) {}
 
 Agent::Agent(
     ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
@@ -1966,7 +1978,7 @@ Agent::Agent(
       from._internal_metadata_);
   new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
   ::uint32_t cached_has_bits = _impl_._has_bits_[0];
-  _impl_.online_time_ = (CheckHasBit(cached_has_bits, 0x00000008U))
+  _impl_.online_time_ = (CheckHasBit(cached_has_bits, 0x00000010U))
                  ? Super_::CopyConstruct(arena, *from._impl_.online_time_)
                  : nullptr;
   _impl_.is_connect_ = from._impl_.is_connect_;
@@ -1978,7 +1990,8 @@ PROTOBUF_NDEBUG_INLINE Agent::Impl_::Impl_(
     [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
       : id_(arena),
         remark_(arena),
-        ip_(arena) {}
+        ip_(arena),
+        version_(arena) {}
 
 inline void Agent::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
   new (&_impl_) Impl_(internal_visibility(), arena);
@@ -2003,6 +2016,7 @@ inline void Agent::SharedDtor(MessageLite& self) {
   this_._impl_.id_.Destroy();
   this_._impl_.remark_.Destroy();
   this_._impl_.ip_.Destroy();
+  this_._impl_.version_.Destroy();
   delete this_._impl_.online_time_;
   this_._impl_.~Impl_();
 }
@@ -2040,7 +2054,7 @@ PROTOBUF_NOINLINE void Agent::Clear() {
   ::uint32_t cached_has_bits [[maybe_unused]] = 0;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0x0000000fU)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x0000001fU)) {
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       this_._impl_.id_.ClearNonDefaultToEmpty();
     }
@@ -2051,6 +2065,9 @@ PROTOBUF_NOINLINE void Agent::Clear() {
       this_._impl_.ip_.ClearNonDefaultToEmpty();
     }
     if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      this_._impl_.version_.ClearNonDefaultToEmpty();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
       ABSL_DCHECK(this_._impl_.online_time_ != nullptr);
       this_._impl_.online_time_->Clear();
     }
@@ -2100,7 +2117,7 @@ PROTOBUF_NOINLINE void Agent::Clear() {
   }
 
   // .google.protobuf.Timestamp online_time = 3 [json_name = "onlineTime"];
-  if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+  if (CheckHasBit(cached_has_bits, 0x00000010U)) {
     target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
         3, *this_._impl_.online_time_, this_._impl_.online_time_->GetCachedSize(), target,
         stream);
@@ -2117,11 +2134,21 @@ PROTOBUF_NOINLINE void Agent::Clear() {
   }
 
   // bool is_connect = 5 [json_name = "isConnect"];
-  if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+  if (CheckHasBit(cached_has_bits, 0x00000020U)) {
     if (this_._internal_is_connect() != 0) {
       target = stream->EnsureSpace(target);
       target = ::_pbi::WireFormatLite::WriteBoolToArray(
           5, this_._internal_is_connect(), target);
+    }
+  }
+
+  // string version = 6 [json_name = "version"];
+  if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    if (!this_._internal_version().empty()) {
+      const ::std::string& _s = this_._internal_version();
+      ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+          _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "fusion.rpc.proto.vgav.Agent.version");
+      target = stream->WriteStringMaybeAliased(6, _s, target);
     }
   }
 
@@ -2148,7 +2175,7 @@ PROTOBUF_NOINLINE void Agent::Clear() {
 
   ::_pbi::Prefetch5LinesFrom7Lines(&this_);
   cached_has_bits = this_._impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0x0000001fU)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x0000003fU)) {
     // string id = 1 [json_name = "id"];
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (!this_._internal_id().empty()) {
@@ -2170,13 +2197,20 @@ PROTOBUF_NOINLINE void Agent::Clear() {
                                         this_._internal_ip());
       }
     }
-    // .google.protobuf.Timestamp online_time = 3 [json_name = "onlineTime"];
+    // string version = 6 [json_name = "version"];
     if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      if (!this_._internal_version().empty()) {
+        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                        this_._internal_version());
+      }
+    }
+    // .google.protobuf.Timestamp online_time = 3 [json_name = "onlineTime"];
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
       total_size += 1 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.online_time_);
     }
     // bool is_connect = 5 [json_name = "isConnect"];
-    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
       if (this_._internal_is_connect() != 0) {
         total_size += 2;
       }
@@ -2200,7 +2234,7 @@ void Agent::MergeImpl(::google::protobuf::MessageLite& to_msg,
   (void)cached_has_bits;
 
   cached_has_bits = from._impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0x0000001fU)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x0000003fU)) {
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (!from._internal_id().empty()) {
         _this->_internal_set_id(from._internal_id());
@@ -2229,6 +2263,15 @@ void Agent::MergeImpl(::google::protobuf::MessageLite& to_msg,
       }
     }
     if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      if (!from._internal_version().empty()) {
+        _this->_internal_set_version(from._internal_version());
+      } else {
+        if (_this->_impl_.version_.IsDefault()) {
+          _this->_internal_set_version("");
+        }
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
       ABSL_DCHECK(from._impl_.online_time_ != nullptr);
       if (_this->_impl_.online_time_ == nullptr) {
         _this->_impl_.online_time_ = Super_::CopyConstruct(arena, *from._impl_.online_time_);
@@ -2236,7 +2279,7 @@ void Agent::MergeImpl(::google::protobuf::MessageLite& to_msg,
         _this->_impl_.online_time_->MergeFrom(*from._impl_.online_time_);
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
       if (from._internal_is_connect() != 0) {
         _this->_impl_.is_connect_ = from._impl_.is_connect_;
       }
@@ -2264,6 +2307,7 @@ void Agent::InternalSwap(Agent* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.id_, &other->_impl_.id_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.remark_, &other->_impl_.remark_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.ip_, &other->_impl_.ip_, arena);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.version_, &other->_impl_.version_, arena);
   ::google::protobuf::internal::memswap<
       PROTOBUF_FIELD_OFFSET(Agent, _impl_.is_connect_)
       + sizeof(Agent::_impl_.is_connect_)

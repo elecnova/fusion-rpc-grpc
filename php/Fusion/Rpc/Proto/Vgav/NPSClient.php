@@ -15,7 +15,7 @@ use Google\Protobuf\RepeatedField;
 class NPSClient extends \Google\Protobuf\Internal\Message
 {
     /**
-     * agent ID 同 nps vkey 全局唯一
+     * nps client id
      *
      * Generated from protobuf field <code>string id = 1 [json_name = "id"];</code>
      */
@@ -70,7 +70,7 @@ class NPSClient extends \Google\Protobuf\Internal\Message
      *     Optional. Data for populating the Message object.
      *
      *     @type string $id
-     *           agent ID 同 nps vkey 全局唯一
+     *           nps client id
      *     @type string $remark
      *           备注
      *     @type string $verify_key
@@ -94,7 +94,7 @@ class NPSClient extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * agent ID 同 nps vkey 全局唯一
+     * nps client id
      *
      * Generated from protobuf field <code>string id = 1 [json_name = "id"];</code>
      * @return string
@@ -105,7 +105,7 @@ class NPSClient extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * agent ID 同 nps vkey 全局唯一
+     * nps client id
      *
      * Generated from protobuf field <code>string id = 1 [json_name = "id"];</code>
      * @param string $var

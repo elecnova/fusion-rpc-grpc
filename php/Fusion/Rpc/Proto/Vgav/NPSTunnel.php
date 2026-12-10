@@ -39,6 +39,18 @@ class NPSTunnel extends \Google\Protobuf\Internal\Message
      */
     protected $target_str = '';
     /**
+     * 隧道密码
+     *
+     * Generated from protobuf field <code>string password = 9 [json_name = "password"];</code>
+     */
+    protected $password = '';
+    /**
+     * VerifyKey
+     *
+     * Generated from protobuf field <code>string verify_key = 10 [json_name = "verifyKey"];</code>
+     */
+    protected $verify_key = '';
+    /**
      * 隧道状态
      *
      * Generated from protobuf field <code>bool status = 5 [json_name = "status"];</code>
@@ -62,12 +74,6 @@ class NPSTunnel extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>bool is_connect = 8 [json_name = "isConnect"];</code>
      */
     protected $is_connect = false;
-    /**
-     * 隧道密码
-     *
-     * Generated from protobuf field <code>string password = 9 [json_name = "password"];</code>
-     */
-    protected $password = '';
 
     /**
      * Constructor.
@@ -83,6 +89,10 @@ class NPSTunnel extends \Google\Protobuf\Internal\Message
      *          备注
      *     @type string $target_str
      *           目标地址 ip:port
+     *     @type string $password
+     *           隧道密码
+     *     @type string $verify_key
+     *           VerifyKey
      *     @type bool $status
      *           隧道状态
      *     @type bool $client_status
@@ -91,8 +101,6 @@ class NPSTunnel extends \Google\Protobuf\Internal\Message
      *           客户端连接状态
      *     @type bool $is_connect
      *           隧道连接状态
-     *     @type string $password
-     *           隧道密码
      * }
      */
     public function __construct($data = null)
@@ -206,6 +214,58 @@ class NPSTunnel extends \Google\Protobuf\Internal\Message
     }
 
     /**
+     * 隧道密码
+     *
+     * Generated from protobuf field <code>string password = 9 [json_name = "password"];</code>
+     * @return string
+     */
+    public function getPassword()
+    {
+        return $this->password;
+    }
+
+    /**
+     * 隧道密码
+     *
+     * Generated from protobuf field <code>string password = 9 [json_name = "password"];</code>
+     * @param string $var
+     * @return $this
+     */
+    public function setPassword(string $var)
+    {
+        GPBUtil::checkString($var, true);
+        $this->password = $var;
+
+        return $this;
+    }
+
+    /**
+     * VerifyKey
+     *
+     * Generated from protobuf field <code>string verify_key = 10 [json_name = "verifyKey"];</code>
+     * @return string
+     */
+    public function getVerifyKey()
+    {
+        return $this->verify_key;
+    }
+
+    /**
+     * VerifyKey
+     *
+     * Generated from protobuf field <code>string verify_key = 10 [json_name = "verifyKey"];</code>
+     * @param string $var
+     * @return $this
+     */
+    public function setVerifyKey(string $var)
+    {
+        GPBUtil::checkString($var, true);
+        $this->verify_key = $var;
+
+        return $this;
+    }
+
+    /**
      * 隧道状态
      *
      * Generated from protobuf field <code>bool status = 5 [json_name = "status"];</code>
@@ -301,32 +361,6 @@ class NPSTunnel extends \Google\Protobuf\Internal\Message
     public function setIsConnect(bool $var)
     {
         $this->is_connect = $var;
-
-        return $this;
-    }
-
-    /**
-     * 隧道密码
-     *
-     * Generated from protobuf field <code>string password = 9 [json_name = "password"];</code>
-     * @return string
-     */
-    public function getPassword()
-    {
-        return $this->password;
-    }
-
-    /**
-     * 隧道密码
-     *
-     * Generated from protobuf field <code>string password = 9 [json_name = "password"];</code>
-     * @param string $var
-     * @return $this
-     */
-    public function setPassword(string $var)
-    {
-        GPBUtil::checkString($var, true);
-        $this->password = $var;
 
         return $this;
     }

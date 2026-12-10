@@ -844,6 +844,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED Agent final : public ::google::prot
     kIdFieldNumber = 1,
     kRemarkFieldNumber = 2,
     kIpFieldNumber = 4,
+    kVersionFieldNumber = 6,
     kOnlineTimeFieldNumber = 3,
     kIsConnectFieldNumber = 5,
   };
@@ -892,6 +893,21 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED Agent final : public ::google::prot
   ::std::string* PROTOBUF_NONNULL _internal_mutable_ip();
 
   public:
+  // string version = 6 [json_name = "version"];
+  void clear_version() ;
+  [[nodiscard]] const ::std::string& version() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_version(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_version();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_version();
+  void set_allocated_version(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_version() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_version(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_version();
+
+  public:
   // .google.protobuf.Timestamp online_time = 3 [json_name = "onlineTime"];
   [[nodiscard]] bool has_online_time() const;
   void clear_online_time() ;
@@ -921,8 +937,8 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED Agent final : public ::google::prot
  private:
   class _Internal;
   using ParseTableT_ =
-      ::google::protobuf::internal::TcParseTable<3, 5,
-                          1, 46,
+      ::google::protobuf::internal::TcParseTable<3, 6,
+                          1, 53,
                           2>;
   static constexpr ParseTableT_ InternalGenerateParseTable_(
       const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL class_data);
@@ -953,6 +969,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED Agent final : public ::google::prot
     ::google::protobuf::internal::ArenaStringPtr id_;
     ::google::protobuf::internal::ArenaStringPtr remark_;
     ::google::protobuf::internal::ArenaStringPtr ip_;
+    ::google::protobuf::internal::ArenaStringPtr version_;
     ::google::protobuf::Timestamp* PROTOBUF_NULLABLE online_time_;
     bool is_connect_;
     PROTOBUF_TSAN_DECLARE_MEMBER
@@ -1960,11 +1977,75 @@ inline void Agent::set_allocated_ip(::std::string* PROTOBUF_NULLABLE value) {
   // @@protoc_insertion_point(field_set_allocated:fusion.rpc.proto.vgav.Agent.ip)
 }
 
+// string version = 6 [json_name = "version"];
+inline void Agent::clear_version() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.version_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+}
+inline const ::std::string& Agent::version() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:fusion.rpc.proto.vgav.Agent.version)
+  return _internal_version();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void Agent::set_version(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  _impl_.version_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:fusion.rpc.proto.vgav.Agent.version)
+}
+inline ::std::string* PROTOBUF_NONNULL Agent::mutable_version()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  ::std::string* _s = _internal_mutable_version();
+  // @@protoc_insertion_point(field_mutable:fusion.rpc.proto.vgav.Agent.version)
+  return _s;
+}
+inline const ::std::string& Agent::_internal_version() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.version_.Get();
+}
+inline void Agent::_internal_set_version(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.version_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL Agent::_internal_mutable_version() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.version_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE Agent::release_version() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:fusion.rpc.proto.vgav.Agent.version)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000008U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+  auto* released = _impl_.version_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.version_.Set("", GetArena());
+  }
+  return released;
+}
+inline void Agent::set_allocated_version(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+  }
+  _impl_.version_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.version_.IsDefault()) {
+    _impl_.version_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:fusion.rpc.proto.vgav.Agent.version)
+}
+
 // bool is_connect = 5 [json_name = "isConnect"];
 inline void Agent::clear_is_connect() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.is_connect_ = false;
-  ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
 }
 inline bool Agent::is_connect() const {
   // @@protoc_insertion_point(field_get:fusion.rpc.proto.vgav.Agent.is_connect)
@@ -1972,7 +2053,7 @@ inline bool Agent::is_connect() const {
 }
 inline void Agent::set_is_connect(bool value) {
   _internal_set_is_connect(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
   // @@protoc_insertion_point(field_set:fusion.rpc.proto.vgav.Agent.is_connect)
 }
 inline bool Agent::_internal_is_connect() const {
@@ -1986,7 +2067,7 @@ inline void Agent::_internal_set_is_connect(bool value) {
 
 // .google.protobuf.Timestamp online_time = 3 [json_name = "onlineTime"];
 inline bool Agent::has_online_time() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000008U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000010U);
   PROTOBUF_ASSUME(!value || _impl_.online_time_ != nullptr);
   return value;
 }
@@ -2007,16 +2088,16 @@ inline void Agent::unsafe_arena_set_allocated_online_time(
   }
   _impl_.online_time_ = reinterpret_cast<::google::protobuf::Timestamp*>(value);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000010U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
   }
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:fusion.rpc.proto.vgav.Agent.online_time)
 }
 inline ::google::protobuf::Timestamp* PROTOBUF_NULLABLE Agent::release_online_time() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
 
-  ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
   ::google::protobuf::Timestamp* released = _impl_.online_time_;
   _impl_.online_time_ = nullptr;
   if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
@@ -2036,7 +2117,7 @@ inline ::google::protobuf::Timestamp* PROTOBUF_NULLABLE Agent::unsafe_arena_rele
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:fusion.rpc.proto.vgav.Agent.online_time)
 
-  ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
   ::google::protobuf::Timestamp* temp = _impl_.online_time_;
   _impl_.online_time_ = nullptr;
   return temp;
@@ -2051,7 +2132,7 @@ inline ::google::protobuf::Timestamp* PROTOBUF_NONNULL Agent::_internal_mutable_
 }
 inline ::google::protobuf::Timestamp* PROTOBUF_NONNULL Agent::mutable_online_time()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
   ::google::protobuf::Timestamp* _msg = _internal_mutable_online_time();
   // @@protoc_insertion_point(field_mutable:fusion.rpc.proto.vgav.Agent.online_time)
   return _msg;
@@ -2068,9 +2149,9 @@ inline void Agent::set_allocated_online_time(::google::protobuf::Timestamp* PROT
     if (message_arena != submessage_arena) {
       value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
     }
-    SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000010U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
   }
 
   _impl_.online_time_ = reinterpret_cast<::google::protobuf::Timestamp*>(value);

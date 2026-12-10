@@ -94,51 +94,51 @@ public final class NpsProto extends com.google.protobuf.GeneratedFile {
       "\001(\005R\010pageSize\"\216\001\n\022NPSTunnelsResponse\022:\n\007" +
       "tunnels\030\001 \003(\0132 .fusion.rpc.proto.vgav.NP" +
       "STunnelR\007tunnels\022<\n\tpage_info\030\002 \001(\0132\037.fu" +
-      "sion.rpc.proto.vgav.PageInfoR\010pageInfo\"\223" +
+      "sion.rpc.proto.vgav.PageInfoR\010pageInfo\"\262" +
       "\002\n\tNPSTunnel\022\016\n\002id\030\001 \001(\tR\002id\022\033\n\tclient_i" +
       "d\030\002 \001(\tR\010clientId\022\026\n\006remark\030\003 \001(\tR\006remar" +
-      "k\022\035\n\ntarget_str\030\004 \001(\tR\ttargetStr\022\026\n\006stat" +
-      "us\030\005 \001(\010R\006status\022#\n\rclient_status\030\006 \001(\010R" +
-      "\014clientStatus\022*\n\021client_is_connect\030\007 \001(\010" +
-      "R\017clientIsConnect\022\035\n\nis_connect\030\010 \001(\010R\ti" +
-      "sConnect\022\032\n\010password\030\t \001(\tR\010password\"A\n\023" +
-      "AddNPSClientRequest\022\026\n\006remark\030\001 \001(\tR\006rem" +
-      "ark\022\022\n\004vkey\030\002 \001(\tR\004vkey\"\\\n\021NPSClientsReq" +
-      "uest\022\022\n\004page\030\001 \001(\005R\004page\022\033\n\tpage_size\030\002 " +
-      "\001(\005R\010pageSize\022\026\n\006search\030\003 \001(\tR\006search\"\216\001" +
-      "\n\022NPSClientsResponse\022:\n\007clients\030\001 \003(\0132 ." +
-      "fusion.rpc.proto.vgav.NPSClientR\007clients" +
-      "\022<\n\tpage_info\030\002 \001(\0132\037.fusion.rpc.proto.v" +
-      "gav.PageInfoR\010pageInfo\"\204\002\n\tNPSClient\022\016\n\002" +
-      "id\030\001 \001(\tR\002id\022\026\n\006remark\030\002 \001(\tR\006remark\022\035\n\n" +
-      "verify_key\030\005 \001(\tR\tverifyKey\022\022\n\004addr\030\006 \001(" +
-      "\tR\004addr\022\026\n\006status\030\007 \001(\010R\006status\022\035\n\nis_co" +
-      "nnect\030\010 \001(\010R\tisConnect\022(\n\020last_online_ti" +
-      "me\030\t \001(\tR\016lastOnlineTime\022;\n\013online_time\030" +
-      "\003 \001(\0132\032.google.protobuf.TimestampR\nonlin" +
-      "eTime\"@\n\026UpdateNPSClientRequest\022\016\n\002id\030\001 " +
-      "\001(\tR\002id\022\026\n\006remark\030\002 \001(\tR\006remark\"(\n\026Delet" +
-      "eNPSClientRequest\022\016\n\002id\030\001 \001(\tR\002id2\247\004\n\tNP" +
-      "Service\022`\n\007Clients\022(.fusion.rpc.proto.vg" +
-      "av.NPSClientsRequest\032).fusion.rpc.proto." +
-      "vgav.NPSClientsResponse\"\000\022Q\n\tAddClient\022*" +
-      ".fusion.rpc.proto.vgav.AddNPSClientReque" +
-      "st\032\026.google.protobuf.Empty\"\000\022W\n\014UpdateCl" +
-      "ient\022-.fusion.rpc.proto.vgav.UpdateNPSCl" +
-      "ientRequest\032\026.google.protobuf.Empty\"\000\022W\n" +
-      "\014DeleteClient\022-.fusion.rpc.proto.vgav.De" +
-      "leteNPSClientRequest\032\026.google.protobuf.E" +
-      "mpty\"\000\022`\n\007Tunnels\022(.fusion.rpc.proto.vga" +
-      "v.NPSTunnelsRequest\032).fusion.rpc.proto.v" +
-      "gav.NPSTunnelsResponse\"\000\022Q\n\tDelTunnel\022*." +
-      "fusion.rpc.proto.vgav.NPSDelTunnelReques" +
-      "t\032\026.google.protobuf.Empty\"\000B\317\001\n\031com.fusi" +
-      "on.rpc.proto.vgavB\010NpsProtoP\001Z0github.co" +
-      "m/elecnova/fusion-rpc-grpc/go/vgav;vgav\242" +
-      "\002\004FRPV\252\002\025Fusion.Rpc.Proto.Vgav\312\002\025Fusion\\" +
-      "Rpc\\Proto\\Vgav\342\002!Fusion\\Rpc\\Proto\\Vgav\\G" +
-      "PBMetadata\352\002\030Fusion::Rpc::Proto::Vgavb\006p" +
-      "roto3"
+      "k\022\035\n\ntarget_str\030\004 \001(\tR\ttargetStr\022\032\n\010pass" +
+      "word\030\t \001(\tR\010password\022\035\n\nverify_key\030\n \001(\t" +
+      "R\tverifyKey\022\026\n\006status\030\005 \001(\010R\006status\022#\n\rc" +
+      "lient_status\030\006 \001(\010R\014clientStatus\022*\n\021clie" +
+      "nt_is_connect\030\007 \001(\010R\017clientIsConnect\022\035\n\n" +
+      "is_connect\030\010 \001(\010R\tisConnect\"A\n\023AddNPSCli" +
+      "entRequest\022\026\n\006remark\030\001 \001(\tR\006remark\022\022\n\004vk" +
+      "ey\030\002 \001(\tR\004vkey\"\\\n\021NPSClientsRequest\022\022\n\004p" +
+      "age\030\001 \001(\005R\004page\022\033\n\tpage_size\030\002 \001(\005R\010page" +
+      "Size\022\026\n\006search\030\003 \001(\tR\006search\"\216\001\n\022NPSClie" +
+      "ntsResponse\022:\n\007clients\030\001 \003(\0132 .fusion.rp" +
+      "c.proto.vgav.NPSClientR\007clients\022<\n\tpage_" +
+      "info\030\002 \001(\0132\037.fusion.rpc.proto.vgav.PageI" +
+      "nfoR\010pageInfo\"\204\002\n\tNPSClient\022\016\n\002id\030\001 \001(\tR" +
+      "\002id\022\026\n\006remark\030\002 \001(\tR\006remark\022\035\n\nverify_ke" +
+      "y\030\005 \001(\tR\tverifyKey\022\022\n\004addr\030\006 \001(\tR\004addr\022\026" +
+      "\n\006status\030\007 \001(\010R\006status\022\035\n\nis_connect\030\010 \001" +
+      "(\010R\tisConnect\022(\n\020last_online_time\030\t \001(\tR" +
+      "\016lastOnlineTime\022;\n\013online_time\030\003 \001(\0132\032.g" +
+      "oogle.protobuf.TimestampR\nonlineTime\"@\n\026" +
+      "UpdateNPSClientRequest\022\016\n\002id\030\001 \001(\tR\002id\022\026" +
+      "\n\006remark\030\002 \001(\tR\006remark\"(\n\026DeleteNPSClien" +
+      "tRequest\022\016\n\002id\030\001 \001(\tR\002id2\247\004\n\tNPService\022`" +
+      "\n\007Clients\022(.fusion.rpc.proto.vgav.NPSCli" +
+      "entsRequest\032).fusion.rpc.proto.vgav.NPSC" +
+      "lientsResponse\"\000\022Q\n\tAddClient\022*.fusion.r" +
+      "pc.proto.vgav.AddNPSClientRequest\032\026.goog" +
+      "le.protobuf.Empty\"\000\022W\n\014UpdateClient\022-.fu" +
+      "sion.rpc.proto.vgav.UpdateNPSClientReque" +
+      "st\032\026.google.protobuf.Empty\"\000\022W\n\014DeleteCl" +
+      "ient\022-.fusion.rpc.proto.vgav.DeleteNPSCl" +
+      "ientRequest\032\026.google.protobuf.Empty\"\000\022`\n" +
+      "\007Tunnels\022(.fusion.rpc.proto.vgav.NPSTunn" +
+      "elsRequest\032).fusion.rpc.proto.vgav.NPSTu" +
+      "nnelsResponse\"\000\022Q\n\tDelTunnel\022*.fusion.rp" +
+      "c.proto.vgav.NPSDelTunnelRequest\032\026.googl" +
+      "e.protobuf.Empty\"\000B\317\001\n\031com.fusion.rpc.pr" +
+      "oto.vgavB\010NpsProtoP\001Z0github.com/elecnov" +
+      "a/fusion-rpc-grpc/go/vgav;vgav\242\002\004FRPV\252\002\025" +
+      "Fusion.Rpc.Proto.Vgav\312\002\025Fusion\\Rpc\\Proto" +
+      "\\Vgav\342\002!Fusion\\Rpc\\Proto\\Vgav\\GPBMetadat" +
+      "a\352\002\030Fusion::Rpc::Proto::Vgavb\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -170,7 +170,7 @@ public final class NpsProto extends com.google.protobuf.GeneratedFile {
     internal_static_fusion_rpc_proto_vgav_NPSTunnel_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_fusion_rpc_proto_vgav_NPSTunnel_descriptor,
-        new java.lang.String[] { "Id", "ClientId", "Remark", "TargetStr", "Status", "ClientStatus", "ClientIsConnect", "IsConnect", "Password", });
+        new java.lang.String[] { "Id", "ClientId", "Remark", "TargetStr", "Password", "VerifyKey", "Status", "ClientStatus", "ClientIsConnect", "IsConnect", });
     internal_static_fusion_rpc_proto_vgav_AddNPSClientRequest_descriptor =
       getDescriptor().getMessageType(4);
     internal_static_fusion_rpc_proto_vgav_AddNPSClientRequest_fieldAccessorTable = new
