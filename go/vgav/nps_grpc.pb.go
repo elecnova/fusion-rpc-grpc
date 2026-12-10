@@ -21,10 +21,12 @@ const _ = grpc.SupportPackageIsVersion9
 
 const (
 	NPService_Clients_FullMethodName      = "/fusion.rpc.proto.vgav.NPService/Clients"
+	NPService_AllClients_FullMethodName   = "/fusion.rpc.proto.vgav.NPService/AllClients"
 	NPService_AddClient_FullMethodName    = "/fusion.rpc.proto.vgav.NPService/AddClient"
 	NPService_UpdateClient_FullMethodName = "/fusion.rpc.proto.vgav.NPService/UpdateClient"
 	NPService_DeleteClient_FullMethodName = "/fusion.rpc.proto.vgav.NPService/DeleteClient"
 	NPService_Tunnels_FullMethodName      = "/fusion.rpc.proto.vgav.NPService/Tunnels"
+	NPService_AllTunnels_FullMethodName   = "/fusion.rpc.proto.vgav.NPService/AllTunnels"
 	NPService_DelTunnel_FullMethodName    = "/fusion.rpc.proto.vgav.NPService/DelTunnel"
 )
 
@@ -33,10 +35,12 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type NPServiceClient interface {
 	Clients(ctx context.Context, in *NPSClientsRequest, opts ...grpc.CallOption) (*NPSClientsResponse, error)
+	AllClients(ctx context.Context, in *AllNPSClientsRequest, opts ...grpc.CallOption) (*AllNPSClientsResponse, error)
 	AddClient(ctx context.Context, in *AddNPSClientRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	UpdateClient(ctx context.Context, in *UpdateNPSClientRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	DeleteClient(ctx context.Context, in *DeleteNPSClientRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	Tunnels(ctx context.Context, in *NPSTunnelsRequest, opts ...grpc.CallOption) (*NPSTunnelsResponse, error)
+	AllTunnels(ctx context.Context, in *AllNPSTunnelsRequest, opts ...grpc.CallOption) (*AllNPSTunnelsResponse, error)
 	DelTunnel(ctx context.Context, in *NPSDelTunnelRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 }
 
@@ -52,6 +56,16 @@ func (c *nPServiceClient) Clients(ctx context.Context, in *NPSClientsRequest, op
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(NPSClientsResponse)
 	err := c.cc.Invoke(ctx, NPService_Clients_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *nPServiceClient) AllClients(ctx context.Context, in *AllNPSClientsRequest, opts ...grpc.CallOption) (*AllNPSClientsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AllNPSClientsResponse)
+	err := c.cc.Invoke(ctx, NPService_AllClients_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -98,6 +112,16 @@ func (c *nPServiceClient) Tunnels(ctx context.Context, in *NPSTunnelsRequest, op
 	return out, nil
 }
 
+func (c *nPServiceClient) AllTunnels(ctx context.Context, in *AllNPSTunnelsRequest, opts ...grpc.CallOption) (*AllNPSTunnelsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AllNPSTunnelsResponse)
+	err := c.cc.Invoke(ctx, NPService_AllTunnels_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *nPServiceClient) DelTunnel(ctx context.Context, in *NPSDelTunnelRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(emptypb.Empty)
@@ -113,10 +137,12 @@ func (c *nPServiceClient) DelTunnel(ctx context.Context, in *NPSDelTunnelRequest
 // for forward compatibility.
 type NPServiceServer interface {
 	Clients(context.Context, *NPSClientsRequest) (*NPSClientsResponse, error)
+	AllClients(context.Context, *AllNPSClientsRequest) (*AllNPSClientsResponse, error)
 	AddClient(context.Context, *AddNPSClientRequest) (*emptypb.Empty, error)
 	UpdateClient(context.Context, *UpdateNPSClientRequest) (*emptypb.Empty, error)
 	DeleteClient(context.Context, *DeleteNPSClientRequest) (*emptypb.Empty, error)
 	Tunnels(context.Context, *NPSTunnelsRequest) (*NPSTunnelsResponse, error)
+	AllTunnels(context.Context, *AllNPSTunnelsRequest) (*AllNPSTunnelsResponse, error)
 	DelTunnel(context.Context, *NPSDelTunnelRequest) (*emptypb.Empty, error)
 	mustEmbedUnimplementedNPServiceServer()
 }
@@ -131,6 +157,9 @@ type UnimplementedNPServiceServer struct{}
 func (UnimplementedNPServiceServer) Clients(context.Context, *NPSClientsRequest) (*NPSClientsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method Clients not implemented")
 }
+func (UnimplementedNPServiceServer) AllClients(context.Context, *AllNPSClientsRequest) (*AllNPSClientsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method AllClients not implemented")
+}
 func (UnimplementedNPServiceServer) AddClient(context.Context, *AddNPSClientRequest) (*emptypb.Empty, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddClient not implemented")
 }
@@ -142,6 +171,9 @@ func (UnimplementedNPServiceServer) DeleteClient(context.Context, *DeleteNPSClie
 }
 func (UnimplementedNPServiceServer) Tunnels(context.Context, *NPSTunnelsRequest) (*NPSTunnelsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method Tunnels not implemented")
+}
+func (UnimplementedNPServiceServer) AllTunnels(context.Context, *AllNPSTunnelsRequest) (*AllNPSTunnelsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method AllTunnels not implemented")
 }
 func (UnimplementedNPServiceServer) DelTunnel(context.Context, *NPSDelTunnelRequest) (*emptypb.Empty, error) {
 	return nil, status.Error(codes.Unimplemented, "method DelTunnel not implemented")
@@ -181,6 +213,24 @@ func _NPService_Clients_Handler(srv interface{}, ctx context.Context, dec func(i
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(NPServiceServer).Clients(ctx, req.(*NPSClientsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _NPService_AllClients_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AllNPSClientsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(NPServiceServer).AllClients(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: NPService_AllClients_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(NPServiceServer).AllClients(ctx, req.(*AllNPSClientsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -257,6 +307,24 @@ func _NPService_Tunnels_Handler(srv interface{}, ctx context.Context, dec func(i
 	return interceptor(ctx, in, info, handler)
 }
 
+func _NPService_AllTunnels_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AllNPSTunnelsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(NPServiceServer).AllTunnels(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: NPService_AllTunnels_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(NPServiceServer).AllTunnels(ctx, req.(*AllNPSTunnelsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _NPService_DelTunnel_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(NPSDelTunnelRequest)
 	if err := dec(in); err != nil {
@@ -287,6 +355,10 @@ var NPService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _NPService_Clients_Handler,
 		},
 		{
+			MethodName: "AllClients",
+			Handler:    _NPService_AllClients_Handler,
+		},
+		{
 			MethodName: "AddClient",
 			Handler:    _NPService_AddClient_Handler,
 		},
@@ -301,6 +373,10 @@ var NPService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "Tunnels",
 			Handler:    _NPService_Tunnels_Handler,
+		},
+		{
+			MethodName: "AllTunnels",
+			Handler:    _NPService_AllTunnels_Handler,
 		},
 		{
 			MethodName: "DelTunnel",

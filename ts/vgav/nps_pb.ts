@@ -14,7 +14,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file vgav/nps.proto.
  */
 export const file_vgav_nps: GenFile = /*@__PURE__*/
-  fileDesc("Cg52Z2F2L25wcy5wcm90bxIVZnVzaW9uLnJwYy5wcm90by52Z2F2IiEKE05QU0RlbFR1bm5lbFJlcXVlc3QSCgoCaWQYASABKAkiRAoRTlBTVHVubmVsc1JlcXVlc3QSDgoGc2VhcmNoGAEgASgJEgwKBHBhZ2UYAiABKAUSEQoJcGFnZV9zaXplGAMgASgFInsKEk5QU1R1bm5lbHNSZXNwb25zZRIxCgd0dW5uZWxzGAEgAygLMiAuZnVzaW9uLnJwYy5wcm90by52Z2F2Lk5QU1R1bm5lbBIyCglwYWdlX2luZm8YAiABKAsyHy5mdXNpb24ucnBjLnByb3RvLnZnYXYuUGFnZUluZm8iygEKCU5QU1R1bm5lbBIKCgJpZBgBIAEoCRIRCgljbGllbnRfaWQYAiABKAkSDgoGcmVtYXJrGAMgASgJEhIKCnRhcmdldF9zdHIYBCABKAkSEAoIcGFzc3dvcmQYCSABKAkSEgoKdmVyaWZ5X2tleRgKIAEoCRIOCgZzdGF0dXMYBSABKAgSFQoNY2xpZW50X3N0YXR1cxgGIAEoCBIZChFjbGllbnRfaXNfY29ubmVjdBgHIAEoCBISCgppc19jb25uZWN0GAggASgIIjMKE0FkZE5QU0NsaWVudFJlcXVlc3QSDgoGcmVtYXJrGAEgASgJEgwKBHZrZXkYAiABKAkiRAoRTlBTQ2xpZW50c1JlcXVlc3QSDAoEcGFnZRgBIAEoBRIRCglwYWdlX3NpemUYAiABKAUSDgoGc2VhcmNoGAMgASgJInsKEk5QU0NsaWVudHNSZXNwb25zZRIxCgdjbGllbnRzGAEgAygLMiAuZnVzaW9uLnJwYy5wcm90by52Z2F2Lk5QU0NsaWVudBIyCglwYWdlX2luZm8YAiABKAsyHy5mdXNpb24ucnBjLnByb3RvLnZnYXYuUGFnZUluZm8iuAEKCU5QU0NsaWVudBIKCgJpZBgBIAEoCRIOCgZyZW1hcmsYAiABKAkSEgoKdmVyaWZ5X2tleRgFIAEoCRIMCgRhZGRyGAYgASgJEg4KBnN0YXR1cxgHIAEoCBISCgppc19jb25uZWN0GAggASgIEhgKEGxhc3Rfb25saW5lX3RpbWUYCSABKAkSLwoLb25saW5lX3RpbWUYAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wIjQKFlVwZGF0ZU5QU0NsaWVudFJlcXVlc3QSCgoCaWQYASABKAkSDgoGcmVtYXJrGAIgASgJIiQKFkRlbGV0ZU5QU0NsaWVudFJlcXVlc3QSCgoCaWQYASABKAkypwQKCU5QU2VydmljZRJgCgdDbGllbnRzEiguZnVzaW9uLnJwYy5wcm90by52Z2F2Lk5QU0NsaWVudHNSZXF1ZXN0GikuZnVzaW9uLnJwYy5wcm90by52Z2F2Lk5QU0NsaWVudHNSZXNwb25zZSIAElEKCUFkZENsaWVudBIqLmZ1c2lvbi5ycGMucHJvdG8udmdhdi5BZGROUFNDbGllbnRSZXF1ZXN0GhYuZ29vZ2xlLnByb3RvYnVmLkVtcHR5IgASVwoMVXBkYXRlQ2xpZW50Ei0uZnVzaW9uLnJwYy5wcm90by52Z2F2LlVwZGF0ZU5QU0NsaWVudFJlcXVlc3QaFi5nb29nbGUucHJvdG9idWYuRW1wdHkiABJXCgxEZWxldGVDbGllbnQSLS5mdXNpb24ucnBjLnByb3RvLnZnYXYuRGVsZXRlTlBTQ2xpZW50UmVxdWVzdBoWLmdvb2dsZS5wcm90b2J1Zi5FbXB0eSIAEmAKB1R1bm5lbHMSKC5mdXNpb24ucnBjLnByb3RvLnZnYXYuTlBTVHVubmVsc1JlcXVlc3QaKS5mdXNpb24ucnBjLnByb3RvLnZnYXYuTlBTVHVubmVsc1Jlc3BvbnNlIgASUQoJRGVsVHVubmVsEiouZnVzaW9uLnJwYy5wcm90by52Z2F2Lk5QU0RlbFR1bm5lbFJlcXVlc3QaFi5nb29nbGUucHJvdG9idWYuRW1wdHkiAELPAQoZY29tLmZ1c2lvbi5ycGMucHJvdG8udmdhdkIITnBzUHJvdG9QAVowZ2l0aHViLmNvbS9lbGVjbm92YS9mdXNpb24tcnBjLWdycGMvZ28vdmdhdjt2Z2F2ogIERlJQVqoCFUZ1c2lvbi5ScGMuUHJvdG8uVmdhdsoCFUZ1c2lvblxScGNcUHJvdG9cVmdhduICIUZ1c2lvblxScGNcUHJvdG9cVmdhdlxHUEJNZXRhZGF0YeoCGEZ1c2lvbjo6UnBjOjpQcm90bzo6VmdhdmIGcHJvdG8z", [file_google_protobuf_empty, file_google_protobuf_timestamp, file_vgav_common]);
+  fileDesc("Cg52Z2F2L25wcy5wcm90bxIVZnVzaW9uLnJwYy5wcm90by52Z2F2IiEKE05QU0RlbFR1bm5lbFJlcXVlc3QSCgoCaWQYASABKAkiRAoRTlBTVHVubmVsc1JlcXVlc3QSDgoGc2VhcmNoGAEgASgJEgwKBHBhZ2UYAiABKAUSEQoJcGFnZV9zaXplGAMgASgFIiYKFEFsbE5QU1R1bm5lbHNSZXF1ZXN0Eg4KBnNlYXJjaBgBIAEoCSJ7ChJOUFNUdW5uZWxzUmVzcG9uc2USMQoHdHVubmVscxgBIAMoCzIgLmZ1c2lvbi5ycGMucHJvdG8udmdhdi5OUFNUdW5uZWwSMgoJcGFnZV9pbmZvGAIgASgLMh8uZnVzaW9uLnJwYy5wcm90by52Z2F2LlBhZ2VJbmZvIkoKFUFsbE5QU1R1bm5lbHNSZXNwb25zZRIxCgd0dW5uZWxzGAEgAygLMiAuZnVzaW9uLnJwYy5wcm90by52Z2F2Lk5QU1R1bm5lbCLKAQoJTlBTVHVubmVsEgoKAmlkGAEgASgJEhEKCWNsaWVudF9pZBgCIAEoCRIOCgZyZW1hcmsYAyABKAkSEgoKdGFyZ2V0X3N0chgEIAEoCRIQCghwYXNzd29yZBgJIAEoCRISCgp2ZXJpZnlfa2V5GAogASgJEg4KBnN0YXR1cxgFIAEoCBIVCg1jbGllbnRfc3RhdHVzGAYgASgIEhkKEWNsaWVudF9pc19jb25uZWN0GAcgASgIEhIKCmlzX2Nvbm5lY3QYCCABKAgiMwoTQWRkTlBTQ2xpZW50UmVxdWVzdBIOCgZyZW1hcmsYASABKAkSDAoEdmtleRgCIAEoCSJEChFOUFNDbGllbnRzUmVxdWVzdBIMCgRwYWdlGAEgASgFEhEKCXBhZ2Vfc2l6ZRgCIAEoBRIOCgZzZWFyY2gYAyABKAkiewoSTlBTQ2xpZW50c1Jlc3BvbnNlEjEKB2NsaWVudHMYASADKAsyIC5mdXNpb24ucnBjLnByb3RvLnZnYXYuTlBTQ2xpZW50EjIKCXBhZ2VfaW5mbxgCIAEoCzIfLmZ1c2lvbi5ycGMucHJvdG8udmdhdi5QYWdlSW5mbyK4AQoJTlBTQ2xpZW50EgoKAmlkGAEgASgJEg4KBnJlbWFyaxgCIAEoCRISCgp2ZXJpZnlfa2V5GAUgASgJEgwKBGFkZHIYBiABKAkSDgoGc3RhdHVzGAcgASgIEhIKCmlzX2Nvbm5lY3QYCCABKAgSGAoQbGFzdF9vbmxpbmVfdGltZRgJIAEoCRIvCgtvbmxpbmVfdGltZRgDIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAiNAoWVXBkYXRlTlBTQ2xpZW50UmVxdWVzdBIKCgJpZBgBIAEoCRIOCgZyZW1hcmsYAiABKAkiJAoWRGVsZXRlTlBTQ2xpZW50UmVxdWVzdBIKCgJpZBgBIAEoCSImChRBbGxOUFNDbGllbnRzUmVxdWVzdBIOCgZzZWFyY2gYASABKAkiSgoVQWxsTlBTQ2xpZW50c1Jlc3BvbnNlEjEKB2NsaWVudHMYASADKAsyIC5mdXNpb24ucnBjLnByb3RvLnZnYXYuTlBTQ2xpZW50Mv0FCglOUFNlcnZpY2USYAoHQ2xpZW50cxIoLmZ1c2lvbi5ycGMucHJvdG8udmdhdi5OUFNDbGllbnRzUmVxdWVzdBopLmZ1c2lvbi5ycGMucHJvdG8udmdhdi5OUFNDbGllbnRzUmVzcG9uc2UiABJpCgpBbGxDbGllbnRzEisuZnVzaW9uLnJwYy5wcm90by52Z2F2LkFsbE5QU0NsaWVudHNSZXF1ZXN0GiwuZnVzaW9uLnJwYy5wcm90by52Z2F2LkFsbE5QU0NsaWVudHNSZXNwb25zZSIAElEKCUFkZENsaWVudBIqLmZ1c2lvbi5ycGMucHJvdG8udmdhdi5BZGROUFNDbGllbnRSZXF1ZXN0GhYuZ29vZ2xlLnByb3RvYnVmLkVtcHR5IgASVwoMVXBkYXRlQ2xpZW50Ei0uZnVzaW9uLnJwYy5wcm90by52Z2F2LlVwZGF0ZU5QU0NsaWVudFJlcXVlc3QaFi5nb29nbGUucHJvdG9idWYuRW1wdHkiABJXCgxEZWxldGVDbGllbnQSLS5mdXNpb24ucnBjLnByb3RvLnZnYXYuRGVsZXRlTlBTQ2xpZW50UmVxdWVzdBoWLmdvb2dsZS5wcm90b2J1Zi5FbXB0eSIAEmAKB1R1bm5lbHMSKC5mdXNpb24ucnBjLnByb3RvLnZnYXYuTlBTVHVubmVsc1JlcXVlc3QaKS5mdXNpb24ucnBjLnByb3RvLnZnYXYuTlBTVHVubmVsc1Jlc3BvbnNlIgASaQoKQWxsVHVubmVscxIrLmZ1c2lvbi5ycGMucHJvdG8udmdhdi5BbGxOUFNUdW5uZWxzUmVxdWVzdBosLmZ1c2lvbi5ycGMucHJvdG8udmdhdi5BbGxOUFNUdW5uZWxzUmVzcG9uc2UiABJRCglEZWxUdW5uZWwSKi5mdXNpb24ucnBjLnByb3RvLnZnYXYuTlBTRGVsVHVubmVsUmVxdWVzdBoWLmdvb2dsZS5wcm90b2J1Zi5FbXB0eSIAQs8BChljb20uZnVzaW9uLnJwYy5wcm90by52Z2F2QghOcHNQcm90b1ABWjBnaXRodWIuY29tL2VsZWNub3ZhL2Z1c2lvbi1ycGMtZ3JwYy9nby92Z2F2O3ZnYXaiAgRGUlBWqgIVRnVzaW9uLlJwYy5Qcm90by5WZ2F2ygIVRnVzaW9uXFJwY1xQcm90b1xWZ2F24gIhRnVzaW9uXFJwY1xQcm90b1xWZ2F2XEdQQk1ldGFkYXRh6gIYRnVzaW9uOjpScGM6OlByb3RvOjpWZ2F2YgZwcm90bzM", [file_google_protobuf_empty, file_google_protobuf_timestamp, file_vgav_common]);
 
 /**
  * @generated from message fusion.rpc.proto.vgav.NPSDelTunnelRequest
@@ -61,6 +61,23 @@ export const NPSTunnelsRequestSchema: GenMessage<NPSTunnelsRequest> = /*@__PURE_
   messageDesc(file_vgav_nps, 1);
 
 /**
+ * @generated from message fusion.rpc.proto.vgav.AllNPSTunnelsRequest
+ */
+export type AllNPSTunnelsRequest = Message<"fusion.rpc.proto.vgav.AllNPSTunnelsRequest"> & {
+  /**
+   * @generated from field: string search = 1;
+   */
+  search: string;
+};
+
+/**
+ * Describes the message fusion.rpc.proto.vgav.AllNPSTunnelsRequest.
+ * Use `create(AllNPSTunnelsRequestSchema)` to create a new message.
+ */
+export const AllNPSTunnelsRequestSchema: GenMessage<AllNPSTunnelsRequest> = /*@__PURE__*/
+  messageDesc(file_vgav_nps, 2);
+
+/**
  * @generated from message fusion.rpc.proto.vgav.NPSTunnelsResponse
  */
 export type NPSTunnelsResponse = Message<"fusion.rpc.proto.vgav.NPSTunnelsResponse"> & {
@@ -80,7 +97,24 @@ export type NPSTunnelsResponse = Message<"fusion.rpc.proto.vgav.NPSTunnelsRespon
  * Use `create(NPSTunnelsResponseSchema)` to create a new message.
  */
 export const NPSTunnelsResponseSchema: GenMessage<NPSTunnelsResponse> = /*@__PURE__*/
-  messageDesc(file_vgav_nps, 2);
+  messageDesc(file_vgav_nps, 3);
+
+/**
+ * @generated from message fusion.rpc.proto.vgav.AllNPSTunnelsResponse
+ */
+export type AllNPSTunnelsResponse = Message<"fusion.rpc.proto.vgav.AllNPSTunnelsResponse"> & {
+  /**
+   * @generated from field: repeated fusion.rpc.proto.vgav.NPSTunnel tunnels = 1;
+   */
+  tunnels: NPSTunnel[];
+};
+
+/**
+ * Describes the message fusion.rpc.proto.vgav.AllNPSTunnelsResponse.
+ * Use `create(AllNPSTunnelsResponseSchema)` to create a new message.
+ */
+export const AllNPSTunnelsResponseSchema: GenMessage<AllNPSTunnelsResponse> = /*@__PURE__*/
+  messageDesc(file_vgav_nps, 4);
 
 /**
  * @generated from message fusion.rpc.proto.vgav.NPSTunnel
@@ -162,7 +196,7 @@ export type NPSTunnel = Message<"fusion.rpc.proto.vgav.NPSTunnel"> & {
  * Use `create(NPSTunnelSchema)` to create a new message.
  */
 export const NPSTunnelSchema: GenMessage<NPSTunnel> = /*@__PURE__*/
-  messageDesc(file_vgav_nps, 3);
+  messageDesc(file_vgav_nps, 5);
 
 /**
  * @generated from message fusion.rpc.proto.vgav.AddNPSClientRequest
@@ -184,7 +218,7 @@ export type AddNPSClientRequest = Message<"fusion.rpc.proto.vgav.AddNPSClientReq
  * Use `create(AddNPSClientRequestSchema)` to create a new message.
  */
 export const AddNPSClientRequestSchema: GenMessage<AddNPSClientRequest> = /*@__PURE__*/
-  messageDesc(file_vgav_nps, 4);
+  messageDesc(file_vgav_nps, 6);
 
 /**
  * @generated from message fusion.rpc.proto.vgav.NPSClientsRequest
@@ -211,7 +245,7 @@ export type NPSClientsRequest = Message<"fusion.rpc.proto.vgav.NPSClientsRequest
  * Use `create(NPSClientsRequestSchema)` to create a new message.
  */
 export const NPSClientsRequestSchema: GenMessage<NPSClientsRequest> = /*@__PURE__*/
-  messageDesc(file_vgav_nps, 5);
+  messageDesc(file_vgav_nps, 7);
 
 /**
  * @generated from message fusion.rpc.proto.vgav.NPSClientsResponse
@@ -233,7 +267,7 @@ export type NPSClientsResponse = Message<"fusion.rpc.proto.vgav.NPSClientsRespon
  * Use `create(NPSClientsResponseSchema)` to create a new message.
  */
 export const NPSClientsResponseSchema: GenMessage<NPSClientsResponse> = /*@__PURE__*/
-  messageDesc(file_vgav_nps, 6);
+  messageDesc(file_vgav_nps, 8);
 
 /**
  * @generated from message fusion.rpc.proto.vgav.NPSClient
@@ -301,7 +335,7 @@ export type NPSClient = Message<"fusion.rpc.proto.vgav.NPSClient"> & {
  * Use `create(NPSClientSchema)` to create a new message.
  */
 export const NPSClientSchema: GenMessage<NPSClient> = /*@__PURE__*/
-  messageDesc(file_vgav_nps, 7);
+  messageDesc(file_vgav_nps, 9);
 
 /**
  * @generated from message fusion.rpc.proto.vgav.UpdateNPSClientRequest
@@ -323,7 +357,7 @@ export type UpdateNPSClientRequest = Message<"fusion.rpc.proto.vgav.UpdateNPSCli
  * Use `create(UpdateNPSClientRequestSchema)` to create a new message.
  */
 export const UpdateNPSClientRequestSchema: GenMessage<UpdateNPSClientRequest> = /*@__PURE__*/
-  messageDesc(file_vgav_nps, 8);
+  messageDesc(file_vgav_nps, 10);
 
 /**
  * @generated from message fusion.rpc.proto.vgav.DeleteNPSClientRequest
@@ -340,7 +374,41 @@ export type DeleteNPSClientRequest = Message<"fusion.rpc.proto.vgav.DeleteNPSCli
  * Use `create(DeleteNPSClientRequestSchema)` to create a new message.
  */
 export const DeleteNPSClientRequestSchema: GenMessage<DeleteNPSClientRequest> = /*@__PURE__*/
-  messageDesc(file_vgav_nps, 9);
+  messageDesc(file_vgav_nps, 11);
+
+/**
+ * @generated from message fusion.rpc.proto.vgav.AllNPSClientsRequest
+ */
+export type AllNPSClientsRequest = Message<"fusion.rpc.proto.vgav.AllNPSClientsRequest"> & {
+  /**
+   * @generated from field: string search = 1;
+   */
+  search: string;
+};
+
+/**
+ * Describes the message fusion.rpc.proto.vgav.AllNPSClientsRequest.
+ * Use `create(AllNPSClientsRequestSchema)` to create a new message.
+ */
+export const AllNPSClientsRequestSchema: GenMessage<AllNPSClientsRequest> = /*@__PURE__*/
+  messageDesc(file_vgav_nps, 12);
+
+/**
+ * @generated from message fusion.rpc.proto.vgav.AllNPSClientsResponse
+ */
+export type AllNPSClientsResponse = Message<"fusion.rpc.proto.vgav.AllNPSClientsResponse"> & {
+  /**
+   * @generated from field: repeated fusion.rpc.proto.vgav.NPSClient clients = 1;
+   */
+  clients: NPSClient[];
+};
+
+/**
+ * Describes the message fusion.rpc.proto.vgav.AllNPSClientsResponse.
+ * Use `create(AllNPSClientsResponseSchema)` to create a new message.
+ */
+export const AllNPSClientsResponseSchema: GenMessage<AllNPSClientsResponse> = /*@__PURE__*/
+  messageDesc(file_vgav_nps, 13);
 
 /**
  * @generated from service fusion.rpc.proto.vgav.NPService
@@ -353,6 +421,14 @@ export const NPService: GenService<{
     methodKind: "unary";
     input: typeof NPSClientsRequestSchema;
     output: typeof NPSClientsResponseSchema;
+  },
+  /**
+   * @generated from rpc fusion.rpc.proto.vgav.NPService.AllClients
+   */
+  allClients: {
+    methodKind: "unary";
+    input: typeof AllNPSClientsRequestSchema;
+    output: typeof AllNPSClientsResponseSchema;
   },
   /**
    * @generated from rpc fusion.rpc.proto.vgav.NPService.AddClient
@@ -385,6 +461,14 @@ export const NPService: GenService<{
     methodKind: "unary";
     input: typeof NPSTunnelsRequestSchema;
     output: typeof NPSTunnelsResponseSchema;
+  },
+  /**
+   * @generated from rpc fusion.rpc.proto.vgav.NPService.AllTunnels
+   */
+  allTunnels: {
+    methodKind: "unary";
+    input: typeof AllNPSTunnelsRequestSchema;
+    output: typeof AllNPSTunnelsResponseSchema;
   },
   /**
    * @generated from rpc fusion.rpc.proto.vgav.NPService.DelTunnel

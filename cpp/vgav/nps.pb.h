@@ -59,6 +59,38 @@ extern const ::google::protobuf::internal::ClassDataFull AddNPSClientRequest_cla
 #else
 extern const AddNPSClientRequestGlobalsTypeInternal AddNPSClientRequest_globals_;
 #endif  // PROTOBUF_MESSAGE_GLOBALS
+class AllNPSClientsRequest;
+struct AllNPSClientsRequestGlobalsTypeInternal;
+#ifndef PROTOBUF_MESSAGE_GLOBALS
+extern AllNPSClientsRequestGlobalsTypeInternal AllNPSClientsRequest_globals_;
+extern const ::google::protobuf::internal::ClassDataFull AllNPSClientsRequest_class_data_;
+#else
+extern const AllNPSClientsRequestGlobalsTypeInternal AllNPSClientsRequest_globals_;
+#endif  // PROTOBUF_MESSAGE_GLOBALS
+class AllNPSClientsResponse;
+struct AllNPSClientsResponseGlobalsTypeInternal;
+#ifndef PROTOBUF_MESSAGE_GLOBALS
+extern AllNPSClientsResponseGlobalsTypeInternal AllNPSClientsResponse_globals_;
+extern const ::google::protobuf::internal::ClassDataFull AllNPSClientsResponse_class_data_;
+#else
+extern const AllNPSClientsResponseGlobalsTypeInternal AllNPSClientsResponse_globals_;
+#endif  // PROTOBUF_MESSAGE_GLOBALS
+class AllNPSTunnelsRequest;
+struct AllNPSTunnelsRequestGlobalsTypeInternal;
+#ifndef PROTOBUF_MESSAGE_GLOBALS
+extern AllNPSTunnelsRequestGlobalsTypeInternal AllNPSTunnelsRequest_globals_;
+extern const ::google::protobuf::internal::ClassDataFull AllNPSTunnelsRequest_class_data_;
+#else
+extern const AllNPSTunnelsRequestGlobalsTypeInternal AllNPSTunnelsRequest_globals_;
+#endif  // PROTOBUF_MESSAGE_GLOBALS
+class AllNPSTunnelsResponse;
+struct AllNPSTunnelsResponseGlobalsTypeInternal;
+#ifndef PROTOBUF_MESSAGE_GLOBALS
+extern AllNPSTunnelsResponseGlobalsTypeInternal AllNPSTunnelsResponse_globals_;
+extern const ::google::protobuf::internal::ClassDataFull AllNPSTunnelsResponse_class_data_;
+#else
+extern const AllNPSTunnelsResponseGlobalsTypeInternal AllNPSTunnelsResponse_globals_;
+#endif  // PROTOBUF_MESSAGE_GLOBALS
 class DeleteNPSClientRequest;
 struct DeleteNPSClientRequestGlobalsTypeInternal;
 #ifndef PROTOBUF_MESSAGE_GLOBALS
@@ -208,7 +240,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED UpdateNPSClientRequest final : publ
   [[nodiscard]] static const UpdateNPSClientRequest& default_instance() {
     return *::google::protobuf::internal::MessageGlobalsBase::ToDefaultInstance<UpdateNPSClientRequest>(&UpdateNPSClientRequest_globals_);
   }
-  static constexpr int kIndexInFileMessages = 8;
+  static constexpr int kIndexInFileMessages = 10;
   friend void swap(UpdateNPSClientRequest& a, UpdateNPSClientRequest& b) { a.Swap(&b); }
   inline void Swap(UpdateNPSClientRequest* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -661,7 +693,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED NPSTunnel final : public ::google::
   [[nodiscard]] static const NPSTunnel& default_instance() {
     return *::google::protobuf::internal::MessageGlobalsBase::ToDefaultInstance<NPSTunnel>(&NPSTunnel_globals_);
   }
-  static constexpr int kIndexInFileMessages = 3;
+  static constexpr int kIndexInFileMessages = 5;
   friend void swap(NPSTunnel& a, NPSTunnel& b) { a.Swap(&b); }
   inline void Swap(NPSTunnel* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -1206,7 +1238,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED NPSClientsRequest final : public ::
   [[nodiscard]] static const NPSClientsRequest& default_instance() {
     return *::google::protobuf::internal::MessageGlobalsBase::ToDefaultInstance<NPSClientsRequest>(&NPSClientsRequest_globals_);
   }
-  static constexpr int kIndexInFileMessages = 5;
+  static constexpr int kIndexInFileMessages = 7;
   friend void swap(NPSClientsRequest& a, NPSClientsRequest& b) { a.Swap(&b); }
   inline void Swap(NPSClientsRequest* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -1436,7 +1468,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED DeleteNPSClientRequest final : publ
   [[nodiscard]] static const DeleteNPSClientRequest& default_instance() {
     return *::google::protobuf::internal::MessageGlobalsBase::ToDefaultInstance<DeleteNPSClientRequest>(&DeleteNPSClientRequest_globals_);
   }
-  static constexpr int kIndexInFileMessages = 9;
+  static constexpr int kIndexInFileMessages = 11;
   friend void swap(DeleteNPSClientRequest& a, DeleteNPSClientRequest& b) { a.Swap(&b); }
   inline void Swap(DeleteNPSClientRequest* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -1584,6 +1616,418 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED DeleteNPSClientRequest final : publ
 };
 // -------------------------------------------------------------------
 
+class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED AllNPSTunnelsRequest final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:fusion.rpc.proto.vgav.AllNPSTunnelsRequest) */ {
+  using Super_ = ::google::protobuf::Message;
+
+ public:
+  inline AllNPSTunnelsRequest() : AllNPSTunnelsRequest(nullptr) {}
+  ~AllNPSTunnelsRequest() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(AllNPSTunnelsRequest* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(AllNPSTunnelsRequest));
+  }
+#endif
+
+  template <typename = void>
+  explicit constexpr AllNPSTunnelsRequest(::google::protobuf::internal::ConstantInitialized,
+                           const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+                               class_data);
+
+  inline AllNPSTunnelsRequest(const AllNPSTunnelsRequest& from) : AllNPSTunnelsRequest(nullptr, from) {}
+  inline AllNPSTunnelsRequest(AllNPSTunnelsRequest&& from) noexcept : AllNPSTunnelsRequest(nullptr, ::std::move(from)) {}
+  inline AllNPSTunnelsRequest& operator=(const AllNPSTunnelsRequest& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline AllNPSTunnelsRequest& operator=(AllNPSTunnelsRequest&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  [[nodiscard]] inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  [[nodiscard]] inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL
+  mutable_unknown_fields() ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  [[nodiscard]] static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  [[nodiscard]] static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL
+  GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  [[nodiscard]] static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  [[nodiscard]] static const AllNPSTunnelsRequest& default_instance() {
+    return *::google::protobuf::internal::MessageGlobalsBase::ToDefaultInstance<AllNPSTunnelsRequest>(&AllNPSTunnelsRequest_globals_);
+  }
+  static constexpr int kIndexInFileMessages = 2;
+  friend void swap(AllNPSTunnelsRequest& a, AllNPSTunnelsRequest& b) { a.Swap(&b); }
+  inline void Swap(AllNPSTunnelsRequest* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(AllNPSTunnelsRequest* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  [[nodiscard]] AllNPSTunnelsRequest* PROTOBUF_NONNULL
+  New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return Super_::DefaultConstruct<AllNPSTunnelsRequest>(arena);
+  }
+  using Super_::CopyFrom;
+  void CopyFrom(const AllNPSTunnelsRequest& from);
+  using Super_::MergeFrom;
+  void MergeFrom(const AllNPSTunnelsRequest& from) { AllNPSTunnelsRequest::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  [[nodiscard]] bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  [[nodiscard]] static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  [[nodiscard]] static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  [[nodiscard]] ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  [[nodiscard]] ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  [[nodiscard]] ::size_t ByteSizeLong() const final;
+  [[nodiscard]] ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  [[nodiscard]] int GetCachedSize() const {
+    return _impl_._cached_size_.Get();
+  }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(AllNPSTunnelsRequest* PROTOBUF_NONNULL other);
+ private:
+  static ::absl::string_view FullMessageName() { return "fusion.rpc.proto.vgav.AllNPSTunnelsRequest"; }
+
+  explicit AllNPSTunnelsRequest(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  AllNPSTunnelsRequest(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const AllNPSTunnelsRequest& from);
+  AllNPSTunnelsRequest(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, AllNPSTunnelsRequest&& from) noexcept
+      : AllNPSTunnelsRequest(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_(
+      const MessageLite& prototype,
+      const ::google::protobuf::internal::TcParseTableBase* PROTOBUF_NULLABLE tc_table = nullptr);
+
+  [[nodiscard]] ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kSearchFieldNumber = 1,
+  };
+  // string search = 1 [json_name = "search"];
+  void clear_search() ;
+  [[nodiscard]] const ::std::string& search() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_search(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_search();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_search();
+  void set_allocated_search(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_search() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_search(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_search();
+
+  public:
+  // @@protoc_insertion_point(class_scope:fusion.rpc.proto.vgav.AllNPSTunnelsRequest)
+ private:
+  class _Internal;
+  using ParseTableT_ =
+      ::google::protobuf::internal::TcParseTable<0, 1,
+                          0, 57,
+                          2>;
+  static constexpr ParseTableT_ InternalGenerateParseTable_(
+      const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL class_data);
+  friend class ::google::protobuf::internal::TcParser;
+  #ifndef PROTOBUF_MESSAGE_GLOBALS
+  static const ParseTableT_ _table_;
+  #endif
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  friend ::google::protobuf::internal::PrivateAccess;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::InternalVisibility visibility,
+                                    ::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const AllNPSTunnelsRequest& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::google::protobuf::internal::ArenaStringPtr search_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_vgav_2fnps_2eproto;
+};
+// -------------------------------------------------------------------
+
+class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED AllNPSClientsRequest final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:fusion.rpc.proto.vgav.AllNPSClientsRequest) */ {
+  using Super_ = ::google::protobuf::Message;
+
+ public:
+  inline AllNPSClientsRequest() : AllNPSClientsRequest(nullptr) {}
+  ~AllNPSClientsRequest() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(AllNPSClientsRequest* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(AllNPSClientsRequest));
+  }
+#endif
+
+  template <typename = void>
+  explicit constexpr AllNPSClientsRequest(::google::protobuf::internal::ConstantInitialized,
+                           const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+                               class_data);
+
+  inline AllNPSClientsRequest(const AllNPSClientsRequest& from) : AllNPSClientsRequest(nullptr, from) {}
+  inline AllNPSClientsRequest(AllNPSClientsRequest&& from) noexcept : AllNPSClientsRequest(nullptr, ::std::move(from)) {}
+  inline AllNPSClientsRequest& operator=(const AllNPSClientsRequest& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline AllNPSClientsRequest& operator=(AllNPSClientsRequest&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  [[nodiscard]] inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  [[nodiscard]] inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL
+  mutable_unknown_fields() ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  [[nodiscard]] static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  [[nodiscard]] static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL
+  GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  [[nodiscard]] static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  [[nodiscard]] static const AllNPSClientsRequest& default_instance() {
+    return *::google::protobuf::internal::MessageGlobalsBase::ToDefaultInstance<AllNPSClientsRequest>(&AllNPSClientsRequest_globals_);
+  }
+  static constexpr int kIndexInFileMessages = 12;
+  friend void swap(AllNPSClientsRequest& a, AllNPSClientsRequest& b) { a.Swap(&b); }
+  inline void Swap(AllNPSClientsRequest* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(AllNPSClientsRequest* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  [[nodiscard]] AllNPSClientsRequest* PROTOBUF_NONNULL
+  New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return Super_::DefaultConstruct<AllNPSClientsRequest>(arena);
+  }
+  using Super_::CopyFrom;
+  void CopyFrom(const AllNPSClientsRequest& from);
+  using Super_::MergeFrom;
+  void MergeFrom(const AllNPSClientsRequest& from) { AllNPSClientsRequest::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  [[nodiscard]] bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  [[nodiscard]] static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  [[nodiscard]] static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  [[nodiscard]] ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  [[nodiscard]] ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  [[nodiscard]] ::size_t ByteSizeLong() const final;
+  [[nodiscard]] ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  [[nodiscard]] int GetCachedSize() const {
+    return _impl_._cached_size_.Get();
+  }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(AllNPSClientsRequest* PROTOBUF_NONNULL other);
+ private:
+  static ::absl::string_view FullMessageName() { return "fusion.rpc.proto.vgav.AllNPSClientsRequest"; }
+
+  explicit AllNPSClientsRequest(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  AllNPSClientsRequest(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const AllNPSClientsRequest& from);
+  AllNPSClientsRequest(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, AllNPSClientsRequest&& from) noexcept
+      : AllNPSClientsRequest(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_(
+      const MessageLite& prototype,
+      const ::google::protobuf::internal::TcParseTableBase* PROTOBUF_NULLABLE tc_table = nullptr);
+
+  [[nodiscard]] ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kSearchFieldNumber = 1,
+  };
+  // string search = 1 [json_name = "search"];
+  void clear_search() ;
+  [[nodiscard]] const ::std::string& search() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_search(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_search();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_search();
+  void set_allocated_search(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_search() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_search(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_search();
+
+  public:
+  // @@protoc_insertion_point(class_scope:fusion.rpc.proto.vgav.AllNPSClientsRequest)
+ private:
+  class _Internal;
+  using ParseTableT_ =
+      ::google::protobuf::internal::TcParseTable<0, 1,
+                          0, 57,
+                          2>;
+  static constexpr ParseTableT_ InternalGenerateParseTable_(
+      const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL class_data);
+  friend class ::google::protobuf::internal::TcParser;
+  #ifndef PROTOBUF_MESSAGE_GLOBALS
+  static const ParseTableT_ _table_;
+  #endif
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  friend ::google::protobuf::internal::PrivateAccess;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::InternalVisibility visibility,
+                                    ::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const AllNPSClientsRequest& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::google::protobuf::internal::ArenaStringPtr search_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_vgav_2fnps_2eproto;
+};
+// -------------------------------------------------------------------
+
 class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED AddNPSClientRequest final : public ::google::protobuf::Message
 /* @@protoc_insertion_point(class_definition:fusion.rpc.proto.vgav.AddNPSClientRequest) */ {
   using Super_ = ::google::protobuf::Message;
@@ -1642,7 +2086,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED AddNPSClientRequest final : public 
   [[nodiscard]] static const AddNPSClientRequest& default_instance() {
     return *::google::protobuf::internal::MessageGlobalsBase::ToDefaultInstance<AddNPSClientRequest>(&AddNPSClientRequest_globals_);
   }
-  static constexpr int kIndexInFileMessages = 4;
+  static constexpr int kIndexInFileMessages = 6;
   friend void swap(AddNPSClientRequest& a, AddNPSClientRequest& b) { a.Swap(&b); }
   inline void Swap(AddNPSClientRequest* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -1865,7 +2309,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED NPSTunnelsResponse final : public :
   [[nodiscard]] static const NPSTunnelsResponse& default_instance() {
     return *::google::protobuf::internal::MessageGlobalsBase::ToDefaultInstance<NPSTunnelsResponse>(&NPSTunnelsResponse_globals_);
   }
-  static constexpr int kIndexInFileMessages = 2;
+  static constexpr int kIndexInFileMessages = 3;
   friend void swap(NPSTunnelsResponse& a, NPSTunnelsResponse& b) { a.Swap(&b); }
   inline void Swap(NPSTunnelsResponse* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -2093,7 +2537,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED NPSClient final : public ::google::
   [[nodiscard]] static const NPSClient& default_instance() {
     return *::google::protobuf::internal::MessageGlobalsBase::ToDefaultInstance<NPSClient>(&NPSClient_globals_);
   }
-  static constexpr int kIndexInFileMessages = 7;
+  static constexpr int kIndexInFileMessages = 9;
   friend void swap(NPSClient& a, NPSClient& b) { a.Swap(&b); }
   inline void Swap(NPSClient* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -2350,6 +2794,217 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED NPSClient final : public ::google::
 };
 // -------------------------------------------------------------------
 
+class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED AllNPSTunnelsResponse final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:fusion.rpc.proto.vgav.AllNPSTunnelsResponse) */ {
+  using Super_ = ::google::protobuf::Message;
+
+ public:
+  inline AllNPSTunnelsResponse() : AllNPSTunnelsResponse(nullptr) {}
+  ~AllNPSTunnelsResponse() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(AllNPSTunnelsResponse* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(AllNPSTunnelsResponse));
+  }
+#endif
+
+  template <typename = void>
+  explicit constexpr AllNPSTunnelsResponse(::google::protobuf::internal::ConstantInitialized,
+                           const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+                               class_data);
+
+  inline AllNPSTunnelsResponse(const AllNPSTunnelsResponse& from) : AllNPSTunnelsResponse(nullptr, from) {}
+  inline AllNPSTunnelsResponse(AllNPSTunnelsResponse&& from) noexcept : AllNPSTunnelsResponse(nullptr, ::std::move(from)) {}
+  inline AllNPSTunnelsResponse& operator=(const AllNPSTunnelsResponse& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline AllNPSTunnelsResponse& operator=(AllNPSTunnelsResponse&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  [[nodiscard]] inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  [[nodiscard]] inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL
+  mutable_unknown_fields() ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  [[nodiscard]] static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  [[nodiscard]] static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL
+  GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  [[nodiscard]] static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  [[nodiscard]] static const AllNPSTunnelsResponse& default_instance() {
+    return *::google::protobuf::internal::MessageGlobalsBase::ToDefaultInstance<AllNPSTunnelsResponse>(&AllNPSTunnelsResponse_globals_);
+  }
+  static constexpr int kIndexInFileMessages = 4;
+  friend void swap(AllNPSTunnelsResponse& a, AllNPSTunnelsResponse& b) { a.Swap(&b); }
+  inline void Swap(AllNPSTunnelsResponse* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(AllNPSTunnelsResponse* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  [[nodiscard]] AllNPSTunnelsResponse* PROTOBUF_NONNULL
+  New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return Super_::DefaultConstruct<AllNPSTunnelsResponse>(arena);
+  }
+  using Super_::CopyFrom;
+  void CopyFrom(const AllNPSTunnelsResponse& from);
+  using Super_::MergeFrom;
+  void MergeFrom(const AllNPSTunnelsResponse& from) { AllNPSTunnelsResponse::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  [[nodiscard]] bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  [[nodiscard]] static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  [[nodiscard]] static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  [[nodiscard]] ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  [[nodiscard]] ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  [[nodiscard]] ::size_t ByteSizeLong() const final;
+  [[nodiscard]] ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  [[nodiscard]] int GetCachedSize() const {
+    return _impl_._cached_size_.Get();
+  }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(AllNPSTunnelsResponse* PROTOBUF_NONNULL other);
+ private:
+  static ::absl::string_view FullMessageName() { return "fusion.rpc.proto.vgav.AllNPSTunnelsResponse"; }
+
+  explicit AllNPSTunnelsResponse(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  AllNPSTunnelsResponse(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const AllNPSTunnelsResponse& from);
+  AllNPSTunnelsResponse(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, AllNPSTunnelsResponse&& from) noexcept
+      : AllNPSTunnelsResponse(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_(
+      const MessageLite& prototype,
+      const ::google::protobuf::internal::TcParseTableBase* PROTOBUF_NULLABLE tc_table = nullptr);
+
+  [[nodiscard]] ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kTunnelsFieldNumber = 1,
+  };
+  // repeated .fusion.rpc.proto.vgav.NPSTunnel tunnels = 1 [json_name = "tunnels"];
+  [[nodiscard]] int tunnels_size() const;
+  private:
+  int _internal_tunnels_size() const;
+
+  public:
+  void clear_tunnels() ;
+  [[nodiscard]] const ::fusion::rpc::proto::vgav::NPSTunnel& tunnels(int index) const;
+  [[nodiscard]] ::fusion::rpc::proto::vgav::NPSTunnel* PROTOBUF_NONNULL mutable_tunnels(int index);
+  ::fusion::rpc::proto::vgav::NPSTunnel* PROTOBUF_NONNULL add_tunnels();
+  [[nodiscard]] const ::google::protobuf::RepeatedPtrField<::fusion::rpc::proto::vgav::NPSTunnel>&
+  tunnels() const;
+  [[nodiscard]] ::google::protobuf::RepeatedPtrField<::fusion::rpc::proto::vgav::NPSTunnel>* PROTOBUF_NONNULL
+  mutable_tunnels();
+
+  private:
+  const ::google::protobuf::RepeatedPtrField<::fusion::rpc::proto::vgav::NPSTunnel>& _internal_tunnels() const;
+  ::google::protobuf::RepeatedPtrField<::fusion::rpc::proto::vgav::NPSTunnel>* PROTOBUF_NONNULL _internal_mutable_tunnels();
+
+  public:
+  // @@protoc_insertion_point(class_scope:fusion.rpc.proto.vgav.AllNPSTunnelsResponse)
+ private:
+  class _Internal;
+  using ParseTableT_ =
+      ::google::protobuf::internal::TcParseTable<0, 1,
+                          1, 0,
+                          2>;
+  static constexpr ParseTableT_ InternalGenerateParseTable_(
+      const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL class_data);
+  friend class ::google::protobuf::internal::TcParser;
+  #ifndef PROTOBUF_MESSAGE_GLOBALS
+  static const ParseTableT_ _table_;
+  #endif
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  friend ::google::protobuf::internal::PrivateAccess;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::InternalVisibility visibility,
+                                    ::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const AllNPSTunnelsResponse& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::google::protobuf::RepeatedPtrField< ::fusion::rpc::proto::vgav::NPSTunnel > tunnels_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_vgav_2fnps_2eproto;
+};
+// -------------------------------------------------------------------
+
 class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED NPSClientsResponse final : public ::google::protobuf::Message
 /* @@protoc_insertion_point(class_definition:fusion.rpc.proto.vgav.NPSClientsResponse) */ {
   using Super_ = ::google::protobuf::Message;
@@ -2408,7 +3063,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED NPSClientsResponse final : public :
   [[nodiscard]] static const NPSClientsResponse& default_instance() {
     return *::google::protobuf::internal::MessageGlobalsBase::ToDefaultInstance<NPSClientsResponse>(&NPSClientsResponse_globals_);
   }
-  static constexpr int kIndexInFileMessages = 6;
+  static constexpr int kIndexInFileMessages = 8;
   friend void swap(NPSClientsResponse& a, NPSClientsResponse& b) { a.Swap(&b); }
   inline void Swap(NPSClientsResponse* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -2571,6 +3226,217 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED NPSClientsResponse final : public :
     ::google::protobuf::internal::CachedSize _cached_size_;
     ::google::protobuf::RepeatedPtrField< ::fusion::rpc::proto::vgav::NPSClient > clients_;
     ::fusion::rpc::proto::vgav::PageInfo* PROTOBUF_NULLABLE page_info_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_vgav_2fnps_2eproto;
+};
+// -------------------------------------------------------------------
+
+class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED AllNPSClientsResponse final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:fusion.rpc.proto.vgav.AllNPSClientsResponse) */ {
+  using Super_ = ::google::protobuf::Message;
+
+ public:
+  inline AllNPSClientsResponse() : AllNPSClientsResponse(nullptr) {}
+  ~AllNPSClientsResponse() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(AllNPSClientsResponse* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(AllNPSClientsResponse));
+  }
+#endif
+
+  template <typename = void>
+  explicit constexpr AllNPSClientsResponse(::google::protobuf::internal::ConstantInitialized,
+                           const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+                               class_data);
+
+  inline AllNPSClientsResponse(const AllNPSClientsResponse& from) : AllNPSClientsResponse(nullptr, from) {}
+  inline AllNPSClientsResponse(AllNPSClientsResponse&& from) noexcept : AllNPSClientsResponse(nullptr, ::std::move(from)) {}
+  inline AllNPSClientsResponse& operator=(const AllNPSClientsResponse& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline AllNPSClientsResponse& operator=(AllNPSClientsResponse&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  [[nodiscard]] inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  [[nodiscard]] inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL
+  mutable_unknown_fields() ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  [[nodiscard]] static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  [[nodiscard]] static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL
+  GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  [[nodiscard]] static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  [[nodiscard]] static const AllNPSClientsResponse& default_instance() {
+    return *::google::protobuf::internal::MessageGlobalsBase::ToDefaultInstance<AllNPSClientsResponse>(&AllNPSClientsResponse_globals_);
+  }
+  static constexpr int kIndexInFileMessages = 13;
+  friend void swap(AllNPSClientsResponse& a, AllNPSClientsResponse& b) { a.Swap(&b); }
+  inline void Swap(AllNPSClientsResponse* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(AllNPSClientsResponse* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  [[nodiscard]] AllNPSClientsResponse* PROTOBUF_NONNULL
+  New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return Super_::DefaultConstruct<AllNPSClientsResponse>(arena);
+  }
+  using Super_::CopyFrom;
+  void CopyFrom(const AllNPSClientsResponse& from);
+  using Super_::MergeFrom;
+  void MergeFrom(const AllNPSClientsResponse& from) { AllNPSClientsResponse::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  [[nodiscard]] bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  [[nodiscard]] static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  [[nodiscard]] static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  [[nodiscard]] ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  [[nodiscard]] ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  [[nodiscard]] ::size_t ByteSizeLong() const final;
+  [[nodiscard]] ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  [[nodiscard]] int GetCachedSize() const {
+    return _impl_._cached_size_.Get();
+  }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(AllNPSClientsResponse* PROTOBUF_NONNULL other);
+ private:
+  static ::absl::string_view FullMessageName() { return "fusion.rpc.proto.vgav.AllNPSClientsResponse"; }
+
+  explicit AllNPSClientsResponse(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  AllNPSClientsResponse(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const AllNPSClientsResponse& from);
+  AllNPSClientsResponse(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, AllNPSClientsResponse&& from) noexcept
+      : AllNPSClientsResponse(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_(
+      const MessageLite& prototype,
+      const ::google::protobuf::internal::TcParseTableBase* PROTOBUF_NULLABLE tc_table = nullptr);
+
+  [[nodiscard]] ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kClientsFieldNumber = 1,
+  };
+  // repeated .fusion.rpc.proto.vgav.NPSClient clients = 1 [json_name = "clients"];
+  [[nodiscard]] int clients_size() const;
+  private:
+  int _internal_clients_size() const;
+
+  public:
+  void clear_clients() ;
+  [[nodiscard]] const ::fusion::rpc::proto::vgav::NPSClient& clients(int index) const;
+  [[nodiscard]] ::fusion::rpc::proto::vgav::NPSClient* PROTOBUF_NONNULL mutable_clients(int index);
+  ::fusion::rpc::proto::vgav::NPSClient* PROTOBUF_NONNULL add_clients();
+  [[nodiscard]] const ::google::protobuf::RepeatedPtrField<::fusion::rpc::proto::vgav::NPSClient>&
+  clients() const;
+  [[nodiscard]] ::google::protobuf::RepeatedPtrField<::fusion::rpc::proto::vgav::NPSClient>* PROTOBUF_NONNULL
+  mutable_clients();
+
+  private:
+  const ::google::protobuf::RepeatedPtrField<::fusion::rpc::proto::vgav::NPSClient>& _internal_clients() const;
+  ::google::protobuf::RepeatedPtrField<::fusion::rpc::proto::vgav::NPSClient>* PROTOBUF_NONNULL _internal_mutable_clients();
+
+  public:
+  // @@protoc_insertion_point(class_scope:fusion.rpc.proto.vgav.AllNPSClientsResponse)
+ private:
+  class _Internal;
+  using ParseTableT_ =
+      ::google::protobuf::internal::TcParseTable<0, 1,
+                          1, 0,
+                          2>;
+  static constexpr ParseTableT_ InternalGenerateParseTable_(
+      const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL class_data);
+  friend class ::google::protobuf::internal::TcParser;
+  #ifndef PROTOBUF_MESSAGE_GLOBALS
+  static const ParseTableT_ _table_;
+  #endif
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  friend ::google::protobuf::internal::PrivateAccess;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::InternalVisibility visibility,
+                                    ::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const AllNPSClientsResponse& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::google::protobuf::RepeatedPtrField< ::fusion::rpc::proto::vgav::NPSClient > clients_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
   union { Impl_ _impl_; };
@@ -2775,6 +3641,74 @@ inline void NPSTunnelsRequest::_internal_set_page_size(::int32_t value) {
 
 // -------------------------------------------------------------------
 
+// AllNPSTunnelsRequest
+
+// string search = 1 [json_name = "search"];
+inline void AllNPSTunnelsRequest::clear_search() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.search_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+}
+inline const ::std::string& AllNPSTunnelsRequest::search() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:fusion.rpc.proto.vgav.AllNPSTunnelsRequest.search)
+  return _internal_search();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void AllNPSTunnelsRequest::set_search(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  _impl_.search_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:fusion.rpc.proto.vgav.AllNPSTunnelsRequest.search)
+}
+inline ::std::string* PROTOBUF_NONNULL AllNPSTunnelsRequest::mutable_search()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ::std::string* _s = _internal_mutable_search();
+  // @@protoc_insertion_point(field_mutable:fusion.rpc.proto.vgav.AllNPSTunnelsRequest.search)
+  return _s;
+}
+inline const ::std::string& AllNPSTunnelsRequest::_internal_search() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.search_.Get();
+}
+inline void AllNPSTunnelsRequest::_internal_set_search(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.search_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL AllNPSTunnelsRequest::_internal_mutable_search() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.search_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE AllNPSTunnelsRequest::release_search() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:fusion.rpc.proto.vgav.AllNPSTunnelsRequest.search)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000001U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  auto* released = _impl_.search_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.search_.Set("", GetArena());
+  }
+  return released;
+}
+inline void AllNPSTunnelsRequest::set_allocated_search(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  }
+  _impl_.search_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.search_.IsDefault()) {
+    _impl_.search_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:fusion.rpc.proto.vgav.AllNPSTunnelsRequest.search)
+}
+
+// -------------------------------------------------------------------
+
 // NPSTunnelsResponse
 
 // repeated .fusion.rpc.proto.vgav.NPSTunnel tunnels = 1 [json_name = "tunnels"];
@@ -2923,6 +3857,65 @@ inline void NPSTunnelsResponse::set_allocated_page_info(::fusion::rpc::proto::vg
 
   _impl_.page_info_ = reinterpret_cast<::fusion::rpc::proto::vgav::PageInfo*>(value);
   // @@protoc_insertion_point(field_set_allocated:fusion.rpc.proto.vgav.NPSTunnelsResponse.page_info)
+}
+
+// -------------------------------------------------------------------
+
+// AllNPSTunnelsResponse
+
+// repeated .fusion.rpc.proto.vgav.NPSTunnel tunnels = 1 [json_name = "tunnels"];
+inline int AllNPSTunnelsResponse::_internal_tunnels_size() const {
+  return _internal_tunnels().size();
+}
+inline int AllNPSTunnelsResponse::tunnels_size() const {
+  return _internal_tunnels_size();
+}
+inline void AllNPSTunnelsResponse::clear_tunnels() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.tunnels_.Clear();
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+}
+inline const ::fusion::rpc::proto::vgav::NPSTunnel& AllNPSTunnelsResponse::tunnels(int index) const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:fusion.rpc.proto.vgav.AllNPSTunnelsResponse.tunnels)
+  return _internal_tunnels().Get(index);
+}
+inline ::fusion::rpc::proto::vgav::NPSTunnel* PROTOBUF_NONNULL AllNPSTunnelsResponse::mutable_tunnels(int index)
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_mutable:fusion.rpc.proto.vgav.AllNPSTunnelsResponse.tunnels)
+  return _internal_mutable_tunnels()->Mutable(index);
+}
+inline ::fusion::rpc::proto::vgav::NPSTunnel* PROTOBUF_NONNULL AllNPSTunnelsResponse::add_tunnels()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::fusion::rpc::proto::vgav::NPSTunnel* _add =
+      _internal_mutable_tunnels()->InternalAddWithArena(
+          ::google::protobuf::MessageLite::internal_visibility(), GetArena());
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  // @@protoc_insertion_point(field_add:fusion.rpc.proto.vgav.AllNPSTunnelsResponse.tunnels)
+  return _add;
+}
+inline const ::google::protobuf::RepeatedPtrField<::fusion::rpc::proto::vgav::NPSTunnel>& AllNPSTunnelsResponse::tunnels() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_list:fusion.rpc.proto.vgav.AllNPSTunnelsResponse.tunnels)
+  return _internal_tunnels();
+}
+inline ::google::protobuf::RepeatedPtrField<::fusion::rpc::proto::vgav::NPSTunnel>* PROTOBUF_NONNULL
+AllNPSTunnelsResponse::mutable_tunnels() ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  // @@protoc_insertion_point(field_mutable_list:fusion.rpc.proto.vgav.AllNPSTunnelsResponse.tunnels)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _internal_mutable_tunnels();
+}
+inline const ::google::protobuf::RepeatedPtrField<::fusion::rpc::proto::vgav::NPSTunnel>&
+AllNPSTunnelsResponse::_internal_tunnels() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.tunnels_;
+}
+inline ::google::protobuf::RepeatedPtrField<::fusion::rpc::proto::vgav::NPSTunnel>* PROTOBUF_NONNULL
+AllNPSTunnelsResponse::_internal_mutable_tunnels() {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return &_impl_.tunnels_;
 }
 
 // -------------------------------------------------------------------
@@ -4472,6 +5465,133 @@ inline void DeleteNPSClientRequest::set_allocated_id(::std::string* PROTOBUF_NUL
     _impl_.id_.Set("", GetArena());
   }
   // @@protoc_insertion_point(field_set_allocated:fusion.rpc.proto.vgav.DeleteNPSClientRequest.id)
+}
+
+// -------------------------------------------------------------------
+
+// AllNPSClientsRequest
+
+// string search = 1 [json_name = "search"];
+inline void AllNPSClientsRequest::clear_search() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.search_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+}
+inline const ::std::string& AllNPSClientsRequest::search() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:fusion.rpc.proto.vgav.AllNPSClientsRequest.search)
+  return _internal_search();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void AllNPSClientsRequest::set_search(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  _impl_.search_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:fusion.rpc.proto.vgav.AllNPSClientsRequest.search)
+}
+inline ::std::string* PROTOBUF_NONNULL AllNPSClientsRequest::mutable_search()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ::std::string* _s = _internal_mutable_search();
+  // @@protoc_insertion_point(field_mutable:fusion.rpc.proto.vgav.AllNPSClientsRequest.search)
+  return _s;
+}
+inline const ::std::string& AllNPSClientsRequest::_internal_search() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.search_.Get();
+}
+inline void AllNPSClientsRequest::_internal_set_search(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.search_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL AllNPSClientsRequest::_internal_mutable_search() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.search_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE AllNPSClientsRequest::release_search() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:fusion.rpc.proto.vgav.AllNPSClientsRequest.search)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000001U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  auto* released = _impl_.search_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.search_.Set("", GetArena());
+  }
+  return released;
+}
+inline void AllNPSClientsRequest::set_allocated_search(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  }
+  _impl_.search_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.search_.IsDefault()) {
+    _impl_.search_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:fusion.rpc.proto.vgav.AllNPSClientsRequest.search)
+}
+
+// -------------------------------------------------------------------
+
+// AllNPSClientsResponse
+
+// repeated .fusion.rpc.proto.vgav.NPSClient clients = 1 [json_name = "clients"];
+inline int AllNPSClientsResponse::_internal_clients_size() const {
+  return _internal_clients().size();
+}
+inline int AllNPSClientsResponse::clients_size() const {
+  return _internal_clients_size();
+}
+inline void AllNPSClientsResponse::clear_clients() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.clients_.Clear();
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+}
+inline const ::fusion::rpc::proto::vgav::NPSClient& AllNPSClientsResponse::clients(int index) const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:fusion.rpc.proto.vgav.AllNPSClientsResponse.clients)
+  return _internal_clients().Get(index);
+}
+inline ::fusion::rpc::proto::vgav::NPSClient* PROTOBUF_NONNULL AllNPSClientsResponse::mutable_clients(int index)
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_mutable:fusion.rpc.proto.vgav.AllNPSClientsResponse.clients)
+  return _internal_mutable_clients()->Mutable(index);
+}
+inline ::fusion::rpc::proto::vgav::NPSClient* PROTOBUF_NONNULL AllNPSClientsResponse::add_clients()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::fusion::rpc::proto::vgav::NPSClient* _add =
+      _internal_mutable_clients()->InternalAddWithArena(
+          ::google::protobuf::MessageLite::internal_visibility(), GetArena());
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  // @@protoc_insertion_point(field_add:fusion.rpc.proto.vgav.AllNPSClientsResponse.clients)
+  return _add;
+}
+inline const ::google::protobuf::RepeatedPtrField<::fusion::rpc::proto::vgav::NPSClient>& AllNPSClientsResponse::clients() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_list:fusion.rpc.proto.vgav.AllNPSClientsResponse.clients)
+  return _internal_clients();
+}
+inline ::google::protobuf::RepeatedPtrField<::fusion::rpc::proto::vgav::NPSClient>* PROTOBUF_NONNULL
+AllNPSClientsResponse::mutable_clients() ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  // @@protoc_insertion_point(field_mutable_list:fusion.rpc.proto.vgav.AllNPSClientsResponse.clients)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _internal_mutable_clients();
+}
+inline const ::google::protobuf::RepeatedPtrField<::fusion::rpc::proto::vgav::NPSClient>&
+AllNPSClientsResponse::_internal_clients() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.clients_;
+}
+inline ::google::protobuf::RepeatedPtrField<::fusion::rpc::proto::vgav::NPSClient>* PROTOBUF_NONNULL
+AllNPSClientsResponse::_internal_mutable_clients() {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return &_impl_.clients_;
 }
 
 #ifdef __GNUC__
