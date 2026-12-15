@@ -2,15 +2,15 @@
 // @generated from file vgav/common.proto (package fusion.rpc.proto.vgav, syntax proto3)
 /* eslint-disable */
 
-import type { GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
-import { fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv2";
+import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
+import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
 import type { Message } from "@bufbuild/protobuf";
 
 /**
  * Describes the file vgav/common.proto.
  */
 export const file_vgav_common: GenFile = /*@__PURE__*/
-  fileDesc("ChF2Z2F2L2NvbW1vbi5wcm90bxIVZnVzaW9uLnJwYy5wcm90by52Z2F2IjoKCFBhZ2VJbmZvEgwKBHBhZ2UYASABKAUSEQoJcGFnZV9zaXplGAIgASgFEg0KBXRvdGFsGAMgASgFQtIBChljb20uZnVzaW9uLnJwYy5wcm90by52Z2F2QgtDb21tb25Qcm90b1ABWjBnaXRodWIuY29tL2VsZWNub3ZhL2Z1c2lvbi1ycGMtZ3JwYy9nby92Z2F2O3ZnYXaiAgRGUlBWqgIVRnVzaW9uLlJwYy5Qcm90by5WZ2F2ygIVRnVzaW9uXFJwY1xQcm90b1xWZ2F24gIhRnVzaW9uXFJwY1xQcm90b1xWZ2F2XEdQQk1ldGFkYXRh6gIYRnVzaW9uOjpScGM6OlByb3RvOjpWZ2F2YgZwcm90bzM");
+  fileDesc("ChF2Z2F2L2NvbW1vbi5wcm90bxIVZnVzaW9uLnJwYy5wcm90by52Z2F2IjoKCFBhZ2VJbmZvEgwKBHBhZ2UYASABKAUSEQoJcGFnZV9zaXplGAIgASgFEg0KBXRvdGFsGAMgASgFIhYKFFNlcnZlck1vbml0b3JSZXF1ZXN0IhMKEVNlcnZlckluZm9SZXF1ZXN0IpcBChVTZXJ2ZXJNb25pdG9yUmVzcG9uc2USEAoIY3B1X2luZm8YASABKAkSEwoLbWVtb3J5X2luZm8YAiABKAkSFgoOYmFuZHdpZHRoX2luZm8YAyABKAkSCwoDY3B1GAQgASgBEg4KBm1lbW9yeRgFIAEoARIRCgliYW5kd2lkdGgYBiABKAESDwoHc2Vzc2lvbhgHIAEoBSJQChJTZXJ2ZXJJbmZvUmVzcG9uc2USDAoEbm9kZRgBIAEoCRIYChBsYXN0X3JlYm9vdF90aW1lGAIgASgJEhIKCmRpc2tfdXNhZ2UYAyABKAky4gEKDUNvbW1vblNlcnZpY2USbAoNU2VydmVyTW9uaXRvchIrLmZ1c2lvbi5ycGMucHJvdG8udmdhdi5TZXJ2ZXJNb25pdG9yUmVxdWVzdBosLmZ1c2lvbi5ycGMucHJvdG8udmdhdi5TZXJ2ZXJNb25pdG9yUmVzcG9uc2UiABJjCgpTZXJ2ZXJJbmZvEiguZnVzaW9uLnJwYy5wcm90by52Z2F2LlNlcnZlckluZm9SZXF1ZXN0GikuZnVzaW9uLnJwYy5wcm90by52Z2F2LlNlcnZlckluZm9SZXNwb25zZSIAQtIBChljb20uZnVzaW9uLnJwYy5wcm90by52Z2F2QgtDb21tb25Qcm90b1ABWjBnaXRodWIuY29tL2VsZWNub3ZhL2Z1c2lvbi1ycGMtZ3JwYy9nby92Z2F2O3ZnYXaiAgRGUlBWqgIVRnVzaW9uLlJwYy5Qcm90by5WZ2F2ygIVRnVzaW9uXFJwY1xQcm90b1xWZ2F24gIhRnVzaW9uXFJwY1xQcm90b1xWZ2F2XEdQQk1ldGFkYXRh6gIYRnVzaW9uOjpScGM6OlByb3RvOjpWZ2F2YgZwcm90bzM");
 
 /**
  * @generated from message fusion.rpc.proto.vgav.PageInfo
@@ -38,4 +38,147 @@ export type PageInfo = Message<"fusion.rpc.proto.vgav.PageInfo"> & {
  */
 export const PageInfoSchema: GenMessage<PageInfo> = /*@__PURE__*/
   messageDesc(file_vgav_common, 0);
+
+/**
+ * @generated from message fusion.rpc.proto.vgav.ServerMonitorRequest
+ */
+export type ServerMonitorRequest = Message<"fusion.rpc.proto.vgav.ServerMonitorRequest"> & {
+};
+
+/**
+ * Describes the message fusion.rpc.proto.vgav.ServerMonitorRequest.
+ * Use `create(ServerMonitorRequestSchema)` to create a new message.
+ */
+export const ServerMonitorRequestSchema: GenMessage<ServerMonitorRequest> = /*@__PURE__*/
+  messageDesc(file_vgav_common, 1);
+
+/**
+ * @generated from message fusion.rpc.proto.vgav.ServerInfoRequest
+ */
+export type ServerInfoRequest = Message<"fusion.rpc.proto.vgav.ServerInfoRequest"> & {
+};
+
+/**
+ * Describes the message fusion.rpc.proto.vgav.ServerInfoRequest.
+ * Use `create(ServerInfoRequestSchema)` to create a new message.
+ */
+export const ServerInfoRequestSchema: GenMessage<ServerInfoRequest> = /*@__PURE__*/
+  messageDesc(file_vgav_common, 2);
+
+/**
+ * @generated from message fusion.rpc.proto.vgav.ServerMonitorResponse
+ */
+export type ServerMonitorResponse = Message<"fusion.rpc.proto.vgav.ServerMonitorResponse"> & {
+  /**
+   * cpu信息
+   *
+   * @generated from field: string cpu_info = 1;
+   */
+  cpuInfo: string;
+
+  /**
+   * 内存信息  {服务占用}/{内存总大小}
+   *
+   * @generated from field: string memory_info = 2;
+   */
+  memoryInfo: string;
+
+  /**
+   * 带宽信息
+   *
+   * @generated from field: string bandwidth_info = 3;
+   */
+  bandwidthInfo: string;
+
+  /**
+   * cpu使用率
+   *
+   * @generated from field: double cpu = 4;
+   */
+  cpu: number;
+
+  /**
+   * 内存使用率
+   *
+   * @generated from field: double memory = 5;
+   */
+  memory: number;
+
+  /**
+   * 出口带宽  {上行}/{下行}/{出口带宽}
+   *
+   * @generated from field: double bandwidth = 6;
+   */
+  bandwidth: number;
+
+  /**
+   * 在线会话数
+   *
+   * @generated from field: int32 session = 7;
+   */
+  session: number;
+};
+
+/**
+ * Describes the message fusion.rpc.proto.vgav.ServerMonitorResponse.
+ * Use `create(ServerMonitorResponseSchema)` to create a new message.
+ */
+export const ServerMonitorResponseSchema: GenMessage<ServerMonitorResponse> = /*@__PURE__*/
+  messageDesc(file_vgav_common, 3);
+
+/**
+ * @generated from message fusion.rpc.proto.vgav.ServerInfoResponse
+ */
+export type ServerInfoResponse = Message<"fusion.rpc.proto.vgav.ServerInfoResponse"> & {
+  /**
+   * 接入节点名称
+   *
+   * @generated from field: string node = 1;
+   */
+  node: string;
+
+  /**
+   * 最近重启时间
+   *
+   * @generated from field: string last_reboot_time = 2;
+   */
+  lastRebootTime: string;
+
+  /**
+   * 磁盘占用 {当前使用}/{磁盘总}
+   *
+   * @generated from field: string disk_usage = 3;
+   */
+  diskUsage: string;
+};
+
+/**
+ * Describes the message fusion.rpc.proto.vgav.ServerInfoResponse.
+ * Use `create(ServerInfoResponseSchema)` to create a new message.
+ */
+export const ServerInfoResponseSchema: GenMessage<ServerInfoResponse> = /*@__PURE__*/
+  messageDesc(file_vgav_common, 4);
+
+/**
+ * @generated from service fusion.rpc.proto.vgav.CommonService
+ */
+export const CommonService: GenService<{
+  /**
+   * @generated from rpc fusion.rpc.proto.vgav.CommonService.ServerMonitor
+   */
+  serverMonitor: {
+    methodKind: "unary";
+    input: typeof ServerMonitorRequestSchema;
+    output: typeof ServerMonitorResponseSchema;
+  },
+  /**
+   * @generated from rpc fusion.rpc.proto.vgav.CommonService.ServerInfo
+   */
+  serverInfo: {
+    methodKind: "unary";
+    input: typeof ServerInfoRequestSchema;
+    output: typeof ServerInfoResponseSchema;
+  },
+}> = /*@__PURE__*/
+  serviceDesc(file_vgav_common, 0);
 

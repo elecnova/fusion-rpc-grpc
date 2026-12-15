@@ -27,6 +27,8 @@ const (
 const (
 	// VGAVServiceAgentsProcedure is the procedure name of the VGAVService's Agents RPC.
 	VGAVServiceAgentsProcedure = "/fusion.rpc.proto.vgav.VGAVService/Agents"
+	// VGAVServiceAllAgentsProcedure is the procedure name of the VGAVService's AllAgents RPC.
+	VGAVServiceAllAgentsProcedure = "/fusion.rpc.proto.vgav.VGAVService/AllAgents"
 	// VGAVServiceKillAgentProcedure is the procedure name of the VGAVService's KillAgent RPC.
 	VGAVServiceKillAgentProcedure = "/fusion.rpc.proto.vgav.VGAVService/KillAgent"
 	// VGAVServiceWatchAgentEventsProcedure is the procedure name of the VGAVService's WatchAgentEvents
@@ -40,6 +42,13 @@ var (
 			StreamType: connect.StreamTypeUnary,
 			Schema:     vgav.File_vgav_vgav_proto.Services().ByName("VGAVService").Methods().ByName("Agents"),
 			Procedure:  VGAVServiceAgentsProcedure,
+		}
+	})
+	vGAVServiceAllAgentsSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     vgav.File_vgav_vgav_proto.Services().ByName("VGAVService").Methods().ByName("AllAgents"),
+			Procedure:  VGAVServiceAllAgentsProcedure,
 		}
 	})
 	vGAVServiceKillAgentSpec = sync.OnceValue(func() connect.Spec {
@@ -61,6 +70,7 @@ var (
 // VGAVServiceClient is a client for the fusion.rpc.proto.vgav.VGAVService service.
 type VGAVServiceClient interface {
 	Agents(context.Context, *vgav.AgentsRequest) (*vgav.AgentsResponse, error)
+	AllAgents(context.Context, *vgav.AllAgentsRequest) (*vgav.AllAgentsResponse, error)
 	KillAgent(context.Context, *vgav.KillAgentRequest) (*emptypb.Empty, error)
 	WatchAgentEvents(context.Context, *vgav.WatchAgentEventsRequest) (VGAVServiceWatchAgentEventsClientStream, error)
 }
@@ -95,6 +105,7 @@ func (s VGAVServiceWatchAgentEventsClientStream) Close() error {
 // VGAVServiceHandler is an implementation of the fusion.rpc.proto.vgav.VGAVService service.
 type VGAVServiceHandler interface {
 	Agents(context.Context, *vgav.AgentsRequest) (*vgav.AgentsResponse, error)
+	AllAgents(context.Context, *vgav.AllAgentsRequest) (*vgav.AllAgentsResponse, error)
 	KillAgent(context.Context, *vgav.KillAgentRequest) (*emptypb.Empty, error)
 	WatchAgentEvents(context.Context, *vgav.WatchAgentEventsRequest, VGAVServiceWatchAgentEventsServerStream) error
 }
@@ -105,6 +116,7 @@ func RegisterVGAVServiceHandler(server *connect.Server, svc VGAVServiceHandler) 
 	adapter := vGAVServiceHandler{svc: svc}
 	server.Register(
 		connect.Method{Spec: vGAVServiceAgentsSpec(), Handler: adapter.agents},
+		connect.Method{Spec: vGAVServiceAllAgentsSpec(), Handler: adapter.allAgents},
 		connect.Method{Spec: vGAVServiceKillAgentSpec(), Handler: adapter.killAgent},
 		connect.Method{Spec: vGAVServiceWatchAgentEventsSpec(), Handler: adapter.watchAgentEvents},
 	)
@@ -133,6 +145,10 @@ func (UnimplementedVGAVServiceHandler) Agents(context.Context, *vgav.AgentsReque
 	return nil, connect.NewError(connect.CodeUnimplemented, "fusion.rpc.proto.vgav.VGAVService.Agents is not implemented")
 }
 
+func (UnimplementedVGAVServiceHandler) AllAgents(context.Context, *vgav.AllAgentsRequest) (*vgav.AllAgentsResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "fusion.rpc.proto.vgav.VGAVService.AllAgents is not implemented")
+}
+
 func (UnimplementedVGAVServiceHandler) KillAgent(context.Context, *vgav.KillAgentRequest) (*emptypb.Empty, error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, "fusion.rpc.proto.vgav.VGAVService.KillAgent is not implemented")
 }
@@ -148,6 +164,14 @@ type vGAVServiceClient struct {
 func (c *vGAVServiceClient) Agents(ctx context.Context, req *vgav.AgentsRequest) (*vgav.AgentsResponse, error) {
 	var res vgav.AgentsResponse
 	if err := c.client.CallUnary(ctx, vGAVServiceAgentsSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *vGAVServiceClient) AllAgents(ctx context.Context, req *vgav.AllAgentsRequest) (*vgav.AllAgentsResponse, error) {
+	var res vgav.AllAgentsResponse
+	if err := c.client.CallUnary(ctx, vGAVServiceAllAgentsSpec(), req, &res); err != nil {
 		return nil, err
 	}
 	return &res, nil
@@ -177,6 +201,18 @@ func (h vGAVServiceHandler) agents(ctx context.Context, _ connect.Spec, stream c
 		return err
 	}
 	res, err := h.svc.Agents(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h vGAVServiceHandler) allAgents(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req vgav.AllAgentsRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.AllAgents(ctx, &req)
 	if err != nil {
 		return err
 	}

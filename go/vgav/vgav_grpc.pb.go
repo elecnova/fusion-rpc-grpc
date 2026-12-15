@@ -21,6 +21,7 @@ const _ = grpc.SupportPackageIsVersion9
 
 const (
 	VGAVService_Agents_FullMethodName           = "/fusion.rpc.proto.vgav.VGAVService/Agents"
+	VGAVService_AllAgents_FullMethodName        = "/fusion.rpc.proto.vgav.VGAVService/AllAgents"
 	VGAVService_KillAgent_FullMethodName        = "/fusion.rpc.proto.vgav.VGAVService/KillAgent"
 	VGAVService_WatchAgentEvents_FullMethodName = "/fusion.rpc.proto.vgav.VGAVService/WatchAgentEvents"
 )
@@ -30,6 +31,7 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type VGAVServiceClient interface {
 	Agents(ctx context.Context, in *AgentsRequest, opts ...grpc.CallOption) (*AgentsResponse, error)
+	AllAgents(ctx context.Context, in *AllAgentsRequest, opts ...grpc.CallOption) (*AllAgentsResponse, error)
 	KillAgent(ctx context.Context, in *KillAgentRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	WatchAgentEvents(ctx context.Context, in *WatchAgentEventsRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[AgentEvent], error)
 }
@@ -46,6 +48,16 @@ func (c *vGAVServiceClient) Agents(ctx context.Context, in *AgentsRequest, opts 
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(AgentsResponse)
 	err := c.cc.Invoke(ctx, VGAVService_Agents_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *vGAVServiceClient) AllAgents(ctx context.Context, in *AllAgentsRequest, opts ...grpc.CallOption) (*AllAgentsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AllAgentsResponse)
+	err := c.cc.Invoke(ctx, VGAVService_AllAgents_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -86,6 +98,7 @@ type VGAVService_WatchAgentEventsClient = grpc.ServerStreamingClient[AgentEvent]
 // for forward compatibility.
 type VGAVServiceServer interface {
 	Agents(context.Context, *AgentsRequest) (*AgentsResponse, error)
+	AllAgents(context.Context, *AllAgentsRequest) (*AllAgentsResponse, error)
 	KillAgent(context.Context, *KillAgentRequest) (*emptypb.Empty, error)
 	WatchAgentEvents(*WatchAgentEventsRequest, grpc.ServerStreamingServer[AgentEvent]) error
 	mustEmbedUnimplementedVGAVServiceServer()
@@ -100,6 +113,9 @@ type UnimplementedVGAVServiceServer struct{}
 
 func (UnimplementedVGAVServiceServer) Agents(context.Context, *AgentsRequest) (*AgentsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method Agents not implemented")
+}
+func (UnimplementedVGAVServiceServer) AllAgents(context.Context, *AllAgentsRequest) (*AllAgentsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method AllAgents not implemented")
 }
 func (UnimplementedVGAVServiceServer) KillAgent(context.Context, *KillAgentRequest) (*emptypb.Empty, error) {
 	return nil, status.Error(codes.Unimplemented, "method KillAgent not implemented")
@@ -146,6 +162,24 @@ func _VGAVService_Agents_Handler(srv interface{}, ctx context.Context, dec func(
 	return interceptor(ctx, in, info, handler)
 }
 
+func _VGAVService_AllAgents_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AllAgentsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(VGAVServiceServer).AllAgents(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: VGAVService_AllAgents_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(VGAVServiceServer).AllAgents(ctx, req.(*AllAgentsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _VGAVService_KillAgent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(KillAgentRequest)
 	if err := dec(in); err != nil {
@@ -185,6 +219,10 @@ var VGAVService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "Agents",
 			Handler:    _VGAVService_Agents_Handler,
+		},
+		{
+			MethodName: "AllAgents",
+			Handler:    _VGAVService_AllAgents_Handler,
 		},
 		{
 			MethodName: "KillAgent",

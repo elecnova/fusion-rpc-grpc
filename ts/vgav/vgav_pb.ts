@@ -14,7 +14,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file vgav/vgav.proto.
  */
 export const file_vgav_vgav: GenFile = /*@__PURE__*/
-  fileDesc("Cg92Z2F2L3ZnYXYucHJvdG8SFWZ1c2lvbi5ycGMucHJvdG8udmdhdiIZChdXYXRjaEFnZW50RXZlbnRzUmVxdWVzdCIeChBLaWxsQWdlbnRSZXF1ZXN0EgoKAmlkGAEgASgJIkAKDUFnZW50c1JlcXVlc3QSDAoEcGFnZRgBIAEoBRIRCglwYWdlX3NpemUYAiABKAUSDgoGc2VhcmNoGAMgASgJInIKDkFnZW50c1Jlc3BvbnNlEiwKBmFnZW50cxgBIAMoCzIcLmZ1c2lvbi5ycGMucHJvdG8udmdhdi5BZ2VudBIyCglwYWdlX2luZm8YAiABKAsyHy5mdXNpb24ucnBjLnByb3RvLnZnYXYuUGFnZUluZm8ihQEKBUFnZW50EgoKAmlkGAEgASgJEg4KBnJlbWFyaxgCIAEoCRIKCgJpcBgEIAEoCRIPCgd2ZXJzaW9uGAYgASgJEhIKCmlzX2Nvbm5lY3QYBSABKAgSLwoLb25saW5lX3RpbWUYAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wIkYKCkFnZW50RXZlbnQSCwoDb3B0GAEgASgJEisKBWFnZW50GAIgASgLMhwuZnVzaW9uLnJwYy5wcm90by52Z2F2LkFnZW50MqECCgtWR0FWU2VydmljZRJXCgZBZ2VudHMSJC5mdXNpb24ucnBjLnByb3RvLnZnYXYuQWdlbnRzUmVxdWVzdBolLmZ1c2lvbi5ycGMucHJvdG8udmdhdi5BZ2VudHNSZXNwb25zZSIAEk4KCUtpbGxBZ2VudBInLmZ1c2lvbi5ycGMucHJvdG8udmdhdi5LaWxsQWdlbnRSZXF1ZXN0GhYuZ29vZ2xlLnByb3RvYnVmLkVtcHR5IgASaQoQV2F0Y2hBZ2VudEV2ZW50cxIuLmZ1c2lvbi5ycGMucHJvdG8udmdhdi5XYXRjaEFnZW50RXZlbnRzUmVxdWVzdBohLmZ1c2lvbi5ycGMucHJvdG8udmdhdi5BZ2VudEV2ZW50IgAwAULQAQoZY29tLmZ1c2lvbi5ycGMucHJvdG8udmdhdkIJVmdhdlByb3RvUAFaMGdpdGh1Yi5jb20vZWxlY25vdmEvZnVzaW9uLXJwYy1ncnBjL2dvL3ZnYXY7dmdhdqICBEZSUFaqAhVGdXNpb24uUnBjLlByb3RvLlZnYXbKAhVGdXNpb25cUnBjXFByb3RvXFZnYXbiAiFGdXNpb25cUnBjXFByb3RvXFZnYXZcR1BCTWV0YWRhdGHqAhhGdXNpb246OlJwYzo6UHJvdG86OlZnYXZiBnByb3RvMw", [file_vgav_common, file_google_protobuf_empty, file_google_protobuf_timestamp]);
+  fileDesc("Cg92Z2F2L3ZnYXYucHJvdG8SFWZ1c2lvbi5ycGMucHJvdG8udmdhdiIZChdXYXRjaEFnZW50RXZlbnRzUmVxdWVzdCIeChBLaWxsQWdlbnRSZXF1ZXN0EgoKAmlkGAEgASgJIkAKDUFnZW50c1JlcXVlc3QSDAoEcGFnZRgBIAEoBRIRCglwYWdlX3NpemUYAiABKAUSDgoGc2VhcmNoGAMgASgJIiIKEEFsbEFnZW50c1JlcXVlc3QSDgoGc2VhcmNoGAEgASgJInIKDkFnZW50c1Jlc3BvbnNlEiwKBmFnZW50cxgBIAMoCzIcLmZ1c2lvbi5ycGMucHJvdG8udmdhdi5BZ2VudBIyCglwYWdlX2luZm8YAiABKAsyHy5mdXNpb24ucnBjLnByb3RvLnZnYXYuUGFnZUluZm8iQQoRQWxsQWdlbnRzUmVzcG9uc2USLAoGYWdlbnRzGAEgAygLMhwuZnVzaW9uLnJwYy5wcm90by52Z2F2LkFnZW50IoUBCgVBZ2VudBIKCgJpZBgBIAEoCRIOCgZyZW1hcmsYAiABKAkSCgoCaXAYBCABKAkSDwoHdmVyc2lvbhgGIAEoCRISCgppc19jb25uZWN0GAUgASgIEi8KC29ubGluZV90aW1lGAMgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCJGCgpBZ2VudEV2ZW50EgsKA29wdBgBIAEoCRIrCgVhZ2VudBgCIAEoCzIcLmZ1c2lvbi5ycGMucHJvdG8udmdhdi5BZ2VudDKDAwoLVkdBVlNlcnZpY2USVwoGQWdlbnRzEiQuZnVzaW9uLnJwYy5wcm90by52Z2F2LkFnZW50c1JlcXVlc3QaJS5mdXNpb24ucnBjLnByb3RvLnZnYXYuQWdlbnRzUmVzcG9uc2UiABJgCglBbGxBZ2VudHMSJy5mdXNpb24ucnBjLnByb3RvLnZnYXYuQWxsQWdlbnRzUmVxdWVzdBooLmZ1c2lvbi5ycGMucHJvdG8udmdhdi5BbGxBZ2VudHNSZXNwb25zZSIAEk4KCUtpbGxBZ2VudBInLmZ1c2lvbi5ycGMucHJvdG8udmdhdi5LaWxsQWdlbnRSZXF1ZXN0GhYuZ29vZ2xlLnByb3RvYnVmLkVtcHR5IgASaQoQV2F0Y2hBZ2VudEV2ZW50cxIuLmZ1c2lvbi5ycGMucHJvdG8udmdhdi5XYXRjaEFnZW50RXZlbnRzUmVxdWVzdBohLmZ1c2lvbi5ycGMucHJvdG8udmdhdi5BZ2VudEV2ZW50IgAwAULQAQoZY29tLmZ1c2lvbi5ycGMucHJvdG8udmdhdkIJVmdhdlByb3RvUAFaMGdpdGh1Yi5jb20vZWxlY25vdmEvZnVzaW9uLXJwYy1ncnBjL2dvL3ZnYXY7dmdhdqICBEZSUFaqAhVGdXNpb24uUnBjLlByb3RvLlZnYXbKAhVGdXNpb25cUnBjXFByb3RvXFZnYXbiAiFGdXNpb25cUnBjXFByb3RvXFZnYXZcR1BCTWV0YWRhdGHqAhhGdXNpb246OlJwYzo6UHJvdG86OlZnYXZiBnByb3RvMw", [file_vgav_common, file_google_protobuf_empty, file_google_protobuf_timestamp]);
 
 /**
  * @generated from message fusion.rpc.proto.vgav.WatchAgentEventsRequest
@@ -76,6 +76,25 @@ export const AgentsRequestSchema: GenMessage<AgentsRequest> = /*@__PURE__*/
   messageDesc(file_vgav_vgav, 2);
 
 /**
+ * 请求
+ *
+ * @generated from message fusion.rpc.proto.vgav.AllAgentsRequest
+ */
+export type AllAgentsRequest = Message<"fusion.rpc.proto.vgav.AllAgentsRequest"> & {
+  /**
+   * @generated from field: string search = 1;
+   */
+  search: string;
+};
+
+/**
+ * Describes the message fusion.rpc.proto.vgav.AllAgentsRequest.
+ * Use `create(AllAgentsRequestSchema)` to create a new message.
+ */
+export const AllAgentsRequestSchema: GenMessage<AllAgentsRequest> = /*@__PURE__*/
+  messageDesc(file_vgav_vgav, 3);
+
+/**
  * @generated from message fusion.rpc.proto.vgav.AgentsResponse
  */
 export type AgentsResponse = Message<"fusion.rpc.proto.vgav.AgentsResponse"> & {
@@ -95,7 +114,24 @@ export type AgentsResponse = Message<"fusion.rpc.proto.vgav.AgentsResponse"> & {
  * Use `create(AgentsResponseSchema)` to create a new message.
  */
 export const AgentsResponseSchema: GenMessage<AgentsResponse> = /*@__PURE__*/
-  messageDesc(file_vgav_vgav, 3);
+  messageDesc(file_vgav_vgav, 4);
+
+/**
+ * @generated from message fusion.rpc.proto.vgav.AllAgentsResponse
+ */
+export type AllAgentsResponse = Message<"fusion.rpc.proto.vgav.AllAgentsResponse"> & {
+  /**
+   * @generated from field: repeated fusion.rpc.proto.vgav.Agent agents = 1;
+   */
+  agents: Agent[];
+};
+
+/**
+ * Describes the message fusion.rpc.proto.vgav.AllAgentsResponse.
+ * Use `create(AllAgentsResponseSchema)` to create a new message.
+ */
+export const AllAgentsResponseSchema: GenMessage<AllAgentsResponse> = /*@__PURE__*/
+  messageDesc(file_vgav_vgav, 5);
 
 /**
  * @generated from message fusion.rpc.proto.vgav.Agent
@@ -149,7 +185,7 @@ export type Agent = Message<"fusion.rpc.proto.vgav.Agent"> & {
  * Use `create(AgentSchema)` to create a new message.
  */
 export const AgentSchema: GenMessage<Agent> = /*@__PURE__*/
-  messageDesc(file_vgav_vgav, 4);
+  messageDesc(file_vgav_vgav, 6);
 
 /**
  * @generated from message fusion.rpc.proto.vgav.AgentEvent
@@ -173,7 +209,7 @@ export type AgentEvent = Message<"fusion.rpc.proto.vgav.AgentEvent"> & {
  * Use `create(AgentEventSchema)` to create a new message.
  */
 export const AgentEventSchema: GenMessage<AgentEvent> = /*@__PURE__*/
-  messageDesc(file_vgav_vgav, 5);
+  messageDesc(file_vgav_vgav, 7);
 
 /**
  * @generated from service fusion.rpc.proto.vgav.VGAVService
@@ -186,6 +222,14 @@ export const VGAVService: GenService<{
     methodKind: "unary";
     input: typeof AgentsRequestSchema;
     output: typeof AgentsResponseSchema;
+  },
+  /**
+   * @generated from rpc fusion.rpc.proto.vgav.VGAVService.AllAgents
+   */
+  allAgents: {
+    methodKind: "unary";
+    input: typeof AllAgentsRequestSchema;
+    output: typeof AllAgentsResponseSchema;
   },
   /**
    * @generated from rpc fusion.rpc.proto.vgav.VGAVService.KillAgent

@@ -81,6 +81,240 @@ func (x *PageInfo) GetTotal() int32 {
 	return 0
 }
 
+type ServerMonitorRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ServerMonitorRequest) Reset() {
+	*x = ServerMonitorRequest{}
+	mi := &file_vgav_common_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ServerMonitorRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ServerMonitorRequest) ProtoMessage() {}
+
+func (x *ServerMonitorRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_vgav_common_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ServerMonitorRequest.ProtoReflect.Descriptor instead.
+func (*ServerMonitorRequest) Descriptor() ([]byte, []int) {
+	return file_vgav_common_proto_rawDescGZIP(), []int{1}
+}
+
+type ServerInfoRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ServerInfoRequest) Reset() {
+	*x = ServerInfoRequest{}
+	mi := &file_vgav_common_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ServerInfoRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ServerInfoRequest) ProtoMessage() {}
+
+func (x *ServerInfoRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_vgav_common_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ServerInfoRequest.ProtoReflect.Descriptor instead.
+func (*ServerInfoRequest) Descriptor() ([]byte, []int) {
+	return file_vgav_common_proto_rawDescGZIP(), []int{2}
+}
+
+type ServerMonitorResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// cpu信息
+	CpuInfo string `protobuf:"bytes,1,opt,name=cpu_info,json=cpuInfo,proto3" json:"cpu_info,omitempty"`
+	// 内存信息  {服务占用}/{内存总大小}
+	MemoryInfo string `protobuf:"bytes,2,opt,name=memory_info,json=memoryInfo,proto3" json:"memory_info,omitempty"`
+	// 带宽信息
+	BandwidthInfo string `protobuf:"bytes,3,opt,name=bandwidth_info,json=bandwidthInfo,proto3" json:"bandwidth_info,omitempty"`
+	// cpu使用率
+	Cpu float64 `protobuf:"fixed64,4,opt,name=cpu,proto3" json:"cpu,omitempty"`
+	// 内存使用率
+	Memory float64 `protobuf:"fixed64,5,opt,name=memory,proto3" json:"memory,omitempty"`
+	// 出口带宽  {上行}/{下行}/{出口带宽}
+	Bandwidth float64 `protobuf:"fixed64,6,opt,name=bandwidth,proto3" json:"bandwidth,omitempty"`
+	// 在线会话数
+	Session       int32 `protobuf:"varint,7,opt,name=session,proto3" json:"session,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ServerMonitorResponse) Reset() {
+	*x = ServerMonitorResponse{}
+	mi := &file_vgav_common_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ServerMonitorResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ServerMonitorResponse) ProtoMessage() {}
+
+func (x *ServerMonitorResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_vgav_common_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ServerMonitorResponse.ProtoReflect.Descriptor instead.
+func (*ServerMonitorResponse) Descriptor() ([]byte, []int) {
+	return file_vgav_common_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *ServerMonitorResponse) GetCpuInfo() string {
+	if x != nil {
+		return x.CpuInfo
+	}
+	return ""
+}
+
+func (x *ServerMonitorResponse) GetMemoryInfo() string {
+	if x != nil {
+		return x.MemoryInfo
+	}
+	return ""
+}
+
+func (x *ServerMonitorResponse) GetBandwidthInfo() string {
+	if x != nil {
+		return x.BandwidthInfo
+	}
+	return ""
+}
+
+func (x *ServerMonitorResponse) GetCpu() float64 {
+	if x != nil {
+		return x.Cpu
+	}
+	return 0
+}
+
+func (x *ServerMonitorResponse) GetMemory() float64 {
+	if x != nil {
+		return x.Memory
+	}
+	return 0
+}
+
+func (x *ServerMonitorResponse) GetBandwidth() float64 {
+	if x != nil {
+		return x.Bandwidth
+	}
+	return 0
+}
+
+func (x *ServerMonitorResponse) GetSession() int32 {
+	if x != nil {
+		return x.Session
+	}
+	return 0
+}
+
+type ServerInfoResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 接入节点名称
+	Node string `protobuf:"bytes,1,opt,name=node,proto3" json:"node,omitempty"`
+	// 最近重启时间
+	LastRebootTime string `protobuf:"bytes,2,opt,name=last_reboot_time,json=lastRebootTime,proto3" json:"last_reboot_time,omitempty"`
+	// 磁盘占用 {当前使用}/{磁盘总}
+	DiskUsage     string `protobuf:"bytes,3,opt,name=disk_usage,json=diskUsage,proto3" json:"disk_usage,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ServerInfoResponse) Reset() {
+	*x = ServerInfoResponse{}
+	mi := &file_vgav_common_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ServerInfoResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ServerInfoResponse) ProtoMessage() {}
+
+func (x *ServerInfoResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_vgav_common_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ServerInfoResponse.ProtoReflect.Descriptor instead.
+func (*ServerInfoResponse) Descriptor() ([]byte, []int) {
+	return file_vgav_common_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *ServerInfoResponse) GetNode() string {
+	if x != nil {
+		return x.Node
+	}
+	return ""
+}
+
+func (x *ServerInfoResponse) GetLastRebootTime() string {
+	if x != nil {
+		return x.LastRebootTime
+	}
+	return ""
+}
+
+func (x *ServerInfoResponse) GetDiskUsage() string {
+	if x != nil {
+		return x.DiskUsage
+	}
+	return ""
+}
+
 var File_vgav_common_proto protoreflect.FileDescriptor
 
 const file_vgav_common_proto_rawDesc = "" +
@@ -89,7 +323,27 @@ const file_vgav_common_proto_rawDesc = "" +
 	"\bPageInfo\x12\x12\n" +
 	"\x04page\x18\x01 \x01(\x05R\x04page\x12\x1b\n" +
 	"\tpage_size\x18\x02 \x01(\x05R\bpageSize\x12\x14\n" +
-	"\x05total\x18\x03 \x01(\x05R\x05totalB\xd2\x01\n" +
+	"\x05total\x18\x03 \x01(\x05R\x05total\"\x16\n" +
+	"\x14ServerMonitorRequest\"\x13\n" +
+	"\x11ServerInfoRequest\"\xdc\x01\n" +
+	"\x15ServerMonitorResponse\x12\x19\n" +
+	"\bcpu_info\x18\x01 \x01(\tR\acpuInfo\x12\x1f\n" +
+	"\vmemory_info\x18\x02 \x01(\tR\n" +
+	"memoryInfo\x12%\n" +
+	"\x0ebandwidth_info\x18\x03 \x01(\tR\rbandwidthInfo\x12\x10\n" +
+	"\x03cpu\x18\x04 \x01(\x01R\x03cpu\x12\x16\n" +
+	"\x06memory\x18\x05 \x01(\x01R\x06memory\x12\x1c\n" +
+	"\tbandwidth\x18\x06 \x01(\x01R\tbandwidth\x12\x18\n" +
+	"\asession\x18\a \x01(\x05R\asession\"q\n" +
+	"\x12ServerInfoResponse\x12\x12\n" +
+	"\x04node\x18\x01 \x01(\tR\x04node\x12(\n" +
+	"\x10last_reboot_time\x18\x02 \x01(\tR\x0elastRebootTime\x12\x1d\n" +
+	"\n" +
+	"disk_usage\x18\x03 \x01(\tR\tdiskUsage2\xe2\x01\n" +
+	"\rCommonService\x12l\n" +
+	"\rServerMonitor\x12+.fusion.rpc.proto.vgav.ServerMonitorRequest\x1a,.fusion.rpc.proto.vgav.ServerMonitorResponse\"\x00\x12c\n" +
+	"\n" +
+	"ServerInfo\x12(.fusion.rpc.proto.vgav.ServerInfoRequest\x1a).fusion.rpc.proto.vgav.ServerInfoResponse\"\x00B\xd2\x01\n" +
 	"\x19com.fusion.rpc.proto.vgavB\vCommonProtoP\x01Z0github.com/elecnova/fusion-rpc-grpc/go/vgav;vgav\xa2\x02\x04FRPV\xaa\x02\x15Fusion.Rpc.Proto.Vgav\xca\x02\x15Fusion\\Rpc\\Proto\\Vgav\xe2\x02!Fusion\\Rpc\\Proto\\Vgav\\GPBMetadata\xea\x02\x18Fusion::Rpc::Proto::Vgavb\x06proto3"
 
 var (
@@ -104,13 +358,21 @@ func file_vgav_common_proto_rawDescGZIP() []byte {
 	return file_vgav_common_proto_rawDescData
 }
 
-var file_vgav_common_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
+var file_vgav_common_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
 var file_vgav_common_proto_goTypes = []any{
-	(*PageInfo)(nil), // 0: fusion.rpc.proto.vgav.PageInfo
+	(*PageInfo)(nil),              // 0: fusion.rpc.proto.vgav.PageInfo
+	(*ServerMonitorRequest)(nil),  // 1: fusion.rpc.proto.vgav.ServerMonitorRequest
+	(*ServerInfoRequest)(nil),     // 2: fusion.rpc.proto.vgav.ServerInfoRequest
+	(*ServerMonitorResponse)(nil), // 3: fusion.rpc.proto.vgav.ServerMonitorResponse
+	(*ServerInfoResponse)(nil),    // 4: fusion.rpc.proto.vgav.ServerInfoResponse
 }
 var file_vgav_common_proto_depIdxs = []int32{
-	0, // [0:0] is the sub-list for method output_type
-	0, // [0:0] is the sub-list for method input_type
+	1, // 0: fusion.rpc.proto.vgav.CommonService.ServerMonitor:input_type -> fusion.rpc.proto.vgav.ServerMonitorRequest
+	2, // 1: fusion.rpc.proto.vgav.CommonService.ServerInfo:input_type -> fusion.rpc.proto.vgav.ServerInfoRequest
+	3, // 2: fusion.rpc.proto.vgav.CommonService.ServerMonitor:output_type -> fusion.rpc.proto.vgav.ServerMonitorResponse
+	4, // 3: fusion.rpc.proto.vgav.CommonService.ServerInfo:output_type -> fusion.rpc.proto.vgav.ServerInfoResponse
+	2, // [2:4] is the sub-list for method output_type
+	0, // [0:2] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name
@@ -127,9 +389,9 @@ func file_vgav_common_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_vgav_common_proto_rawDesc), len(file_vgav_common_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   1,
+			NumMessages:   5,
 			NumExtensions: 0,
-			NumServices:   0,
+			NumServices:   1,
 		},
 		GoTypes:           file_vgav_common_proto_goTypes,
 		DependencyIndexes: file_vgav_common_proto_depIdxs,

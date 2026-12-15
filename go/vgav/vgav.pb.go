@@ -164,6 +164,51 @@ func (x *AgentsRequest) GetSearch() string {
 	return ""
 }
 
+// 请求
+type AllAgentsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Search        string                 `protobuf:"bytes,1,opt,name=search,proto3" json:"search,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AllAgentsRequest) Reset() {
+	*x = AllAgentsRequest{}
+	mi := &file_vgav_vgav_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AllAgentsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AllAgentsRequest) ProtoMessage() {}
+
+func (x *AllAgentsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_vgav_vgav_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AllAgentsRequest.ProtoReflect.Descriptor instead.
+func (*AllAgentsRequest) Descriptor() ([]byte, []int) {
+	return file_vgav_vgav_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *AllAgentsRequest) GetSearch() string {
+	if x != nil {
+		return x.Search
+	}
+	return ""
+}
+
 type AgentsResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Agents        []*Agent               `protobuf:"bytes,1,rep,name=agents,proto3" json:"agents,omitempty"`
@@ -174,7 +219,7 @@ type AgentsResponse struct {
 
 func (x *AgentsResponse) Reset() {
 	*x = AgentsResponse{}
-	mi := &file_vgav_vgav_proto_msgTypes[3]
+	mi := &file_vgav_vgav_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -186,7 +231,7 @@ func (x *AgentsResponse) String() string {
 func (*AgentsResponse) ProtoMessage() {}
 
 func (x *AgentsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_vgav_vgav_proto_msgTypes[3]
+	mi := &file_vgav_vgav_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -199,7 +244,7 @@ func (x *AgentsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentsResponse.ProtoReflect.Descriptor instead.
 func (*AgentsResponse) Descriptor() ([]byte, []int) {
-	return file_vgav_vgav_proto_rawDescGZIP(), []int{3}
+	return file_vgav_vgav_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *AgentsResponse) GetAgents() []*Agent {
@@ -212,6 +257,50 @@ func (x *AgentsResponse) GetAgents() []*Agent {
 func (x *AgentsResponse) GetPageInfo() *PageInfo {
 	if x != nil {
 		return x.PageInfo
+	}
+	return nil
+}
+
+type AllAgentsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Agents        []*Agent               `protobuf:"bytes,1,rep,name=agents,proto3" json:"agents,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AllAgentsResponse) Reset() {
+	*x = AllAgentsResponse{}
+	mi := &file_vgav_vgav_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AllAgentsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AllAgentsResponse) ProtoMessage() {}
+
+func (x *AllAgentsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_vgav_vgav_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AllAgentsResponse.ProtoReflect.Descriptor instead.
+func (*AllAgentsResponse) Descriptor() ([]byte, []int) {
+	return file_vgav_vgav_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *AllAgentsResponse) GetAgents() []*Agent {
+	if x != nil {
+		return x.Agents
 	}
 	return nil
 }
@@ -236,7 +325,7 @@ type Agent struct {
 
 func (x *Agent) Reset() {
 	*x = Agent{}
-	mi := &file_vgav_vgav_proto_msgTypes[4]
+	mi := &file_vgav_vgav_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -248,7 +337,7 @@ func (x *Agent) String() string {
 func (*Agent) ProtoMessage() {}
 
 func (x *Agent) ProtoReflect() protoreflect.Message {
-	mi := &file_vgav_vgav_proto_msgTypes[4]
+	mi := &file_vgav_vgav_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -261,7 +350,7 @@ func (x *Agent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Agent.ProtoReflect.Descriptor instead.
 func (*Agent) Descriptor() ([]byte, []int) {
-	return file_vgav_vgav_proto_rawDescGZIP(), []int{4}
+	return file_vgav_vgav_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *Agent) GetId() string {
@@ -317,7 +406,7 @@ type AgentEvent struct {
 
 func (x *AgentEvent) Reset() {
 	*x = AgentEvent{}
-	mi := &file_vgav_vgav_proto_msgTypes[5]
+	mi := &file_vgav_vgav_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -329,7 +418,7 @@ func (x *AgentEvent) String() string {
 func (*AgentEvent) ProtoMessage() {}
 
 func (x *AgentEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_vgav_vgav_proto_msgTypes[5]
+	mi := &file_vgav_vgav_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -342,7 +431,7 @@ func (x *AgentEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentEvent.ProtoReflect.Descriptor instead.
 func (*AgentEvent) Descriptor() ([]byte, []int) {
-	return file_vgav_vgav_proto_rawDescGZIP(), []int{5}
+	return file_vgav_vgav_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *AgentEvent) GetOpt() string {
@@ -370,10 +459,14 @@ const file_vgav_vgav_proto_rawDesc = "" +
 	"\rAgentsRequest\x12\x12\n" +
 	"\x04page\x18\x01 \x01(\x05R\x04page\x12\x1b\n" +
 	"\tpage_size\x18\x02 \x01(\x05R\bpageSize\x12\x16\n" +
-	"\x06search\x18\x03 \x01(\tR\x06search\"\x84\x01\n" +
+	"\x06search\x18\x03 \x01(\tR\x06search\"*\n" +
+	"\x10AllAgentsRequest\x12\x16\n" +
+	"\x06search\x18\x01 \x01(\tR\x06search\"\x84\x01\n" +
 	"\x0eAgentsResponse\x124\n" +
 	"\x06agents\x18\x01 \x03(\v2\x1c.fusion.rpc.proto.vgav.AgentR\x06agents\x12<\n" +
-	"\tpage_info\x18\x02 \x01(\v2\x1f.fusion.rpc.proto.vgav.PageInfoR\bpageInfo\"\xb5\x01\n" +
+	"\tpage_info\x18\x02 \x01(\v2\x1f.fusion.rpc.proto.vgav.PageInfoR\bpageInfo\"I\n" +
+	"\x11AllAgentsResponse\x124\n" +
+	"\x06agents\x18\x01 \x03(\v2\x1c.fusion.rpc.proto.vgav.AgentR\x06agents\"\xb5\x01\n" +
 	"\x05Agent\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
 	"\x06remark\x18\x02 \x01(\tR\x06remark\x12\x0e\n" +
@@ -386,9 +479,10 @@ const file_vgav_vgav_proto_rawDesc = "" +
 	"\n" +
 	"AgentEvent\x12\x10\n" +
 	"\x03opt\x18\x01 \x01(\tR\x03opt\x122\n" +
-	"\x05agent\x18\x02 \x01(\v2\x1c.fusion.rpc.proto.vgav.AgentR\x05agent2\xa1\x02\n" +
+	"\x05agent\x18\x02 \x01(\v2\x1c.fusion.rpc.proto.vgav.AgentR\x05agent2\x83\x03\n" +
 	"\vVGAVService\x12W\n" +
-	"\x06Agents\x12$.fusion.rpc.proto.vgav.AgentsRequest\x1a%.fusion.rpc.proto.vgav.AgentsResponse\"\x00\x12N\n" +
+	"\x06Agents\x12$.fusion.rpc.proto.vgav.AgentsRequest\x1a%.fusion.rpc.proto.vgav.AgentsResponse\"\x00\x12`\n" +
+	"\tAllAgents\x12'.fusion.rpc.proto.vgav.AllAgentsRequest\x1a(.fusion.rpc.proto.vgav.AllAgentsResponse\"\x00\x12N\n" +
 	"\tKillAgent\x12'.fusion.rpc.proto.vgav.KillAgentRequest\x1a\x16.google.protobuf.Empty\"\x00\x12i\n" +
 	"\x10WatchAgentEvents\x12..fusion.rpc.proto.vgav.WatchAgentEventsRequest\x1a!.fusion.rpc.proto.vgav.AgentEvent\"\x000\x01B\xd0\x01\n" +
 	"\x19com.fusion.rpc.proto.vgavB\tVgavProtoP\x01Z0github.com/elecnova/fusion-rpc-grpc/go/vgav;vgav\xa2\x02\x04FRPV\xaa\x02\x15Fusion.Rpc.Proto.Vgav\xca\x02\x15Fusion\\Rpc\\Proto\\Vgav\xe2\x02!Fusion\\Rpc\\Proto\\Vgav\\GPBMetadata\xea\x02\x18Fusion::Rpc::Proto::Vgavb\x06proto3"
@@ -405,34 +499,39 @@ func file_vgav_vgav_proto_rawDescGZIP() []byte {
 	return file_vgav_vgav_proto_rawDescData
 }
 
-var file_vgav_vgav_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
+var file_vgav_vgav_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
 var file_vgav_vgav_proto_goTypes = []any{
 	(*WatchAgentEventsRequest)(nil), // 0: fusion.rpc.proto.vgav.WatchAgentEventsRequest
 	(*KillAgentRequest)(nil),        // 1: fusion.rpc.proto.vgav.KillAgentRequest
 	(*AgentsRequest)(nil),           // 2: fusion.rpc.proto.vgav.AgentsRequest
-	(*AgentsResponse)(nil),          // 3: fusion.rpc.proto.vgav.AgentsResponse
-	(*Agent)(nil),                   // 4: fusion.rpc.proto.vgav.Agent
-	(*AgentEvent)(nil),              // 5: fusion.rpc.proto.vgav.AgentEvent
-	(*PageInfo)(nil),                // 6: fusion.rpc.proto.vgav.PageInfo
-	(*timestamppb.Timestamp)(nil),   // 7: google.protobuf.Timestamp
-	(*emptypb.Empty)(nil),           // 8: google.protobuf.Empty
+	(*AllAgentsRequest)(nil),        // 3: fusion.rpc.proto.vgav.AllAgentsRequest
+	(*AgentsResponse)(nil),          // 4: fusion.rpc.proto.vgav.AgentsResponse
+	(*AllAgentsResponse)(nil),       // 5: fusion.rpc.proto.vgav.AllAgentsResponse
+	(*Agent)(nil),                   // 6: fusion.rpc.proto.vgav.Agent
+	(*AgentEvent)(nil),              // 7: fusion.rpc.proto.vgav.AgentEvent
+	(*PageInfo)(nil),                // 8: fusion.rpc.proto.vgav.PageInfo
+	(*timestamppb.Timestamp)(nil),   // 9: google.protobuf.Timestamp
+	(*emptypb.Empty)(nil),           // 10: google.protobuf.Empty
 }
 var file_vgav_vgav_proto_depIdxs = []int32{
-	4, // 0: fusion.rpc.proto.vgav.AgentsResponse.agents:type_name -> fusion.rpc.proto.vgav.Agent
-	6, // 1: fusion.rpc.proto.vgav.AgentsResponse.page_info:type_name -> fusion.rpc.proto.vgav.PageInfo
-	7, // 2: fusion.rpc.proto.vgav.Agent.online_time:type_name -> google.protobuf.Timestamp
-	4, // 3: fusion.rpc.proto.vgav.AgentEvent.agent:type_name -> fusion.rpc.proto.vgav.Agent
-	2, // 4: fusion.rpc.proto.vgav.VGAVService.Agents:input_type -> fusion.rpc.proto.vgav.AgentsRequest
-	1, // 5: fusion.rpc.proto.vgav.VGAVService.KillAgent:input_type -> fusion.rpc.proto.vgav.KillAgentRequest
-	0, // 6: fusion.rpc.proto.vgav.VGAVService.WatchAgentEvents:input_type -> fusion.rpc.proto.vgav.WatchAgentEventsRequest
-	3, // 7: fusion.rpc.proto.vgav.VGAVService.Agents:output_type -> fusion.rpc.proto.vgav.AgentsResponse
-	8, // 8: fusion.rpc.proto.vgav.VGAVService.KillAgent:output_type -> google.protobuf.Empty
-	5, // 9: fusion.rpc.proto.vgav.VGAVService.WatchAgentEvents:output_type -> fusion.rpc.proto.vgav.AgentEvent
-	7, // [7:10] is the sub-list for method output_type
-	4, // [4:7] is the sub-list for method input_type
-	4, // [4:4] is the sub-list for extension type_name
-	4, // [4:4] is the sub-list for extension extendee
-	0, // [0:4] is the sub-list for field type_name
+	6,  // 0: fusion.rpc.proto.vgav.AgentsResponse.agents:type_name -> fusion.rpc.proto.vgav.Agent
+	8,  // 1: fusion.rpc.proto.vgav.AgentsResponse.page_info:type_name -> fusion.rpc.proto.vgav.PageInfo
+	6,  // 2: fusion.rpc.proto.vgav.AllAgentsResponse.agents:type_name -> fusion.rpc.proto.vgav.Agent
+	9,  // 3: fusion.rpc.proto.vgav.Agent.online_time:type_name -> google.protobuf.Timestamp
+	6,  // 4: fusion.rpc.proto.vgav.AgentEvent.agent:type_name -> fusion.rpc.proto.vgav.Agent
+	2,  // 5: fusion.rpc.proto.vgav.VGAVService.Agents:input_type -> fusion.rpc.proto.vgav.AgentsRequest
+	3,  // 6: fusion.rpc.proto.vgav.VGAVService.AllAgents:input_type -> fusion.rpc.proto.vgav.AllAgentsRequest
+	1,  // 7: fusion.rpc.proto.vgav.VGAVService.KillAgent:input_type -> fusion.rpc.proto.vgav.KillAgentRequest
+	0,  // 8: fusion.rpc.proto.vgav.VGAVService.WatchAgentEvents:input_type -> fusion.rpc.proto.vgav.WatchAgentEventsRequest
+	4,  // 9: fusion.rpc.proto.vgav.VGAVService.Agents:output_type -> fusion.rpc.proto.vgav.AgentsResponse
+	5,  // 10: fusion.rpc.proto.vgav.VGAVService.AllAgents:output_type -> fusion.rpc.proto.vgav.AllAgentsResponse
+	10, // 11: fusion.rpc.proto.vgav.VGAVService.KillAgent:output_type -> google.protobuf.Empty
+	7,  // 12: fusion.rpc.proto.vgav.VGAVService.WatchAgentEvents:output_type -> fusion.rpc.proto.vgav.AgentEvent
+	9,  // [9:13] is the sub-list for method output_type
+	5,  // [5:9] is the sub-list for method input_type
+	5,  // [5:5] is the sub-list for extension type_name
+	5,  // [5:5] is the sub-list for extension extendee
+	0,  // [0:5] is the sub-list for field type_name
 }
 
 func init() { file_vgav_vgav_proto_init() }
@@ -447,7 +546,7 @@ func file_vgav_vgav_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_vgav_vgav_proto_rawDesc), len(file_vgav_vgav_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   6,
+			NumMessages:   8,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
