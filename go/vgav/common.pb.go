@@ -9,6 +9,7 @@ package vgav
 import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
@@ -256,12 +257,12 @@ type ServerInfoResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// 接入节点名称
 	Node string `protobuf:"bytes,1,opt,name=node,proto3" json:"node,omitempty"`
-	// 最近重启时间
-	LastRebootTime string `protobuf:"bytes,2,opt,name=last_reboot_time,json=lastRebootTime,proto3" json:"last_reboot_time,omitempty"`
 	// 磁盘占用 {当前使用}/{磁盘总}
-	DiskUsage     string `protobuf:"bytes,3,opt,name=disk_usage,json=diskUsage,proto3" json:"disk_usage,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	DiskUsage string `protobuf:"bytes,3,opt,name=disk_usage,json=diskUsage,proto3" json:"disk_usage,omitempty"`
+	// 最近重启时间
+	LastRebootTime *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=last_reboot_time,json=lastRebootTime,proto3" json:"last_reboot_time,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *ServerInfoResponse) Reset() {
@@ -301,13 +302,6 @@ func (x *ServerInfoResponse) GetNode() string {
 	return ""
 }
 
-func (x *ServerInfoResponse) GetLastRebootTime() string {
-	if x != nil {
-		return x.LastRebootTime
-	}
-	return ""
-}
-
 func (x *ServerInfoResponse) GetDiskUsage() string {
 	if x != nil {
 		return x.DiskUsage
@@ -315,11 +309,18 @@ func (x *ServerInfoResponse) GetDiskUsage() string {
 	return ""
 }
 
+func (x *ServerInfoResponse) GetLastRebootTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.LastRebootTime
+	}
+	return nil
+}
+
 var File_vgav_common_proto protoreflect.FileDescriptor
 
 const file_vgav_common_proto_rawDesc = "" +
 	"\n" +
-	"\x11vgav/common.proto\x12\x15fusion.rpc.proto.vgav\"Q\n" +
+	"\x11vgav/common.proto\x12\x15fusion.rpc.proto.vgav\x1a\x1fgoogle/protobuf/timestamp.proto\"Q\n" +
 	"\bPageInfo\x12\x12\n" +
 	"\x04page\x18\x01 \x01(\x05R\x04page\x12\x1b\n" +
 	"\tpage_size\x18\x02 \x01(\x05R\bpageSize\x12\x14\n" +
@@ -334,12 +335,12 @@ const file_vgav_common_proto_rawDesc = "" +
 	"\x03cpu\x18\x04 \x01(\x01R\x03cpu\x12\x16\n" +
 	"\x06memory\x18\x05 \x01(\x01R\x06memory\x12\x1c\n" +
 	"\tbandwidth\x18\x06 \x01(\x01R\tbandwidth\x12\x18\n" +
-	"\asession\x18\a \x01(\x05R\asession\"q\n" +
+	"\asession\x18\a \x01(\x05R\asession\"\x8d\x01\n" +
 	"\x12ServerInfoResponse\x12\x12\n" +
-	"\x04node\x18\x01 \x01(\tR\x04node\x12(\n" +
-	"\x10last_reboot_time\x18\x02 \x01(\tR\x0elastRebootTime\x12\x1d\n" +
+	"\x04node\x18\x01 \x01(\tR\x04node\x12\x1d\n" +
 	"\n" +
-	"disk_usage\x18\x03 \x01(\tR\tdiskUsage2\xe2\x01\n" +
+	"disk_usage\x18\x03 \x01(\tR\tdiskUsage\x12D\n" +
+	"\x10last_reboot_time\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\x0elastRebootTime2\xe2\x01\n" +
 	"\rCommonService\x12l\n" +
 	"\rServerMonitor\x12+.fusion.rpc.proto.vgav.ServerMonitorRequest\x1a,.fusion.rpc.proto.vgav.ServerMonitorResponse\"\x00\x12c\n" +
 	"\n" +
@@ -365,17 +366,19 @@ var file_vgav_common_proto_goTypes = []any{
 	(*ServerInfoRequest)(nil),     // 2: fusion.rpc.proto.vgav.ServerInfoRequest
 	(*ServerMonitorResponse)(nil), // 3: fusion.rpc.proto.vgav.ServerMonitorResponse
 	(*ServerInfoResponse)(nil),    // 4: fusion.rpc.proto.vgav.ServerInfoResponse
+	(*timestamppb.Timestamp)(nil), // 5: google.protobuf.Timestamp
 }
 var file_vgav_common_proto_depIdxs = []int32{
-	1, // 0: fusion.rpc.proto.vgav.CommonService.ServerMonitor:input_type -> fusion.rpc.proto.vgav.ServerMonitorRequest
-	2, // 1: fusion.rpc.proto.vgav.CommonService.ServerInfo:input_type -> fusion.rpc.proto.vgav.ServerInfoRequest
-	3, // 2: fusion.rpc.proto.vgav.CommonService.ServerMonitor:output_type -> fusion.rpc.proto.vgav.ServerMonitorResponse
-	4, // 3: fusion.rpc.proto.vgav.CommonService.ServerInfo:output_type -> fusion.rpc.proto.vgav.ServerInfoResponse
-	2, // [2:4] is the sub-list for method output_type
-	0, // [0:2] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	5, // 0: fusion.rpc.proto.vgav.ServerInfoResponse.last_reboot_time:type_name -> google.protobuf.Timestamp
+	1, // 1: fusion.rpc.proto.vgav.CommonService.ServerMonitor:input_type -> fusion.rpc.proto.vgav.ServerMonitorRequest
+	2, // 2: fusion.rpc.proto.vgav.CommonService.ServerInfo:input_type -> fusion.rpc.proto.vgav.ServerInfoRequest
+	3, // 3: fusion.rpc.proto.vgav.CommonService.ServerMonitor:output_type -> fusion.rpc.proto.vgav.ServerMonitorResponse
+	4, // 4: fusion.rpc.proto.vgav.CommonService.ServerInfo:output_type -> fusion.rpc.proto.vgav.ServerInfoResponse
+	3, // [3:5] is the sub-list for method output_type
+	1, // [1:3] is the sub-list for method input_type
+	1, // [1:1] is the sub-list for extension type_name
+	1, // [1:1] is the sub-list for extension extendee
+	0, // [0:1] is the sub-list for field type_name
 }
 
 func init() { file_vgav_common_proto_init() }

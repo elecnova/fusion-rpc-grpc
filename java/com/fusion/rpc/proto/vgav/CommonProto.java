@@ -64,33 +64,36 @@ public final class CommonProto extends com.google.protobuf.GeneratedFile {
     static {
       java.lang.String[] descriptorData = {
         "\n\021vgav/common.proto\022\025fusion.rpc.proto.vg" +
-        "av\"Q\n\010PageInfo\022\022\n\004page\030\001 \001(\005R\004page\022\033\n\tpa" +
-        "ge_size\030\002 \001(\005R\010pageSize\022\024\n\005total\030\003 \001(\005R\005" +
-        "total\"\026\n\024ServerMonitorRequest\"\023\n\021ServerI" +
-        "nfoRequest\"\334\001\n\025ServerMonitorResponse\022\031\n\010" +
-        "cpu_info\030\001 \001(\tR\007cpuInfo\022\037\n\013memory_info\030\002" +
-        " \001(\tR\nmemoryInfo\022%\n\016bandwidth_info\030\003 \001(\t" +
-        "R\rbandwidthInfo\022\020\n\003cpu\030\004 \001(\001R\003cpu\022\026\n\006mem" +
-        "ory\030\005 \001(\001R\006memory\022\034\n\tbandwidth\030\006 \001(\001R\tba" +
-        "ndwidth\022\030\n\007session\030\007 \001(\005R\007session\"q\n\022Ser" +
-        "verInfoResponse\022\022\n\004node\030\001 \001(\tR\004node\022(\n\020l" +
-        "ast_reboot_time\030\002 \001(\tR\016lastRebootTime\022\035\n" +
-        "\ndisk_usage\030\003 \001(\tR\tdiskUsage2\342\001\n\rCommonS" +
-        "ervice\022l\n\rServerMonitor\022+.fusion.rpc.pro" +
-        "to.vgav.ServerMonitorRequest\032,.fusion.rp" +
-        "c.proto.vgav.ServerMonitorResponse\"\000\022c\n\n" +
-        "ServerInfo\022(.fusion.rpc.proto.vgav.Serve" +
-        "rInfoRequest\032).fusion.rpc.proto.vgav.Ser" +
-        "verInfoResponse\"\000B\322\001\n\031com.fusion.rpc.pro" +
-        "to.vgavB\013CommonProtoP\001Z0github.com/elecn" +
-        "ova/fusion-rpc-grpc/go/vgav;vgav\242\002\004FRPV\252" +
-        "\002\025Fusion.Rpc.Proto.Vgav\312\002\025Fusion\\Rpc\\Pro" +
-        "to\\Vgav\342\002!Fusion\\Rpc\\Proto\\Vgav\\GPBMetad" +
-        "ata\352\002\030Fusion::Rpc::Proto::Vgavb\006proto3"
+        "av\032\037google/protobuf/timestamp.proto\"Q\n\010P" +
+        "ageInfo\022\022\n\004page\030\001 \001(\005R\004page\022\033\n\tpage_size" +
+        "\030\002 \001(\005R\010pageSize\022\024\n\005total\030\003 \001(\005R\005total\"\026" +
+        "\n\024ServerMonitorRequest\"\023\n\021ServerInfoRequ" +
+        "est\"\334\001\n\025ServerMonitorResponse\022\031\n\010cpu_inf" +
+        "o\030\001 \001(\tR\007cpuInfo\022\037\n\013memory_info\030\002 \001(\tR\nm" +
+        "emoryInfo\022%\n\016bandwidth_info\030\003 \001(\tR\rbandw" +
+        "idthInfo\022\020\n\003cpu\030\004 \001(\001R\003cpu\022\026\n\006memory\030\005 \001" +
+        "(\001R\006memory\022\034\n\tbandwidth\030\006 \001(\001R\tbandwidth" +
+        "\022\030\n\007session\030\007 \001(\005R\007session\"\215\001\n\022ServerInf" +
+        "oResponse\022\022\n\004node\030\001 \001(\tR\004node\022\035\n\ndisk_us" +
+        "age\030\003 \001(\tR\tdiskUsage\022D\n\020last_reboot_time" +
+        "\030\002 \001(\0132\032.google.protobuf.TimestampR\016last" +
+        "RebootTime2\342\001\n\rCommonService\022l\n\rServerMo" +
+        "nitor\022+.fusion.rpc.proto.vgav.ServerMoni" +
+        "torRequest\032,.fusion.rpc.proto.vgav.Serve" +
+        "rMonitorResponse\"\000\022c\n\nServerInfo\022(.fusio" +
+        "n.rpc.proto.vgav.ServerInfoRequest\032).fus" +
+        "ion.rpc.proto.vgav.ServerInfoResponse\"\000B" +
+        "\322\001\n\031com.fusion.rpc.proto.vgavB\013CommonPro" +
+        "toP\001Z0github.com/elecnova/fusion-rpc-grp" +
+        "c/go/vgav;vgav\242\002\004FRPV\252\002\025Fusion.Rpc.Proto" +
+        ".Vgav\312\002\025Fusion\\Rpc\\Proto\\Vgav\342\002!Fusion\\R" +
+        "pc\\Proto\\Vgav\\GPBMetadata\352\002\030Fusion::Rpc:" +
+        ":Proto::Vgavb\006proto3"
       };
       descriptor = com.google.protobuf.Descriptors.FileDescriptor
         .internalBuildGeneratedFileFrom(descriptorData,
           new com.google.protobuf.Descriptors.FileDescriptor[] {
+            com.google.protobuf.TimestampProto.InternalDescriptors.descriptor,
           });
     }
   }
@@ -126,8 +129,9 @@ public final class CommonProto extends com.google.protobuf.GeneratedFile {
     internal_static_fusion_rpc_proto_vgav_ServerInfoResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_fusion_rpc_proto_vgav_ServerInfoResponse_descriptor,
-        new java.lang.String[] { "Node", "LastRebootTime", "DiskUsage", });
+        new java.lang.String[] { "Node", "DiskUsage", "LastRebootTime", });
     descriptor.resolveAllFeaturesImmutable();
+    com.google.protobuf.TimestampProto.getDescriptor();
   }
 
   // @@protoc_insertion_point(outer_class_scope)

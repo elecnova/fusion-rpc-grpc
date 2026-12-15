@@ -29,7 +29,6 @@ private static final long serialVersionUID = 0L;
   }
   private ServerInfoResponse() {
     node_ = "";
-    lastRebootTime_ = "";
     diskUsage_ = "";
   }
 
@@ -99,53 +98,6 @@ private static final long serialVersionUID = 0L;
     }
   }
 
-  public static final int LAST_REBOOT_TIME_FIELD_NUMBER = 2;
-  @SuppressWarnings("serial")
-  private volatile java.lang.Object lastRebootTime_ = "";
-  /**
-   * <pre>
-   * 最近重启时间
-   * </pre>
-   *
-   * <code>string last_reboot_time = 2 [json_name = "lastRebootTime"];</code>
-   * @return The lastRebootTime.
-   */
-  @java.lang.Override
-  public java.lang.String getLastRebootTime() {
-    java.lang.Object ref = lastRebootTime_;
-    if (ref instanceof java.lang.String) {
-      return (java.lang.String) ref;
-    } else {
-      com.google.protobuf.ByteString bs = 
-          (com.google.protobuf.ByteString) ref;
-      java.lang.String s = bs.toStringUtf8();
-      lastRebootTime_ = s;
-      return s;
-    }
-  }
-  /**
-   * <pre>
-   * 最近重启时间
-   * </pre>
-   *
-   * <code>string last_reboot_time = 2 [json_name = "lastRebootTime"];</code>
-   * @return The bytes for lastRebootTime.
-   */
-  @java.lang.Override
-  public com.google.protobuf.ByteString
-      getLastRebootTimeBytes() {
-    java.lang.Object ref = lastRebootTime_;
-    if (ref instanceof java.lang.String) {
-      com.google.protobuf.ByteString b = 
-          com.google.protobuf.ByteString.copyFromUtf8(
-              (java.lang.String) ref);
-      lastRebootTime_ = b;
-      return b;
-    } else {
-      return (com.google.protobuf.ByteString) ref;
-    }
-  }
-
   public static final int DISK_USAGE_FIELD_NUMBER = 3;
   @SuppressWarnings("serial")
   private volatile java.lang.Object diskUsage_ = "";
@@ -193,6 +145,52 @@ private static final long serialVersionUID = 0L;
     }
   }
 
+  public static final int LAST_REBOOT_TIME_FIELD_NUMBER = 2;
+  private com.google.protobuf.Timestamp lastRebootTime_;
+  /**
+   * <pre>
+   * 最近重启时间
+   * </pre>
+   *
+   * <code>.google.protobuf.Timestamp last_reboot_time = 2 [json_name = "lastRebootTime"];</code>
+   * @return Whether the lastRebootTime field is set.
+   */
+  @java.lang.Override
+  public boolean hasLastRebootTime() {
+    return ((bitField0_ & 0x00000001) != 0);
+  }
+  /**
+   * <pre>
+   * 最近重启时间
+   * </pre>
+   *
+   * <code>.google.protobuf.Timestamp last_reboot_time = 2 [json_name = "lastRebootTime"];</code>
+   * @return The lastRebootTime.
+   */
+  @java.lang.Override
+  public com.google.protobuf.Timestamp getLastRebootTime() {
+    return lastRebootTime_ == null ? com.google.protobuf.Timestamp.getDefaultInstance() : lastRebootTime_;
+  }
+  /**
+   * <pre>
+   * 最近重启时间
+   * </pre>
+   *
+   * <code>.google.protobuf.Timestamp last_reboot_time = 2 [json_name = "lastRebootTime"];</code>
+   */
+  @java.lang.Override
+  public com.google.protobuf.TimestampOrBuilder getLastRebootTimeOrBuilder() {
+    return lastRebootTime_ == null ? com.google.protobuf.Timestamp.getDefaultInstance() : lastRebootTime_;
+  }
+  private void writeLastRebootTimeField(
+      com.google.protobuf.CodedOutputStream output)
+      throws java.io.IOException {
+    com.google.protobuf.Timestamp tmp = getLastRebootTime();
+    output.writeUInt32NoTag(18);
+    output.writeUInt32NoTag(tmp.getSerializedSize());
+    tmp.writeTo(output);
+  }
+
   private byte memoizedIsInitialized = -1;
   @java.lang.Override
   public final boolean isInitialized() {
@@ -210,8 +208,8 @@ private static final long serialVersionUID = 0L;
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(node_)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 1, node_);
     }
-    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(lastRebootTime_)) {
-      com.google.protobuf.GeneratedMessage.writeString(output, 2, lastRebootTime_);
+    if (((bitField0_ & 0x00000001) != 0)) {
+      writeLastRebootTimeField(output);
     }
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(diskUsage_)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 3, diskUsage_);
@@ -223,8 +221,9 @@ private static final long serialVersionUID = 0L;
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(node_)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(1, node_);
     }
-    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(lastRebootTime_)) {
-      size += com.google.protobuf.GeneratedMessage.computeStringSize(2, lastRebootTime_);
+    if (((bitField0_ & 0x00000001) != 0)) {
+      size += com.google.protobuf.CodedOutputStream
+        .computeMessageSize(2, getLastRebootTime());
     }
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(diskUsage_)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(3, diskUsage_);
@@ -255,10 +254,13 @@ private static final long serialVersionUID = 0L;
 
     if (!getNode()
         .equals(other.getNode())) return false;
-    if (!getLastRebootTime()
-        .equals(other.getLastRebootTime())) return false;
     if (!getDiskUsage()
         .equals(other.getDiskUsage())) return false;
+    if (hasLastRebootTime() != other.hasLastRebootTime()) return false;
+    if (hasLastRebootTime()) {
+      if (!getLastRebootTime()
+          .equals(other.getLastRebootTime())) return false;
+    }
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
   }
@@ -272,10 +274,12 @@ private static final long serialVersionUID = 0L;
     hash = (19 * hash) + getDescriptor().hashCode();
     hash = (37 * hash) + NODE_FIELD_NUMBER;
     hash = (53 * hash) + getNode().hashCode();
-    hash = (37 * hash) + LAST_REBOOT_TIME_FIELD_NUMBER;
-    hash = (53 * hash) + getLastRebootTime().hashCode();
     hash = (37 * hash) + DISK_USAGE_FIELD_NUMBER;
     hash = (53 * hash) + getDiskUsage().hashCode();
+    if (hasLastRebootTime()) {
+      hash = (37 * hash) + LAST_REBOOT_TIME_FIELD_NUMBER;
+      hash = (53 * hash) + getLastRebootTime().hashCode();
+    }
     hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
     return hash;
@@ -395,21 +399,31 @@ private static final long serialVersionUID = 0L;
 
     // Construct using com.fusion.rpc.proto.vgav.ServerInfoResponse.newBuilder()
     private Builder() {
-
+      maybeForceBuilderInitialization();
     }
 
     private Builder(
         com.google.protobuf.GeneratedMessage.BuilderParent parent) {
       super(parent);
-
+      maybeForceBuilderInitialization();
+    }
+    private void maybeForceBuilderInitialization() {
+      if (com.google.protobuf.GeneratedMessage
+              .alwaysUseFieldBuilders) {
+        internalGetLastRebootTimeFieldBuilder();
+      }
     }
     @java.lang.Override
     public Builder clear() {
       super.clear();
       bitField0_ = 0;
       node_ = "";
-      lastRebootTime_ = "";
       diskUsage_ = "";
+      lastRebootTime_ = null;
+      if (lastRebootTimeBuilder_ != null) {
+        lastRebootTimeBuilder_.dispose();
+        lastRebootTimeBuilder_ = null;
+      }
       return this;
     }
 
@@ -445,11 +459,13 @@ private static final long serialVersionUID = 0L;
       int from_bitField0_ = bitField0_;
       int to_bitField0_ = 0;
       if (((from_bitField0_ & 0x00000001) != 0)) {
-        result.node_ = node_;
-        ;
+        result.lastRebootTime_ = lastRebootTimeBuilder_ == null
+            ? lastRebootTime_
+            : lastRebootTimeBuilder_.build();
+        to_bitField0_ |= 0x00000001;
       }
       if (((from_bitField0_ & 0x00000002) != 0)) {
-        result.lastRebootTime_ = lastRebootTime_;
+        result.node_ = node_;
         ;
       }
       if (((from_bitField0_ & 0x00000004) != 0)) {
@@ -473,11 +489,6 @@ private static final long serialVersionUID = 0L;
       if (other == com.fusion.rpc.proto.vgav.ServerInfoResponse.getDefaultInstance()) return this;
       if (!other.getNode().isEmpty()) {
         node_ = other.node_;
-        bitField0_ |= 0x00000001;
-        onChanged();
-      }
-      if (!other.getLastRebootTime().isEmpty()) {
-        lastRebootTime_ = other.lastRebootTime_;
         bitField0_ |= 0x00000002;
         onChanged();
       }
@@ -485,6 +496,9 @@ private static final long serialVersionUID = 0L;
         diskUsage_ = other.diskUsage_;
         bitField0_ |= 0x00000004;
         onChanged();
+      }
+      if (other.hasLastRebootTime()) {
+        mergeLastRebootTime(other.getLastRebootTime());
       }
       this.mergeUnknownFields(other.getUnknownFields());
       onChanged();
@@ -512,12 +526,11 @@ private static final long serialVersionUID = 0L;
               break;
             case 10: {
               node_ = input.readStringRequireUtf8();
-              bitField0_ |= 0x00000001;
+              bitField0_ |= 0x00000002;
               break;
             } // case 10
             case 18: {
-              lastRebootTime_ = input.readStringRequireUtf8();
-              bitField0_ |= 0x00000002;
+              parseLastRebootTimeField(input, extensionRegistry);
               break;
             } // case 18
             case 26: {
@@ -597,7 +610,7 @@ private static final long serialVersionUID = 0L;
         java.lang.String value) {
       java.util.Objects.requireNonNull(value);
       node_ = value;
-      bitField0_ |= 0x00000001;
+      bitField0_ |= 0x00000002;
       onChanged();
       return this;
     }
@@ -611,7 +624,7 @@ private static final long serialVersionUID = 0L;
      */
     public Builder clearNode() {
       node_ = getDefaultInstance().getNode();
-      bitField0_ = (bitField0_ & ~0x00000001);
+      bitField0_ = (bitField0_ & ~0x00000002);
       onChanged();
       return this;
     }
@@ -629,98 +642,6 @@ private static final long serialVersionUID = 0L;
       java.util.Objects.requireNonNull(value);
       checkByteStringIsUtf8(value);
       node_ = value;
-      bitField0_ |= 0x00000001;
-      onChanged();
-      return this;
-    }
-
-    private java.lang.Object lastRebootTime_ = "";
-    /**
-     * <pre>
-     * 最近重启时间
-     * </pre>
-     *
-     * <code>string last_reboot_time = 2 [json_name = "lastRebootTime"];</code>
-     * @return The lastRebootTime.
-     */
-    public java.lang.String getLastRebootTime() {
-      java.lang.Object ref = lastRebootTime_;
-      if (!(ref instanceof java.lang.String)) {
-        com.google.protobuf.ByteString bs =
-            (com.google.protobuf.ByteString) ref;
-        java.lang.String s = bs.toStringUtf8();
-        lastRebootTime_ = s;
-        return s;
-      } else {
-        return (java.lang.String) ref;
-      }
-    }
-    /**
-     * <pre>
-     * 最近重启时间
-     * </pre>
-     *
-     * <code>string last_reboot_time = 2 [json_name = "lastRebootTime"];</code>
-     * @return The bytes for lastRebootTime.
-     */
-    public com.google.protobuf.ByteString
-        getLastRebootTimeBytes() {
-      java.lang.Object ref = lastRebootTime_;
-      if (ref instanceof String) {
-        com.google.protobuf.ByteString b = 
-            com.google.protobuf.ByteString.copyFromUtf8(
-                (java.lang.String) ref);
-        lastRebootTime_ = b;
-        return b;
-      } else {
-        return (com.google.protobuf.ByteString) ref;
-      }
-    }
-    /**
-     * <pre>
-     * 最近重启时间
-     * </pre>
-     *
-     * <code>string last_reboot_time = 2 [json_name = "lastRebootTime"];</code>
-     * @param value The lastRebootTime to set.
-     * @return This builder for chaining.
-     */
-    public Builder setLastRebootTime(
-        java.lang.String value) {
-      java.util.Objects.requireNonNull(value);
-      lastRebootTime_ = value;
-      bitField0_ |= 0x00000002;
-      onChanged();
-      return this;
-    }
-    /**
-     * <pre>
-     * 最近重启时间
-     * </pre>
-     *
-     * <code>string last_reboot_time = 2 [json_name = "lastRebootTime"];</code>
-     * @return This builder for chaining.
-     */
-    public Builder clearLastRebootTime() {
-      lastRebootTime_ = getDefaultInstance().getLastRebootTime();
-      bitField0_ = (bitField0_ & ~0x00000002);
-      onChanged();
-      return this;
-    }
-    /**
-     * <pre>
-     * 最近重启时间
-     * </pre>
-     *
-     * <code>string last_reboot_time = 2 [json_name = "lastRebootTime"];</code>
-     * @param value The bytes for lastRebootTime to set.
-     * @return This builder for chaining.
-     */
-    public Builder setLastRebootTimeBytes(
-        com.google.protobuf.ByteString value) {
-      java.util.Objects.requireNonNull(value);
-      checkByteStringIsUtf8(value);
-      lastRebootTime_ = value;
       bitField0_ |= 0x00000002;
       onChanged();
       return this;
@@ -816,6 +737,170 @@ private static final long serialVersionUID = 0L;
       bitField0_ |= 0x00000004;
       onChanged();
       return this;
+    }
+
+    private com.google.protobuf.Timestamp lastRebootTime_;
+    private com.google.protobuf.SingleFieldBuilder<
+        com.google.protobuf.Timestamp, com.google.protobuf.Timestamp.Builder, com.google.protobuf.TimestampOrBuilder> lastRebootTimeBuilder_;
+    /**
+     * <pre>
+     * 最近重启时间
+     * </pre>
+     *
+     * <code>.google.protobuf.Timestamp last_reboot_time = 2 [json_name = "lastRebootTime"];</code>
+     * @return Whether the lastRebootTime field is set.
+     */
+    public boolean hasLastRebootTime() {
+      return ((bitField0_ & 0x00000001) != 0);
+    }
+    /**
+     * <pre>
+     * 最近重启时间
+     * </pre>
+     *
+     * <code>.google.protobuf.Timestamp last_reboot_time = 2 [json_name = "lastRebootTime"];</code>
+     * @return The lastRebootTime.
+     */
+    public com.google.protobuf.Timestamp getLastRebootTime() {
+      if (lastRebootTimeBuilder_ == null) {
+        return lastRebootTime_ == null ? com.google.protobuf.Timestamp.getDefaultInstance() : lastRebootTime_;
+      } else {
+        return lastRebootTimeBuilder_.getMessage();
+      }
+    }
+    /**
+     * <pre>
+     * 最近重启时间
+     * </pre>
+     *
+     * <code>.google.protobuf.Timestamp last_reboot_time = 2 [json_name = "lastRebootTime"];</code>
+     */
+    public Builder setLastRebootTime(com.google.protobuf.Timestamp value) {
+      if (lastRebootTimeBuilder_ == null) {
+        java.util.Objects.requireNonNull(value);
+        lastRebootTime_ = value;
+      } else {
+        lastRebootTimeBuilder_.setMessage(value);
+      }
+      bitField0_ |= 0x00000001;
+      onChanged();
+      return this;
+    }
+    /**
+     * <pre>
+     * 最近重启时间
+     * </pre>
+     *
+     * <code>.google.protobuf.Timestamp last_reboot_time = 2 [json_name = "lastRebootTime"];</code>
+     */
+    public Builder setLastRebootTime(
+        com.google.protobuf.Timestamp.Builder builderForValue) {
+      java.util.Objects.requireNonNull(builderForValue);
+      return setLastRebootTime(builderForValue.build());
+    }
+    /**
+     * <pre>
+     * 最近重启时间
+     * </pre>
+     *
+     * <code>.google.protobuf.Timestamp last_reboot_time = 2 [json_name = "lastRebootTime"];</code>
+     */
+    public Builder mergeLastRebootTime(com.google.protobuf.Timestamp value) {
+      if (lastRebootTimeBuilder_ == null) {
+        if (((bitField0_ & 0x00000001) != 0) &&
+          lastRebootTime_ != null &&
+          lastRebootTime_ != com.google.protobuf.Timestamp.getDefaultInstance()) {
+          getLastRebootTimeBuilder().mergeFrom(value);
+        } else {
+          lastRebootTime_ = value;
+        }
+      } else {
+        lastRebootTimeBuilder_.mergeFrom(value);
+      }
+      if (lastRebootTime_ != null) {
+        bitField0_ |= 0x00000001;
+        onChanged();
+      }
+      return this;
+    }
+    /**
+     * <pre>
+     * 最近重启时间
+     * </pre>
+     *
+     * <code>.google.protobuf.Timestamp last_reboot_time = 2 [json_name = "lastRebootTime"];</code>
+     */
+    public Builder clearLastRebootTime() {
+      bitField0_ = (bitField0_ & ~0x00000001);
+      lastRebootTime_ = null;
+      if (lastRebootTimeBuilder_ != null) {
+        lastRebootTimeBuilder_.dispose();
+        lastRebootTimeBuilder_ = null;
+      }
+      onChanged();
+      return this;
+    }
+    /**
+     * <pre>
+     * 最近重启时间
+     * </pre>
+     *
+     * <code>.google.protobuf.Timestamp last_reboot_time = 2 [json_name = "lastRebootTime"];</code>
+     */
+    public com.google.protobuf.Timestamp.Builder getLastRebootTimeBuilder() {
+      bitField0_ |= 0x00000001;
+      onChanged();
+      return internalGetLastRebootTimeFieldBuilder().getBuilder();
+    }
+    /**
+     * <pre>
+     * 最近重启时间
+     * </pre>
+     *
+     * <code>.google.protobuf.Timestamp last_reboot_time = 2 [json_name = "lastRebootTime"];</code>
+     */
+    public com.google.protobuf.TimestampOrBuilder getLastRebootTimeOrBuilder() {
+      if (lastRebootTimeBuilder_ != null) {
+        return lastRebootTimeBuilder_.getMessageOrBuilder();
+      } else {
+        return lastRebootTime_ == null ?
+            com.google.protobuf.Timestamp.getDefaultInstance() : lastRebootTime_;
+      }
+    }
+    /**
+     * <pre>
+     * 最近重启时间
+     * </pre>
+     *
+     * <code>.google.protobuf.Timestamp last_reboot_time = 2 [json_name = "lastRebootTime"];</code>
+     */
+    private com.google.protobuf.SingleFieldBuilder<
+        com.google.protobuf.Timestamp, com.google.protobuf.Timestamp.Builder, com.google.protobuf.TimestampOrBuilder> 
+        internalGetLastRebootTimeFieldBuilder() {
+      if (lastRebootTimeBuilder_ == null) {
+        lastRebootTimeBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+            com.google.protobuf.Timestamp, com.google.protobuf.Timestamp.Builder, com.google.protobuf.TimestampOrBuilder>(
+                getLastRebootTime(),
+                getParentForChildren(),
+                isClean());
+        lastRebootTime_ = null;
+      }
+      bitField0_ |= 0x00000001;
+      return lastRebootTimeBuilder_;
+    }
+    private void parseLastRebootTimeField(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      final int oldLimit = input.pushLimitBeforeMessage();
+      if (lastRebootTime_ != null || lastRebootTimeBuilder_ != null) {
+        internalGetLastRebootTimeFieldBuilder().getBuilder()
+            .mergeFrom(input, extensionRegistry);
+      } else {
+        lastRebootTime_ = com.google.protobuf.Timestamp.parser().parsePartialFrom(input, extensionRegistry);
+      }
+      input.popLimitAfterMessage(oldLimit);
+      bitField0_ |= 0x00000001;
     }
 
     // @@protoc_insertion_point(builder_scope:fusion.rpc.proto.vgav.ServerInfoResponse)

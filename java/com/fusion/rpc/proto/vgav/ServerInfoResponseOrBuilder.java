@@ -32,26 +32,6 @@ public interface ServerInfoResponseOrBuilder extends
 
   /**
    * <pre>
-   * 最近重启时间
-   * </pre>
-   *
-   * <code>string last_reboot_time = 2 [json_name = "lastRebootTime"];</code>
-   * @return The lastRebootTime.
-   */
-  java.lang.String getLastRebootTime();
-  /**
-   * <pre>
-   * 最近重启时间
-   * </pre>
-   *
-   * <code>string last_reboot_time = 2 [json_name = "lastRebootTime"];</code>
-   * @return The bytes for lastRebootTime.
-   */
-  com.google.protobuf.ByteString
-      getLastRebootTimeBytes();
-
-  /**
-   * <pre>
    * 磁盘占用 {当前使用}/{磁盘总}
    * </pre>
    *
@@ -69,4 +49,31 @@ public interface ServerInfoResponseOrBuilder extends
    */
   com.google.protobuf.ByteString
       getDiskUsageBytes();
+
+  /**
+   * <pre>
+   * 最近重启时间
+   * </pre>
+   *
+   * <code>.google.protobuf.Timestamp last_reboot_time = 2 [json_name = "lastRebootTime"];</code>
+   * @return Whether the lastRebootTime field is set.
+   */
+  boolean hasLastRebootTime();
+  /**
+   * <pre>
+   * 最近重启时间
+   * </pre>
+   *
+   * <code>.google.protobuf.Timestamp last_reboot_time = 2 [json_name = "lastRebootTime"];</code>
+   * @return The lastRebootTime.
+   */
+  com.google.protobuf.Timestamp getLastRebootTime();
+  /**
+   * <pre>
+   * 最近重启时间
+   * </pre>
+   *
+   * <code>.google.protobuf.Timestamp last_reboot_time = 2 [json_name = "lastRebootTime"];</code>
+   */
+  com.google.protobuf.TimestampOrBuilder getLastRebootTimeOrBuilder();
 }

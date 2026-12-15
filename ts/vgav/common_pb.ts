@@ -4,13 +4,15 @@
 
 import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
 import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
+import type { Timestamp } from "@bufbuild/protobuf/wkt";
+import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
 import type { Message } from "@bufbuild/protobuf";
 
 /**
  * Describes the file vgav/common.proto.
  */
 export const file_vgav_common: GenFile = /*@__PURE__*/
-  fileDesc("ChF2Z2F2L2NvbW1vbi5wcm90bxIVZnVzaW9uLnJwYy5wcm90by52Z2F2IjoKCFBhZ2VJbmZvEgwKBHBhZ2UYASABKAUSEQoJcGFnZV9zaXplGAIgASgFEg0KBXRvdGFsGAMgASgFIhYKFFNlcnZlck1vbml0b3JSZXF1ZXN0IhMKEVNlcnZlckluZm9SZXF1ZXN0IpcBChVTZXJ2ZXJNb25pdG9yUmVzcG9uc2USEAoIY3B1X2luZm8YASABKAkSEwoLbWVtb3J5X2luZm8YAiABKAkSFgoOYmFuZHdpZHRoX2luZm8YAyABKAkSCwoDY3B1GAQgASgBEg4KBm1lbW9yeRgFIAEoARIRCgliYW5kd2lkdGgYBiABKAESDwoHc2Vzc2lvbhgHIAEoBSJQChJTZXJ2ZXJJbmZvUmVzcG9uc2USDAoEbm9kZRgBIAEoCRIYChBsYXN0X3JlYm9vdF90aW1lGAIgASgJEhIKCmRpc2tfdXNhZ2UYAyABKAky4gEKDUNvbW1vblNlcnZpY2USbAoNU2VydmVyTW9uaXRvchIrLmZ1c2lvbi5ycGMucHJvdG8udmdhdi5TZXJ2ZXJNb25pdG9yUmVxdWVzdBosLmZ1c2lvbi5ycGMucHJvdG8udmdhdi5TZXJ2ZXJNb25pdG9yUmVzcG9uc2UiABJjCgpTZXJ2ZXJJbmZvEiguZnVzaW9uLnJwYy5wcm90by52Z2F2LlNlcnZlckluZm9SZXF1ZXN0GikuZnVzaW9uLnJwYy5wcm90by52Z2F2LlNlcnZlckluZm9SZXNwb25zZSIAQtIBChljb20uZnVzaW9uLnJwYy5wcm90by52Z2F2QgtDb21tb25Qcm90b1ABWjBnaXRodWIuY29tL2VsZWNub3ZhL2Z1c2lvbi1ycGMtZ3JwYy9nby92Z2F2O3ZnYXaiAgRGUlBWqgIVRnVzaW9uLlJwYy5Qcm90by5WZ2F2ygIVRnVzaW9uXFJwY1xQcm90b1xWZ2F24gIhRnVzaW9uXFJwY1xQcm90b1xWZ2F2XEdQQk1ldGFkYXRh6gIYRnVzaW9uOjpScGM6OlByb3RvOjpWZ2F2YgZwcm90bzM");
+  fileDesc("ChF2Z2F2L2NvbW1vbi5wcm90bxIVZnVzaW9uLnJwYy5wcm90by52Z2F2IjoKCFBhZ2VJbmZvEgwKBHBhZ2UYASABKAUSEQoJcGFnZV9zaXplGAIgASgFEg0KBXRvdGFsGAMgASgFIhYKFFNlcnZlck1vbml0b3JSZXF1ZXN0IhMKEVNlcnZlckluZm9SZXF1ZXN0IpcBChVTZXJ2ZXJNb25pdG9yUmVzcG9uc2USEAoIY3B1X2luZm8YASABKAkSEwoLbWVtb3J5X2luZm8YAiABKAkSFgoOYmFuZHdpZHRoX2luZm8YAyABKAkSCwoDY3B1GAQgASgBEg4KBm1lbW9yeRgFIAEoARIRCgliYW5kd2lkdGgYBiABKAESDwoHc2Vzc2lvbhgHIAEoBSJsChJTZXJ2ZXJJbmZvUmVzcG9uc2USDAoEbm9kZRgBIAEoCRISCgpkaXNrX3VzYWdlGAMgASgJEjQKEGxhc3RfcmVib290X3RpbWUYAiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wMuIBCg1Db21tb25TZXJ2aWNlEmwKDVNlcnZlck1vbml0b3ISKy5mdXNpb24ucnBjLnByb3RvLnZnYXYuU2VydmVyTW9uaXRvclJlcXVlc3QaLC5mdXNpb24ucnBjLnByb3RvLnZnYXYuU2VydmVyTW9uaXRvclJlc3BvbnNlIgASYwoKU2VydmVySW5mbxIoLmZ1c2lvbi5ycGMucHJvdG8udmdhdi5TZXJ2ZXJJbmZvUmVxdWVzdBopLmZ1c2lvbi5ycGMucHJvdG8udmdhdi5TZXJ2ZXJJbmZvUmVzcG9uc2UiAELSAQoZY29tLmZ1c2lvbi5ycGMucHJvdG8udmdhdkILQ29tbW9uUHJvdG9QAVowZ2l0aHViLmNvbS9lbGVjbm92YS9mdXNpb24tcnBjLWdycGMvZ28vdmdhdjt2Z2F2ogIERlJQVqoCFUZ1c2lvbi5ScGMuUHJvdG8uVmdhdsoCFUZ1c2lvblxScGNcUHJvdG9cVmdhduICIUZ1c2lvblxScGNcUHJvdG9cVmdhdlxHUEJNZXRhZGF0YeoCGEZ1c2lvbjo6UnBjOjpQcm90bzo6VmdhdmIGcHJvdG8z", [file_google_protobuf_timestamp]);
 
 /**
  * @generated from message fusion.rpc.proto.vgav.PageInfo
@@ -138,18 +140,18 @@ export type ServerInfoResponse = Message<"fusion.rpc.proto.vgav.ServerInfoRespon
   node: string;
 
   /**
-   * 最近重启时间
-   *
-   * @generated from field: string last_reboot_time = 2;
-   */
-  lastRebootTime: string;
-
-  /**
    * 磁盘占用 {当前使用}/{磁盘总}
    *
    * @generated from field: string disk_usage = 3;
    */
   diskUsage: string;
+
+  /**
+   * 最近重启时间
+   *
+   * @generated from field: google.protobuf.Timestamp last_reboot_time = 2;
+   */
+  lastRebootTime?: Timestamp | undefined;
 };
 
 /**

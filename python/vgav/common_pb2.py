@@ -22,9 +22,10 @@ _runtime_version.ValidateProtobufRuntimeVersion(
 _sym_db = _symbol_database.Default()
 
 
+from google.protobuf import timestamp_pb2 as google_dot_protobuf_dot_timestamp__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x11vgav/common.proto\x12\x15\x66usion.rpc.proto.vgav\"Q\n\x08PageInfo\x12\x12\n\x04page\x18\x01 \x01(\x05R\x04page\x12\x1b\n\tpage_size\x18\x02 \x01(\x05R\x08pageSize\x12\x14\n\x05total\x18\x03 \x01(\x05R\x05total\"\x16\n\x14ServerMonitorRequest\"\x13\n\x11ServerInfoRequest\"\xdc\x01\n\x15ServerMonitorResponse\x12\x19\n\x08\x63pu_info\x18\x01 \x01(\tR\x07\x63puInfo\x12\x1f\n\x0bmemory_info\x18\x02 \x01(\tR\nmemoryInfo\x12%\n\x0e\x62\x61ndwidth_info\x18\x03 \x01(\tR\rbandwidthInfo\x12\x10\n\x03\x63pu\x18\x04 \x01(\x01R\x03\x63pu\x12\x16\n\x06memory\x18\x05 \x01(\x01R\x06memory\x12\x1c\n\tbandwidth\x18\x06 \x01(\x01R\tbandwidth\x12\x18\n\x07session\x18\x07 \x01(\x05R\x07session\"q\n\x12ServerInfoResponse\x12\x12\n\x04node\x18\x01 \x01(\tR\x04node\x12(\n\x10last_reboot_time\x18\x02 \x01(\tR\x0elastRebootTime\x12\x1d\n\ndisk_usage\x18\x03 \x01(\tR\tdiskUsage2\xe2\x01\n\rCommonService\x12l\n\rServerMonitor\x12+.fusion.rpc.proto.vgav.ServerMonitorRequest\x1a,.fusion.rpc.proto.vgav.ServerMonitorResponse\"\x00\x12\x63\n\nServerInfo\x12(.fusion.rpc.proto.vgav.ServerInfoRequest\x1a).fusion.rpc.proto.vgav.ServerInfoResponse\"\x00\x42\xd2\x01\n\x19\x63om.fusion.rpc.proto.vgavB\x0b\x43ommonProtoP\x01Z0github.com/elecnova/fusion-rpc-grpc/go/vgav;vgav\xa2\x02\x04\x46RPV\xaa\x02\x15\x46usion.Rpc.Proto.Vgav\xca\x02\x15\x46usion\\Rpc\\Proto\\Vgav\xe2\x02!Fusion\\Rpc\\Proto\\Vgav\\GPBMetadata\xea\x02\x18\x46usion::Rpc::Proto::Vgavb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x11vgav/common.proto\x12\x15\x66usion.rpc.proto.vgav\x1a\x1fgoogle/protobuf/timestamp.proto\"Q\n\x08PageInfo\x12\x12\n\x04page\x18\x01 \x01(\x05R\x04page\x12\x1b\n\tpage_size\x18\x02 \x01(\x05R\x08pageSize\x12\x14\n\x05total\x18\x03 \x01(\x05R\x05total\"\x16\n\x14ServerMonitorRequest\"\x13\n\x11ServerInfoRequest\"\xdc\x01\n\x15ServerMonitorResponse\x12\x19\n\x08\x63pu_info\x18\x01 \x01(\tR\x07\x63puInfo\x12\x1f\n\x0bmemory_info\x18\x02 \x01(\tR\nmemoryInfo\x12%\n\x0e\x62\x61ndwidth_info\x18\x03 \x01(\tR\rbandwidthInfo\x12\x10\n\x03\x63pu\x18\x04 \x01(\x01R\x03\x63pu\x12\x16\n\x06memory\x18\x05 \x01(\x01R\x06memory\x12\x1c\n\tbandwidth\x18\x06 \x01(\x01R\tbandwidth\x12\x18\n\x07session\x18\x07 \x01(\x05R\x07session\"\x8d\x01\n\x12ServerInfoResponse\x12\x12\n\x04node\x18\x01 \x01(\tR\x04node\x12\x1d\n\ndisk_usage\x18\x03 \x01(\tR\tdiskUsage\x12\x44\n\x10last_reboot_time\x18\x02 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\x0elastRebootTime2\xe2\x01\n\rCommonService\x12l\n\rServerMonitor\x12+.fusion.rpc.proto.vgav.ServerMonitorRequest\x1a,.fusion.rpc.proto.vgav.ServerMonitorResponse\"\x00\x12\x63\n\nServerInfo\x12(.fusion.rpc.proto.vgav.ServerInfoRequest\x1a).fusion.rpc.proto.vgav.ServerInfoResponse\"\x00\x42\xd2\x01\n\x19\x63om.fusion.rpc.proto.vgavB\x0b\x43ommonProtoP\x01Z0github.com/elecnova/fusion-rpc-grpc/go/vgav;vgav\xa2\x02\x04\x46RPV\xaa\x02\x15\x46usion.Rpc.Proto.Vgav\xca\x02\x15\x46usion\\Rpc\\Proto\\Vgav\xe2\x02!Fusion\\Rpc\\Proto\\Vgav\\GPBMetadata\xea\x02\x18\x46usion::Rpc::Proto::Vgavb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -32,16 +33,16 @@ _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'vgav.common_pb2', _globals)
 if not _descriptor._USE_C_DESCRIPTORS:
   _globals['DESCRIPTOR']._loaded_options = None
   _globals['DESCRIPTOR']._serialized_options = b'\n\031com.fusion.rpc.proto.vgavB\013CommonProtoP\001Z0github.com/elecnova/fusion-rpc-grpc/go/vgav;vgav\242\002\004FRPV\252\002\025Fusion.Rpc.Proto.Vgav\312\002\025Fusion\\Rpc\\Proto\\Vgav\342\002!Fusion\\Rpc\\Proto\\Vgav\\GPBMetadata\352\002\030Fusion::Rpc::Proto::Vgav'
-  _globals['_PAGEINFO']._serialized_start=44
-  _globals['_PAGEINFO']._serialized_end=125
-  _globals['_SERVERMONITORREQUEST']._serialized_start=127
-  _globals['_SERVERMONITORREQUEST']._serialized_end=149
-  _globals['_SERVERINFOREQUEST']._serialized_start=151
-  _globals['_SERVERINFOREQUEST']._serialized_end=170
-  _globals['_SERVERMONITORRESPONSE']._serialized_start=173
-  _globals['_SERVERMONITORRESPONSE']._serialized_end=393
-  _globals['_SERVERINFORESPONSE']._serialized_start=395
-  _globals['_SERVERINFORESPONSE']._serialized_end=508
-  _globals['_COMMONSERVICE']._serialized_start=511
-  _globals['_COMMONSERVICE']._serialized_end=737
+  _globals['_PAGEINFO']._serialized_start=77
+  _globals['_PAGEINFO']._serialized_end=158
+  _globals['_SERVERMONITORREQUEST']._serialized_start=160
+  _globals['_SERVERMONITORREQUEST']._serialized_end=182
+  _globals['_SERVERINFOREQUEST']._serialized_start=184
+  _globals['_SERVERINFOREQUEST']._serialized_end=203
+  _globals['_SERVERMONITORRESPONSE']._serialized_start=206
+  _globals['_SERVERMONITORRESPONSE']._serialized_end=426
+  _globals['_SERVERINFORESPONSE']._serialized_start=429
+  _globals['_SERVERINFORESPONSE']._serialized_end=570
+  _globals['_COMMONSERVICE']._serialized_start=573
+  _globals['_COMMONSERVICE']._serialized_end=799
 # @@protoc_insertion_point(module_scope)

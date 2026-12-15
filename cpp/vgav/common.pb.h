@@ -31,6 +31,7 @@
 #include "google/protobuf/repeated_field.h"  // IWYU pragma: export
 #include "google/protobuf/extension_set.h"  // IWYU pragma: export
 #include "google/protobuf/unknown_field_set.h"
+#include "google/protobuf/timestamp.pb.h"
 // @@protoc_insertion_point(includes)
 
 // Must be included last.
@@ -475,234 +476,6 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED ServerMonitorRequest final : public
 };
 // -------------------------------------------------------------------
 
-class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED ServerInfoResponse final : public ::google::protobuf::Message
-/* @@protoc_insertion_point(class_definition:fusion.rpc.proto.vgav.ServerInfoResponse) */ {
-  using Super_ = ::google::protobuf::Message;
-
- public:
-  ServerInfoResponse() : ServerInfoResponse(nullptr) {}
-  ~ServerInfoResponse() PROTOBUF_FINAL;
-
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-  void operator delete(ServerInfoResponse* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
-    SharedDtor(*msg);
-    ::google::protobuf::internal::SizedDelete(msg, sizeof(ServerInfoResponse));
-  }
-#endif
-
-  template <typename = void>
-  explicit constexpr ServerInfoResponse(::google::protobuf::internal::ConstantInitialized,
-                           const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
-                               class_data);
-
-  ServerInfoResponse(const ServerInfoResponse& from) : ServerInfoResponse(nullptr, from) {}
-  ServerInfoResponse(ServerInfoResponse&& from) noexcept : ServerInfoResponse(nullptr, ::std::move(from)) {}
-  ServerInfoResponse& operator=(const ServerInfoResponse& from) {
-    CopyFrom(from);
-    return *this;
-  }
-  ServerInfoResponse& operator=(ServerInfoResponse&& from) noexcept {
-    if (this == &from) return *this;
-    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
-      InternalSwap(&from);
-    } else {
-      CopyFrom(from);
-    }
-    return *this;
-  }
-
-  [[nodiscard]] const ::google::protobuf::UnknownFieldSet& unknown_fields() const
-      ABSL_ATTRIBUTE_LIFETIME_BOUND {
-    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
-  }
-  [[nodiscard]] ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
-      ABSL_ATTRIBUTE_LIFETIME_BOUND {
-    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
-  }
-
-  [[nodiscard]] static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
-    return GetDescriptor();
-  }
-  [[nodiscard]] static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL
-  GetDescriptor() {
-    return default_instance().GetMetadata().descriptor;
-  }
-  [[nodiscard]] static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
-    return default_instance().GetMetadata().reflection;
-  }
-  [[nodiscard]] static const ServerInfoResponse& default_instance() {
-    return *::google::protobuf::internal::MessageGlobalsBase::ToDefaultInstance<ServerInfoResponse>(&ServerInfoResponse_globals_);
-  }
-  static constexpr int kIndexInFileMessages = 4;
-  friend void swap(ServerInfoResponse& a, ServerInfoResponse& b) { a.Swap(&b); }
-  void Swap(ServerInfoResponse* PROTOBUF_NONNULL other) {
-    if (other == this) return;
-    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
-      InternalSwap(other);
-    } else {
-      ::google::protobuf::internal::GenericSwap(this, other);
-    }
-  }
-  void UnsafeArenaSwap(ServerInfoResponse* PROTOBUF_NONNULL other) {
-    if (other == this) return;
-    ABSL_DCHECK(GetArena() == other->GetArena());
-    InternalSwap(other);
-  }
-
-  // implements Message ----------------------------------------------
-
-  [[nodiscard]] ServerInfoResponse* PROTOBUF_NONNULL
-  New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
-    return Super_::DefaultConstruct<ServerInfoResponse>(arena);
-  }
-  using Super_::CopyFrom;
-  void CopyFrom(const ServerInfoResponse& from);
-  using Super_::MergeFrom;
-  void MergeFrom(const ServerInfoResponse& from) { ServerInfoResponse::MergeImpl(*this, from); }
-
-  private:
-  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
-                        const ::google::protobuf::MessageLite& from_msg);
-
-  public:
-  [[nodiscard]] bool IsInitialized() const {
-    return true;
-  }
-  private:
-  static void Clear(::google::protobuf::MessageLite& msg);
-  [[nodiscard]] static::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
-  [[nodiscard]] static ::uint8_t* PROTOBUF_NULLABLE _InternalSerialize(
-      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NULLABLE target,
-      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
-
-  public:
-  #if defined(PROTOBUF_CUSTOM_VTABLE)
-  ABSL_ATTRIBUTE_REINITIALIZES PROTOBUF_ALWAYS_INLINE void Clear() {
-    Clear(*this);
-  }
-  PROTOBUF_ALWAYS_INLINE [[nodiscard]] ::size_t ByteSizeLong() const {
-    return ByteSizeLong(*this);
-  }
-  PROTOBUF_ALWAYS_INLINE [[nodiscard]] ::uint8_t* PROTOBUF_NULLABLE
-  _InternalSerialize(::uint8_t* PROTOBUF_NULLABLE target,
-                     ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL
-                         stream) const {
-    return _InternalSerialize(*this, target, stream);
-  }
-  #else   // PROTOBUF_CUSTOM_VTABLE
-  ABSL_ATTRIBUTE_REINITIALIZES void Clear() final;
-  [[nodiscard]] ::size_t ByteSizeLong() const final;
-  [[nodiscard]] ::uint8_t* PROTOBUF_NULLABLE _InternalSerialize(
-      ::uint8_t* PROTOBUF_NULLABLE target,
-      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
-  #endif  // PROTOBUF_CUSTOM_VTABLE
-  [[nodiscard]] int GetCachedSize() const {
-    return _impl_._cached_size_.Get();
-  }
-
-  private:
-  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-  static void SharedDtor(MessageLite& self);
-  void InternalSwap(ServerInfoResponse* PROTOBUF_NONNULL other);
-
- private:
-  static ::absl::string_view FullMessageName() { return "fusion.rpc.proto.vgav.ServerInfoResponse"; }
-
-  explicit ServerInfoResponse(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-  ServerInfoResponse(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const ServerInfoResponse& from);
-  ServerInfoResponse(
-      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, ServerInfoResponse&& from) noexcept
-      : ServerInfoResponse(arena) {
-    *this = ::std::move(from);
-  }
-  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
-
- public:
-
-  [[nodiscard]] ::google::protobuf::Metadata GetMetadata() const;
-  // nested types ----------------------------------------------------
-
-  // accessors -------------------------------------------------------
-  enum : int {
-    kNodeFieldNumber = 1,
-    kLastRebootTimeFieldNumber = 2,
-    kDiskUsageFieldNumber = 3,
-  };
-  // string node = 1 [json_name = "node"];
-  void clear_node() ;
-  [[nodiscard]] const ::std::string& node() const;
-  template <typename Arg_ = const ::std::string&, typename... Args_>
-  void set_node(Arg_&& arg, Args_... args);
-  ::std::string* PROTOBUF_NONNULL mutable_node();
-  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_node();
-  void set_allocated_node(::std::string* PROTOBUF_NULLABLE value);
-  // string last_reboot_time = 2 [json_name = "lastRebootTime"];
-  void clear_last_reboot_time() ;
-  [[nodiscard]] const ::std::string& last_reboot_time() const;
-  template <typename Arg_ = const ::std::string&, typename... Args_>
-  void set_last_reboot_time(Arg_&& arg, Args_... args);
-  ::std::string* PROTOBUF_NONNULL mutable_last_reboot_time();
-  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_last_reboot_time();
-  void set_allocated_last_reboot_time(::std::string* PROTOBUF_NULLABLE value);
-  // string disk_usage = 3 [json_name = "diskUsage"];
-  void clear_disk_usage() ;
-  [[nodiscard]] const ::std::string& disk_usage() const;
-  template <typename Arg_ = const ::std::string&, typename... Args_>
-  void set_disk_usage(Arg_&& arg, Args_... args);
-  ::std::string* PROTOBUF_NONNULL mutable_disk_usage();
-  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_disk_usage();
-  void set_allocated_disk_usage(::std::string* PROTOBUF_NULLABLE value);
-  // @@protoc_insertion_point(class_scope:fusion.rpc.proto.vgav.ServerInfoResponse)
- private:
-  class _Internal;
-  using ParseTableT_ =
-      ::google::protobuf::internal::TcParseTable<2, 3,
-                          0, 79,
-                          2>;
-
-  friend class ::google::protobuf::MessageLite;
-  friend class ::google::protobuf::Arena;
-  friend ::google::protobuf::internal::PrivateAccess;
-  template <typename T>
-  friend class ::google::protobuf::Arena::InternalHelper;
-  using InternalArenaConstructable_ = void;
-  using DestructorSkippable_ = void;
-
-  // string node = 1 [json_name = "node"];
-  const ::std::string& _internal_node() const;
-  PROTOBUF_ALWAYS_INLINE void _internal_set_node(const ::std::string& value);
-  ::std::string* PROTOBUF_NONNULL _internal_mutable_node();
-  // string last_reboot_time = 2 [json_name = "lastRebootTime"];
-  const ::std::string& _internal_last_reboot_time() const;
-  PROTOBUF_ALWAYS_INLINE void _internal_set_last_reboot_time(const ::std::string& value);
-  ::std::string* PROTOBUF_NONNULL _internal_mutable_last_reboot_time();
-  // string disk_usage = 3 [json_name = "diskUsage"];
-  const ::std::string& _internal_disk_usage() const;
-  PROTOBUF_ALWAYS_INLINE void _internal_set_disk_usage(const ::std::string& value);
-  ::std::string* PROTOBUF_NONNULL _internal_mutable_disk_usage();
-
-  struct Impl_ {
-    inline explicit constexpr Impl_(::google::protobuf::internal::InternalVisibility visibility,
-                                    ::google::protobuf::internal::ConstantInitialized) noexcept;
-    inline explicit Impl_(
-        ::google::protobuf::internal::InternalVisibility visibility,
-        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-    inline explicit Impl_(
-        ::google::protobuf::internal::InternalVisibility visibility,
-        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
-        const ServerInfoResponse& from_msg);
-    ::google::protobuf::internal::HasBits<1> _has_bits_;
-    ::google::protobuf::internal::CachedSize _cached_size_;
-    ::google::protobuf::internal::ArenaStringPtr node_;
-    ::google::protobuf::internal::ArenaStringPtr last_reboot_time_;
-    ::google::protobuf::internal::ArenaStringPtr disk_usage_;
-    PROTOBUF_TSAN_DECLARE_MEMBER
-  };
-  union { Impl_ _impl_; };
-  friend struct ::TableStruct_vgav_2fcommon_2eproto;
-};
-// -------------------------------------------------------------------
-
 class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED ServerInfoRequest final : public ::google::protobuf::internal::ZeroFieldsBase
 /* @@protoc_insertion_point(class_definition:fusion.rpc.proto.vgav.ServerInfoRequest) */ {
   using Super_ = ::google::protobuf::internal::ZeroFieldsBase;
@@ -1037,6 +810,234 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED PageInfo final : public ::google::p
     ::int32_t page_;
     ::int32_t page_size_;
     ::int32_t total_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_vgav_2fcommon_2eproto;
+};
+// -------------------------------------------------------------------
+
+class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED ServerInfoResponse final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:fusion.rpc.proto.vgav.ServerInfoResponse) */ {
+  using Super_ = ::google::protobuf::Message;
+
+ public:
+  ServerInfoResponse() : ServerInfoResponse(nullptr) {}
+  ~ServerInfoResponse() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(ServerInfoResponse* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(ServerInfoResponse));
+  }
+#endif
+
+  template <typename = void>
+  explicit constexpr ServerInfoResponse(::google::protobuf::internal::ConstantInitialized,
+                           const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+                               class_data);
+
+  ServerInfoResponse(const ServerInfoResponse& from) : ServerInfoResponse(nullptr, from) {}
+  ServerInfoResponse(ServerInfoResponse&& from) noexcept : ServerInfoResponse(nullptr, ::std::move(from)) {}
+  ServerInfoResponse& operator=(const ServerInfoResponse& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  ServerInfoResponse& operator=(ServerInfoResponse&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  [[nodiscard]] const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  [[nodiscard]] ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  [[nodiscard]] static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  [[nodiscard]] static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL
+  GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  [[nodiscard]] static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  [[nodiscard]] static const ServerInfoResponse& default_instance() {
+    return *::google::protobuf::internal::MessageGlobalsBase::ToDefaultInstance<ServerInfoResponse>(&ServerInfoResponse_globals_);
+  }
+  static constexpr int kIndexInFileMessages = 4;
+  friend void swap(ServerInfoResponse& a, ServerInfoResponse& b) { a.Swap(&b); }
+  void Swap(ServerInfoResponse* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(ServerInfoResponse* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  [[nodiscard]] ServerInfoResponse* PROTOBUF_NONNULL
+  New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return Super_::DefaultConstruct<ServerInfoResponse>(arena);
+  }
+  using Super_::CopyFrom;
+  void CopyFrom(const ServerInfoResponse& from);
+  using Super_::MergeFrom;
+  void MergeFrom(const ServerInfoResponse& from) { ServerInfoResponse::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  [[nodiscard]] bool IsInitialized() const {
+    return true;
+  }
+  private:
+  static void Clear(::google::protobuf::MessageLite& msg);
+  [[nodiscard]] static::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  [[nodiscard]] static ::uint8_t* PROTOBUF_NULLABLE _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NULLABLE target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  ABSL_ATTRIBUTE_REINITIALIZES PROTOBUF_ALWAYS_INLINE void Clear() {
+    Clear(*this);
+  }
+  PROTOBUF_ALWAYS_INLINE [[nodiscard]] ::size_t ByteSizeLong() const {
+    return ByteSizeLong(*this);
+  }
+  PROTOBUF_ALWAYS_INLINE [[nodiscard]] ::uint8_t* PROTOBUF_NULLABLE
+  _InternalSerialize(::uint8_t* PROTOBUF_NULLABLE target,
+                     ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL
+                         stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() final;
+  [[nodiscard]] ::size_t ByteSizeLong() const final;
+  [[nodiscard]] ::uint8_t* PROTOBUF_NULLABLE _InternalSerialize(
+      ::uint8_t* PROTOBUF_NULLABLE target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  [[nodiscard]] int GetCachedSize() const {
+    return _impl_._cached_size_.Get();
+  }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(ServerInfoResponse* PROTOBUF_NONNULL other);
+
+ private:
+  static ::absl::string_view FullMessageName() { return "fusion.rpc.proto.vgav.ServerInfoResponse"; }
+
+  explicit ServerInfoResponse(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  ServerInfoResponse(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const ServerInfoResponse& from);
+  ServerInfoResponse(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, ServerInfoResponse&& from) noexcept
+      : ServerInfoResponse(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+
+ public:
+
+  [[nodiscard]] ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kNodeFieldNumber = 1,
+    kDiskUsageFieldNumber = 3,
+    kLastRebootTimeFieldNumber = 2,
+  };
+  // string node = 1 [json_name = "node"];
+  void clear_node() ;
+  [[nodiscard]] const ::std::string& node() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_node(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_node();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_node();
+  void set_allocated_node(::std::string* PROTOBUF_NULLABLE value);
+  // string disk_usage = 3 [json_name = "diskUsage"];
+  void clear_disk_usage() ;
+  [[nodiscard]] const ::std::string& disk_usage() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_disk_usage(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_disk_usage();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_disk_usage();
+  void set_allocated_disk_usage(::std::string* PROTOBUF_NULLABLE value);
+  // .google.protobuf.Timestamp last_reboot_time = 2 [json_name = "lastRebootTime"];
+  [[nodiscard]] bool has_last_reboot_time() const;
+  void clear_last_reboot_time() ;
+  [[nodiscard]] const ::google::protobuf::Timestamp& last_reboot_time() const;
+  [[nodiscard]] ::google::protobuf::Timestamp* PROTOBUF_NULLABLE release_last_reboot_time();
+  ::google::protobuf::Timestamp* PROTOBUF_NONNULL mutable_last_reboot_time();
+  void set_allocated_last_reboot_time(::google::protobuf::Timestamp* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_last_reboot_time(::google::protobuf::Timestamp* PROTOBUF_NULLABLE value);
+  ::google::protobuf::Timestamp* PROTOBUF_NULLABLE unsafe_arena_release_last_reboot_time();
+  // @@protoc_insertion_point(class_scope:fusion.rpc.proto.vgav.ServerInfoResponse)
+ private:
+  class _Internal;
+  using ParseTableT_ =
+      ::google::protobuf::internal::TcParseTable<2, 3,
+                          1, 63,
+                          2>;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  friend ::google::protobuf::internal::PrivateAccess;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+
+  // string node = 1 [json_name = "node"];
+  const ::std::string& _internal_node() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_node(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_node();
+  // string disk_usage = 3 [json_name = "diskUsage"];
+  const ::std::string& _internal_disk_usage() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_disk_usage(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_disk_usage();
+  // .google.protobuf.Timestamp last_reboot_time = 2 [json_name = "lastRebootTime"];
+  const ::google::protobuf::Timestamp& _internal_last_reboot_time() const;
+  ::google::protobuf::Timestamp* PROTOBUF_NONNULL _internal_mutable_last_reboot_time();
+
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::InternalVisibility visibility,
+                                    ::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const ServerInfoResponse& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::google::protobuf::internal::ArenaStringPtr node_;
+    ::google::protobuf::internal::ArenaStringPtr disk_usage_;
+    ::google::protobuf::Timestamp* PROTOBUF_NULLABLE last_reboot_time_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
   union { Impl_ _impl_; };
@@ -1499,75 +1500,11 @@ inline void ServerInfoResponse::set_allocated_node(::std::string* PROTOBUF_NULLA
   // @@protoc_insertion_point(field_set_allocated:fusion.rpc.proto.vgav.ServerInfoResponse.node)
 }
 
-// string last_reboot_time = 2 [json_name = "lastRebootTime"];
-inline void ServerInfoResponse::clear_last_reboot_time() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.last_reboot_time_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
-}
-inline const ::std::string& ServerInfoResponse::last_reboot_time() const
-    ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  // @@protoc_insertion_point(field_get:fusion.rpc.proto.vgav.ServerInfoResponse.last_reboot_time)
-  return _internal_last_reboot_time();
-}
-template <typename Arg_, typename... Args_>
-PROTOBUF_ALWAYS_INLINE void ServerInfoResponse::set_last_reboot_time(Arg_&& arg, Args_... args) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
-  _impl_.last_reboot_time_.Set(static_cast<Arg_&&>(arg), args..., *this);
-  // @@protoc_insertion_point(field_set:fusion.rpc.proto.vgav.ServerInfoResponse.last_reboot_time)
-}
-inline ::std::string* PROTOBUF_NONNULL ServerInfoResponse::mutable_last_reboot_time()
-    ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
-  ::std::string* _s = _internal_mutable_last_reboot_time();
-  // @@protoc_insertion_point(field_mutable:fusion.rpc.proto.vgav.ServerInfoResponse.last_reboot_time)
-  return _s;
-}
-inline const ::std::string& ServerInfoResponse::_internal_last_reboot_time() const {
-  ::google::protobuf::internal::TSanRead(&_impl_);
-  return _impl_.last_reboot_time_.Get();
-}
-inline void ServerInfoResponse::_internal_set_last_reboot_time(const ::std::string& value) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.last_reboot_time_.Set(value, *this);
-}
-inline ::std::string* PROTOBUF_NONNULL ServerInfoResponse::_internal_mutable_last_reboot_time() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  return _impl_.last_reboot_time_.Mutable( *this);
-}
-inline ::std::string* PROTOBUF_NULLABLE ServerInfoResponse::release_last_reboot_time() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  // @@protoc_insertion_point(field_release:fusion.rpc.proto.vgav.ServerInfoResponse.last_reboot_time)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000002U)) {
-    return nullptr;
-  }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
-  auto* released = _impl_.last_reboot_time_.Release();
-  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
-    _impl_.last_reboot_time_.Set("", *this);
-  }
-  return released;
-}
-inline void ServerInfoResponse::set_allocated_last_reboot_time(::std::string* PROTOBUF_NULLABLE value) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
-  } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
-  }
-  _impl_.last_reboot_time_.SetAllocated(value, GetArena());
-  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.last_reboot_time_.IsDefault()) {
-    _impl_.last_reboot_time_.Set("", *this);
-  }
-  // @@protoc_insertion_point(field_set_allocated:fusion.rpc.proto.vgav.ServerInfoResponse.last_reboot_time)
-}
-
 // string disk_usage = 3 [json_name = "diskUsage"];
 inline void ServerInfoResponse::clear_disk_usage() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.disk_usage_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
 }
 inline const ::std::string& ServerInfoResponse::disk_usage() const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -1577,13 +1514,13 @@ inline const ::std::string& ServerInfoResponse::disk_usage() const
 template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void ServerInfoResponse::set_disk_usage(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
   _impl_.disk_usage_.Set(static_cast<Arg_&&>(arg), args..., *this);
   // @@protoc_insertion_point(field_set:fusion.rpc.proto.vgav.ServerInfoResponse.disk_usage)
 }
 inline ::std::string* PROTOBUF_NONNULL ServerInfoResponse::mutable_disk_usage()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
   ::std::string* _s = _internal_mutable_disk_usage();
   // @@protoc_insertion_point(field_mutable:fusion.rpc.proto.vgav.ServerInfoResponse.disk_usage)
   return _s;
@@ -1603,10 +1540,10 @@ inline ::std::string* PROTOBUF_NONNULL ServerInfoResponse::_internal_mutable_dis
 inline ::std::string* PROTOBUF_NULLABLE ServerInfoResponse::release_disk_usage() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:fusion.rpc.proto.vgav.ServerInfoResponse.disk_usage)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000004U)) {
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000002U)) {
     return nullptr;
   }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
   auto* released = _impl_.disk_usage_.Release();
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
     _impl_.disk_usage_.Set("", *this);
@@ -1616,15 +1553,108 @@ inline ::std::string* PROTOBUF_NULLABLE ServerInfoResponse::release_disk_usage()
 inline void ServerInfoResponse::set_allocated_disk_usage(::std::string* PROTOBUF_NULLABLE value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
   }
   _impl_.disk_usage_.SetAllocated(value, GetArena());
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.disk_usage_.IsDefault()) {
     _impl_.disk_usage_.Set("", *this);
   }
   // @@protoc_insertion_point(field_set_allocated:fusion.rpc.proto.vgav.ServerInfoResponse.disk_usage)
+}
+
+// .google.protobuf.Timestamp last_reboot_time = 2 [json_name = "lastRebootTime"];
+inline bool ServerInfoResponse::has_last_reboot_time() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000004U);
+  PROTOBUF_ASSUME(!value || _impl_.last_reboot_time_ != nullptr);
+  return value;
+}
+inline const ::google::protobuf::Timestamp& ServerInfoResponse::_internal_last_reboot_time() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::google::protobuf::Timestamp* p = _impl_.last_reboot_time_;
+  return p != nullptr ? *p : *::google::protobuf::internal::MessageGlobalsBase::ToDefaultInstance<::google::protobuf::Timestamp>(&::google::protobuf::Timestamp_globals_);
+}
+inline const ::google::protobuf::Timestamp& ServerInfoResponse::last_reboot_time() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:fusion.rpc.proto.vgav.ServerInfoResponse.last_reboot_time)
+  return _internal_last_reboot_time();
+}
+inline void ServerInfoResponse::unsafe_arena_set_allocated_last_reboot_time(
+    ::google::protobuf::Timestamp* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (!::google::protobuf::internal::HasArena(*this)) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.last_reboot_time_);
+  }
+  _impl_.last_reboot_time_ = reinterpret_cast<::google::protobuf::Timestamp*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:fusion.rpc.proto.vgav.ServerInfoResponse.last_reboot_time)
+}
+inline ::google::protobuf::Timestamp* PROTOBUF_NULLABLE ServerInfoResponse::release_last_reboot_time() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ::google::protobuf::Timestamp* released = _impl_.last_reboot_time_;
+  _impl_.last_reboot_time_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (!::google::protobuf::internal::HasArena(*this)) {
+      delete old;
+    }
+  } else {
+    if (::google::protobuf::internal::HasArena(*this)) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::google::protobuf::Timestamp* PROTOBUF_NULLABLE ServerInfoResponse::unsafe_arena_release_last_reboot_time() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:fusion.rpc.proto.vgav.ServerInfoResponse.last_reboot_time)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ::google::protobuf::Timestamp* temp = _impl_.last_reboot_time_;
+  _impl_.last_reboot_time_ = nullptr;
+  return temp;
+}
+inline ::google::protobuf::Timestamp* PROTOBUF_NONNULL ServerInfoResponse::_internal_mutable_last_reboot_time() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.last_reboot_time_ == nullptr) {
+    auto* p = Super_::DefaultConstruct<::google::protobuf::Timestamp>(GetArena());
+    _impl_.last_reboot_time_ = reinterpret_cast<::google::protobuf::Timestamp*>(p);
+  }
+  return _impl_.last_reboot_time_;
+}
+inline ::google::protobuf::Timestamp* PROTOBUF_NONNULL ServerInfoResponse::mutable_last_reboot_time()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ::google::protobuf::Timestamp* _msg = _internal_mutable_last_reboot_time();
+  // @@protoc_insertion_point(field_mutable:fusion.rpc.proto.vgav.ServerInfoResponse.last_reboot_time)
+  return _msg;
+}
+inline void ServerInfoResponse::set_allocated_last_reboot_time(::google::protobuf::Timestamp* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.last_reboot_time_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = reinterpret_cast<::google::protobuf::Message*>(value)->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  }
+
+  _impl_.last_reboot_time_ = reinterpret_cast<::google::protobuf::Timestamp*>(value);
+  // @@protoc_insertion_point(field_set_allocated:fusion.rpc.proto.vgav.ServerInfoResponse.last_reboot_time)
 }
 
 #ifdef __GNUC__

@@ -301,138 +301,6 @@ static_assert(PROTOBUF_FIELD_OFFSET(ServerMonitorRequestGlobalsTypeInternal, _de
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
     PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const ServerMonitorRequestGlobalsTypeInternal ServerMonitorRequest_globals_
         PROTOBUF_MESSAGE_GLOBALS_SECTION(.data.rel.ro);
-class ServerInfoResponse::_Internal {
- public:
-  using HasBits = decltype(::std::declval<ServerInfoResponse>()._impl_._has_bits_);
-  static constexpr ::int32_t kHasBitsOffset =
-      8 * PROTOBUF_FIELD_OFFSET(ServerInfoResponse, _impl_._has_bits_);
-
-  static constexpr ServerInfoResponse::ParseTableT_ GenerateParseTable(
-      const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL class_data);
-  static constexpr auto GenerateClassData();
-
-  static void* PROTOBUF_NONNULL PlacementNew(const void* PROTOBUF_NONNULL,
-                                      void* PROTOBUF_NONNULL mem,
-                                      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-  static constexpr auto NewImpl();
-};
-
-constexpr ServerInfoResponse::ParseTableT_ ServerInfoResponse::_Internal::GenerateParseTable(const ::_pbi::ClassData* class_data) {
-  return ParseTableT_{
-    {
-      PROTOBUF_FIELD_OFFSET(ServerInfoResponse, _impl_._has_bits_),
-      0, // no _extensions_
-      3, 24,  // max_field_number, fast_idx_mask
-      offsetof(ParseTableT_, field_lookup_table),
-      4294967288,  // skipmap
-      offsetof(ParseTableT_, field_entries),
-      3,  // num_field_entries
-      0,  // num_aux_entries
-      offsetof(ParseTableT_, field_names),  // no aux_entries
-      class_data,
-      nullptr,  // post_loop_handler
-      ::_pbi::TcParser::MpUnknownFields,  // fallback
-    }, {{
-      {::_pbi::TcParser::MiniParse, {}},
-      // string node = 1 [json_name = "node"];
-      {::_pbi::TcParser::FastUS1,
-       {10, 0, 0,
-        PROTOBUF_FIELD_OFFSET(ServerInfoResponse, _impl_.node_)}},
-      // string last_reboot_time = 2 [json_name = "lastRebootTime"];
-      {::_pbi::TcParser::FastUS1,
-       {18, 1, 0,
-        PROTOBUF_FIELD_OFFSET(ServerInfoResponse, _impl_.last_reboot_time_)}},
-      // string disk_usage = 3 [json_name = "diskUsage"];
-      {::_pbi::TcParser::FastUS1,
-       {26, 2, 0,
-        PROTOBUF_FIELD_OFFSET(ServerInfoResponse, _impl_.disk_usage_)}},
-    }}, {{
-      65535, 65535
-    }}, {{
-      // string node = 1 [json_name = "node"];
-      {PROTOBUF_FIELD_OFFSET(ServerInfoResponse, _impl_.node_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-      // string last_reboot_time = 2 [json_name = "lastRebootTime"];
-      {PROTOBUF_FIELD_OFFSET(ServerInfoResponse, _impl_.last_reboot_time_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-      // string disk_usage = 3 [json_name = "diskUsage"];
-      {PROTOBUF_FIELD_OFFSET(ServerInfoResponse, _impl_.disk_usage_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-    }},
-    // no aux_entries
-    {{
-      "\50\4\20\12\0\0\0\0"
-      "fusion.rpc.proto.vgav.ServerInfoResponse"
-      "node"
-      "last_reboot_time"
-      "disk_usage"
-    }},
-  };
-}
-
-
-inline constexpr ServerInfoResponse::Impl_::Impl_(
-    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
-    ::_pbi::ConstantInitialized) noexcept
-      : node_(
-            &::google::protobuf::internal::fixed_address_empty_string,
-            ::_pbi::ConstantInitialized()),
-        last_reboot_time_(
-            &::google::protobuf::internal::fixed_address_empty_string,
-            ::_pbi::ConstantInitialized()),
-        disk_usage_(
-            &::google::protobuf::internal::fixed_address_empty_string,
-            ::_pbi::ConstantInitialized()) {}
-
-template <typename>
-constexpr ServerInfoResponse::ServerInfoResponse(::_pbi::ConstantInitialized,
-                       const ::_pbi::ClassData* PROTOBUF_NONNULL class_data)
-    : Super_(
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-          class_data
-#endif  // PROTOBUF_CUSTOM_VTABLE
-          ),
-      _impl_(internal_visibility(), ::_pbi::ConstantInitialized()) {
-}
-inline void* PROTOBUF_NONNULL ServerInfoResponse::_Internal::PlacementNew(
-    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
-    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
-  return ::new (mem) ServerInfoResponse(arena);
-}
-constexpr auto ServerInfoResponse::_Internal::NewImpl() {
-  return ::google::protobuf::internal::MessageCreator::CopyInit(sizeof(ServerInfoResponse), alignof(ServerInfoResponse));
-}
-constexpr auto ServerInfoResponse::_Internal::GenerateClassData() {
-  return ::google::protobuf::internal::ClassData{
-      nullptr,  // IsInitialized
-      &ServerInfoResponse::MergeImpl,
-      Super_::GetNewImpl<ServerInfoResponse>(),
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-      &ServerInfoResponse::SharedDtor,
-      &Clear, &ByteSizeLong, &_InternalSerialize,
-#endif  // PROTOBUF_CUSTOM_VTABLE
-      PROTOBUF_FIELD_OFFSET(ServerInfoResponse, _impl_._cached_size_),
-      &file_reflection_data[4],
-  };
-}
-struct ServerInfoResponseGlobalsTypeInternal : ::_pbi::MessageGlobalsBase {
-  constexpr ServerInfoResponseGlobalsTypeInternal()
-      : MessageGlobalsBase(
-            ::_pbi::PrivateAccess::GenerateClassData<ServerInfoResponse>()),
-        _default(::_pbi::ConstantInitialized{}, GetClassData()),
-         _table(
-            ::_pbi::PrivateAccess::GenerateParseTable<ServerInfoResponse>(
-                GetClassData())) {}
-  ~ServerInfoResponseGlobalsTypeInternal() {}
-  union {
-    alignas(::_pbi::kMaxMessageAlignment) ServerInfoResponse _default;
-  };
-  decltype(::_pbi::PrivateAccess::GenerateParseTable<ServerInfoResponse>(
-      ::std::declval<const ::_pbi::ClassData*>())) _table;
-};
-static_assert(PROTOBUF_FIELD_OFFSET(ServerInfoResponseGlobalsTypeInternal, _default) ==
-              ::_pbi::MessageGlobalsBase::OffsetToDefault());
-
-PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
-    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const ServerInfoResponseGlobalsTypeInternal ServerInfoResponse_globals_
-        PROTOBUF_MESSAGE_GLOBALS_SECTION(.data.rel.ro);
 class ServerInfoRequest::_Internal {
  public:
 
@@ -644,6 +512,137 @@ static_assert(PROTOBUF_FIELD_OFFSET(PageInfoGlobalsTypeInternal, _default) ==
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
     PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const PageInfoGlobalsTypeInternal PageInfo_globals_
         PROTOBUF_MESSAGE_GLOBALS_SECTION(.data.rel.ro);
+class ServerInfoResponse::_Internal {
+ public:
+  using HasBits = decltype(::std::declval<ServerInfoResponse>()._impl_._has_bits_);
+  static constexpr ::int32_t kHasBitsOffset =
+      8 * PROTOBUF_FIELD_OFFSET(ServerInfoResponse, _impl_._has_bits_);
+
+  static constexpr ServerInfoResponse::ParseTableT_ GenerateParseTable(
+      const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL class_data);
+  static constexpr auto GenerateClassData();
+
+  static void* PROTOBUF_NONNULL PlacementNew(const void* PROTOBUF_NONNULL,
+                                      void* PROTOBUF_NONNULL mem,
+                                      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto NewImpl();
+};
+
+constexpr ServerInfoResponse::ParseTableT_ ServerInfoResponse::_Internal::GenerateParseTable(const ::_pbi::ClassData* class_data) {
+  return ParseTableT_{
+    {
+      PROTOBUF_FIELD_OFFSET(ServerInfoResponse, _impl_._has_bits_),
+      0, // no _extensions_
+      3, 24,  // max_field_number, fast_idx_mask
+      offsetof(ParseTableT_, field_lookup_table),
+      4294967288,  // skipmap
+      offsetof(ParseTableT_, field_entries),
+      3,  // num_field_entries
+      1,  // num_aux_entries
+      offsetof(ParseTableT_, aux_entries),
+      class_data,
+      nullptr,  // post_loop_handler
+      ::_pbi::TcParser::MpUnknownFields,  // fallback
+    }, {{
+      {::_pbi::TcParser::MiniParse, {}},
+      // string node = 1 [json_name = "node"];
+      {::_pbi::TcParser::FastUS1,
+       {10, 0, 0,
+        PROTOBUF_FIELD_OFFSET(ServerInfoResponse, _impl_.node_)}},
+      // .google.protobuf.Timestamp last_reboot_time = 2 [json_name = "lastRebootTime"];
+      {::_pbi::TcParser::FastMcS1,
+       {18, 2, 0,
+        PROTOBUF_FIELD_OFFSET(ServerInfoResponse, _impl_.last_reboot_time_)}},
+      // string disk_usage = 3 [json_name = "diskUsage"];
+      {::_pbi::TcParser::FastUS1,
+       {26, 1, 0,
+        PROTOBUF_FIELD_OFFSET(ServerInfoResponse, _impl_.disk_usage_)}},
+    }}, {{
+      65535, 65535
+    }}, {{
+      // string node = 1 [json_name = "node"];
+      {PROTOBUF_FIELD_OFFSET(ServerInfoResponse, _impl_.node_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      // .google.protobuf.Timestamp last_reboot_time = 2 [json_name = "lastRebootTime"];
+      {PROTOBUF_FIELD_OFFSET(ServerInfoResponse, _impl_.last_reboot_time_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvClassData)},
+      // string disk_usage = 3 [json_name = "diskUsage"];
+      {PROTOBUF_FIELD_OFFSET(ServerInfoResponse, _impl_.disk_usage_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+    }},
+    {{
+        {::_pbi::FieldAuxClassData(), &::google::protobuf::Timestamp_globals_},
+    }},
+    {{
+      "\50\4\0\12\0\0\0\0"
+      "fusion.rpc.proto.vgav.ServerInfoResponse"
+      "node"
+      "disk_usage"
+    }},
+  };
+}
+
+
+inline constexpr ServerInfoResponse::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    ::_pbi::ConstantInitialized) noexcept
+      : node_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        disk_usage_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        last_reboot_time_{nullptr} {}
+
+template <typename>
+constexpr ServerInfoResponse::ServerInfoResponse(::_pbi::ConstantInitialized,
+                       const ::_pbi::ClassData* PROTOBUF_NONNULL class_data)
+    : Super_(
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          class_data
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          ),
+      _impl_(internal_visibility(), ::_pbi::ConstantInitialized()) {
+}
+inline void* PROTOBUF_NONNULL ServerInfoResponse::_Internal::PlacementNew(
+    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
+  return ::new (mem) ServerInfoResponse(arena);
+}
+constexpr auto ServerInfoResponse::_Internal::NewImpl() {
+  return ::google::protobuf::internal::MessageCreator::CopyInit(sizeof(ServerInfoResponse), alignof(ServerInfoResponse));
+}
+constexpr auto ServerInfoResponse::_Internal::GenerateClassData() {
+  return ::google::protobuf::internal::ClassData{
+      nullptr,  // IsInitialized
+      &ServerInfoResponse::MergeImpl,
+      Super_::GetNewImpl<ServerInfoResponse>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+      &ServerInfoResponse::SharedDtor,
+      &Clear, &ByteSizeLong, &_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      PROTOBUF_FIELD_OFFSET(ServerInfoResponse, _impl_._cached_size_),
+      &file_reflection_data[4],
+  };
+}
+struct ServerInfoResponseGlobalsTypeInternal : ::_pbi::MessageGlobalsBase {
+  constexpr ServerInfoResponseGlobalsTypeInternal()
+      : MessageGlobalsBase(
+            ::_pbi::PrivateAccess::GenerateClassData<ServerInfoResponse>()),
+        _default(::_pbi::ConstantInitialized{}, GetClassData()),
+         _table(
+            ::_pbi::PrivateAccess::GenerateParseTable<ServerInfoResponse>(
+                GetClassData())) {}
+  ~ServerInfoResponseGlobalsTypeInternal() {}
+  union {
+    alignas(::_pbi::kMaxMessageAlignment) ServerInfoResponse _default;
+  };
+  decltype(::_pbi::PrivateAccess::GenerateParseTable<ServerInfoResponse>(
+      ::std::declval<const ::_pbi::ClassData*>())) _table;
+};
+static_assert(PROTOBUF_FIELD_OFFSET(ServerInfoResponseGlobalsTypeInternal, _default) ==
+              ::_pbi::MessageGlobalsBase::OffsetToDefault());
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const ServerInfoResponseGlobalsTypeInternal ServerInfoResponse_globals_
+        PROTOBUF_MESSAGE_GLOBALS_SECTION(.data.rel.ro);
 }  // namespace vgav
 }  // namespace proto
 }  // namespace rpc
@@ -687,8 +686,8 @@ const ::uint32_t
         PROTOBUF_FIELD_OFFSET(::fusion::rpc::proto::vgav::ServerInfoResponse, _impl_._has_bits_),
         6, // hasbit index offset
         PROTOBUF_FIELD_OFFSET(::fusion::rpc::proto::vgav::ServerInfoResponse, _impl_.node_),
-        PROTOBUF_FIELD_OFFSET(::fusion::rpc::proto::vgav::ServerInfoResponse, _impl_.last_reboot_time_),
         PROTOBUF_FIELD_OFFSET(::fusion::rpc::proto::vgav::ServerInfoResponse, _impl_.disk_usage_),
+        PROTOBUF_FIELD_OFFSET(::fusion::rpc::proto::vgav::ServerInfoResponse, _impl_.last_reboot_time_),
         0,
         1,
         2,
@@ -713,40 +712,46 @@ static const ::_pbi::MessageGlobalsBase* PROTOBUF_NONNULL const
 const char descriptor_table_protodef_vgav_2fcommon_2eproto[] ABSL_ATTRIBUTE_SECTION_VARIABLE(
     protodesc_cold) = {
     "\n\021vgav/common.proto\022\025fusion.rpc.proto.vg"
-    "av\"Q\n\010PageInfo\022\022\n\004page\030\001 \001(\005R\004page\022\033\n\tpa"
-    "ge_size\030\002 \001(\005R\010pageSize\022\024\n\005total\030\003 \001(\005R\005"
-    "total\"\026\n\024ServerMonitorRequest\"\023\n\021ServerI"
-    "nfoRequest\"\334\001\n\025ServerMonitorResponse\022\031\n\010"
-    "cpu_info\030\001 \001(\tR\007cpuInfo\022\037\n\013memory_info\030\002"
-    " \001(\tR\nmemoryInfo\022%\n\016bandwidth_info\030\003 \001(\t"
-    "R\rbandwidthInfo\022\020\n\003cpu\030\004 \001(\001R\003cpu\022\026\n\006mem"
-    "ory\030\005 \001(\001R\006memory\022\034\n\tbandwidth\030\006 \001(\001R\tba"
-    "ndwidth\022\030\n\007session\030\007 \001(\005R\007session\"q\n\022Ser"
-    "verInfoResponse\022\022\n\004node\030\001 \001(\tR\004node\022(\n\020l"
-    "ast_reboot_time\030\002 \001(\tR\016lastRebootTime\022\035\n"
-    "\ndisk_usage\030\003 \001(\tR\tdiskUsage2\342\001\n\rCommonS"
-    "ervice\022l\n\rServerMonitor\022+.fusion.rpc.pro"
-    "to.vgav.ServerMonitorRequest\032,.fusion.rp"
-    "c.proto.vgav.ServerMonitorResponse\"\000\022c\n\n"
-    "ServerInfo\022(.fusion.rpc.proto.vgav.Serve"
-    "rInfoRequest\032).fusion.rpc.proto.vgav.Ser"
-    "verInfoResponse\"\000B\322\001\n\031com.fusion.rpc.pro"
-    "to.vgavB\013CommonProtoP\001Z0github.com/elecn"
-    "ova/fusion-rpc-grpc/go/vgav;vgav\242\002\004FRPV\252"
-    "\002\025Fusion.Rpc.Proto.Vgav\312\002\025Fusion\\Rpc\\Pro"
-    "to\\Vgav\342\002!Fusion\\Rpc\\Proto\\Vgav\\GPBMetad"
-    "ata\352\002\030Fusion::Rpc::Proto::Vgavb\006proto3"
+    "av\032\037google/protobuf/timestamp.proto\"Q\n\010P"
+    "ageInfo\022\022\n\004page\030\001 \001(\005R\004page\022\033\n\tpage_size"
+    "\030\002 \001(\005R\010pageSize\022\024\n\005total\030\003 \001(\005R\005total\"\026"
+    "\n\024ServerMonitorRequest\"\023\n\021ServerInfoRequ"
+    "est\"\334\001\n\025ServerMonitorResponse\022\031\n\010cpu_inf"
+    "o\030\001 \001(\tR\007cpuInfo\022\037\n\013memory_info\030\002 \001(\tR\nm"
+    "emoryInfo\022%\n\016bandwidth_info\030\003 \001(\tR\rbandw"
+    "idthInfo\022\020\n\003cpu\030\004 \001(\001R\003cpu\022\026\n\006memory\030\005 \001"
+    "(\001R\006memory\022\034\n\tbandwidth\030\006 \001(\001R\tbandwidth"
+    "\022\030\n\007session\030\007 \001(\005R\007session\"\215\001\n\022ServerInf"
+    "oResponse\022\022\n\004node\030\001 \001(\tR\004node\022\035\n\ndisk_us"
+    "age\030\003 \001(\tR\tdiskUsage\022D\n\020last_reboot_time"
+    "\030\002 \001(\0132\032.google.protobuf.TimestampR\016last"
+    "RebootTime2\342\001\n\rCommonService\022l\n\rServerMo"
+    "nitor\022+.fusion.rpc.proto.vgav.ServerMoni"
+    "torRequest\032,.fusion.rpc.proto.vgav.Serve"
+    "rMonitorResponse\"\000\022c\n\nServerInfo\022(.fusio"
+    "n.rpc.proto.vgav.ServerInfoRequest\032).fus"
+    "ion.rpc.proto.vgav.ServerInfoResponse\"\000B"
+    "\322\001\n\031com.fusion.rpc.proto.vgavB\013CommonPro"
+    "toP\001Z0github.com/elecnova/fusion-rpc-grp"
+    "c/go/vgav;vgav\242\002\004FRPV\252\002\025Fusion.Rpc.Proto"
+    ".Vgav\312\002\025Fusion\\Rpc\\Proto\\Vgav\342\002!Fusion\\R"
+    "pc\\Proto\\Vgav\\GPBMetadata\352\002\030Fusion::Rpc:"
+    ":Proto::Vgavb\006proto3"
+};
+static const ::_pbi::DescriptorTable* PROTOBUF_NONNULL const
+    descriptor_table_vgav_2fcommon_2eproto_deps[1] = {
+        &::descriptor_table_google_2fprotobuf_2ftimestamp_2eproto,
 };
 static ::absl::once_flag descriptor_table_vgav_2fcommon_2eproto_once;
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_vgav_2fcommon_2eproto = {
     false,
     false,
-    958,
+    1020,
     descriptor_table_protodef_vgav_2fcommon_2eproto,
     "vgav/common.proto",
     &descriptor_table_vgav_2fcommon_2eproto_once,
-    nullptr,
-    0,
+    descriptor_table_vgav_2fcommon_2eproto_deps,
+    1,
     5,
     schemas,
     file_message_globals,
@@ -1452,6 +1457,11 @@ void ServerMonitorResponse::InternalSwap(ServerMonitorResponse* PROTOBUF_RESTRIC
 }
 // ===================================================================
 
+void ServerInfoResponse::clear_last_reboot_time() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.last_reboot_time_ != nullptr) _impl_.last_reboot_time_->Clear();
+  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+}
 ServerInfoResponse::ServerInfoResponse(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
 #if defined(PROTOBUF_CUSTOM_VTABLE)
     : Super_(arena, &ServerInfoResponse_globals_.class_data) {
@@ -1467,7 +1477,6 @@ PROTOBUF_NDEBUG_INLINE ServerInfoResponse::Impl_::Impl_(
     [[maybe_unused]] const ::fusion::rpc::proto::vgav::ServerInfoResponse& from_msg)
       : _has_bits_{from._has_bits_},
         node_(arena, from.node_),
-        last_reboot_time_(arena, from.last_reboot_time_),
         disk_usage_(arena, from.disk_usage_) {}
 
 ServerInfoResponse::ServerInfoResponse(
@@ -1483,6 +1492,10 @@ ServerInfoResponse::ServerInfoResponse(
   _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
       from._internal_metadata_);
   new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+  ::uint32_t cached_has_bits = _impl_._has_bits_[0];
+  _impl_.last_reboot_time_ = (CheckHasBit(cached_has_bits, 0x00000004U))
+                 ? Super_::CopyConstruct(arena, *from._impl_.last_reboot_time_)
+                 : nullptr;
 
   // @@protoc_insertion_point(copy_constructor:fusion.rpc.proto.vgav.ServerInfoResponse)
 }
@@ -1490,11 +1503,11 @@ PROTOBUF_NDEBUG_INLINE ServerInfoResponse::Impl_::Impl_(
     [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
     [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
       : node_(arena),
-        last_reboot_time_(arena),
         disk_usage_(arena) {}
 
 inline void ServerInfoResponse::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
   new (&_impl_) Impl_(internal_visibility(), arena);
+  _impl_.last_reboot_time_ = {};
 }
 ServerInfoResponse::~ServerInfoResponse() {
   // @@protoc_insertion_point(destructor:fusion.rpc.proto.vgav.ServerInfoResponse)
@@ -1509,8 +1522,8 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE void ServerInfoResponse::SharedDtor(
   this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
   ABSL_DCHECK(!::_pbi::HasArena(this_));
   this_._impl_.node_.Destroy();
-  this_._impl_.last_reboot_time_.Destroy();
   this_._impl_.disk_usage_.Destroy();
+  delete this_._impl_.last_reboot_time_;
   this_._impl_.~Impl_();
 }
 
@@ -1535,10 +1548,11 @@ void ServerInfoResponse::Clear(MessageLite& base) {
       this_._impl_.node_.ClearNonDefaultToEmpty();
     }
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
-      this_._impl_.last_reboot_time_.ClearNonDefaultToEmpty();
+      this_._impl_.disk_usage_.ClearNonDefaultToEmpty();
     }
     if (CheckHasBit(cached_has_bits, 0x00000004U)) {
-      this_._impl_.disk_usage_.ClearNonDefaultToEmpty();
+      ABSL_DCHECK(this_._impl_.last_reboot_time_ != nullptr);
+      this_._impl_.last_reboot_time_->Clear();
     }
   }
   this_._impl_._has_bits_.Clear();
@@ -1572,18 +1586,17 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
       }
     }
 
-    // string last_reboot_time = 2 [json_name = "lastRebootTime"];
-    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
-      if (!this_._internal_last_reboot_time().empty()) {
-        const ::std::string& _s = this_._internal_last_reboot_time();
-        ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
-            _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "fusion.rpc.proto.vgav.ServerInfoResponse.last_reboot_time");
-        target = stream->WriteStringMaybeAliased(2, _s, target);
+    // .google.protobuf.Timestamp last_reboot_time = 2 [json_name = "lastRebootTime"];
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      {
+        auto* sub = this_._impl_.last_reboot_time_;
+        target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+            2, *sub, sub->GetCachedSize(), target, stream);
       }
     }
 
     // string disk_usage = 3 [json_name = "diskUsage"];
-    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       if (!this_._internal_disk_usage().empty()) {
         const ::std::string& _s = this_._internal_disk_usage();
         ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
@@ -1627,19 +1640,17 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
                                         this_._internal_node());
       }
     }
-    // string last_reboot_time = 2 [json_name = "lastRebootTime"];
-    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
-      if (!this_._internal_last_reboot_time().empty()) {
-        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
-                                        this_._internal_last_reboot_time());
-      }
-    }
     // string disk_usage = 3 [json_name = "diskUsage"];
-    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       if (!this_._internal_disk_usage().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_disk_usage());
       }
+    }
+    // .google.protobuf.Timestamp last_reboot_time = 2 [json_name = "lastRebootTime"];
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      total_size +=
+          1 + ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.last_reboot_time_);
     }
   }
   return this_.MaybeComputeUnknownFieldsSize(total_size,
@@ -1656,6 +1667,7 @@ void ServerInfoResponse::MergeImpl(::google::protobuf::MessageLite& to_msg,
   if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
     from.CheckHasBitConsistency();
   }
+  ::google::protobuf::Arena* arena = this_.GetArena();
   // @@protoc_insertion_point(class_specific_merge_from_start:fusion.rpc.proto.vgav.ServerInfoResponse)
   ABSL_DCHECK_NE(&from, &this_);
   ::uint32_t cached_has_bits = 0;
@@ -1671,17 +1683,21 @@ void ServerInfoResponse::MergeImpl(::google::protobuf::MessageLite& to_msg,
       }
     }
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
-      if (!from._internal_last_reboot_time().empty()) {
-        this_._internal_set_last_reboot_time(from._internal_last_reboot_time());
-      } else if (this_._impl_.last_reboot_time_.IsDefault()) {
-        this_._internal_set_last_reboot_time("");
-      }
-    }
-    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       if (!from._internal_disk_usage().empty()) {
         this_._internal_set_disk_usage(from._internal_disk_usage());
       } else if (this_._impl_.disk_usage_.IsDefault()) {
         this_._internal_set_disk_usage("");
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      ABSL_DCHECK(from._impl_.last_reboot_time_ != nullptr);
+      {
+        auto*& sub = this_._impl_.last_reboot_time_;
+        if (sub == nullptr) {
+          sub = Super_::CopyConstruct(arena, *from._impl_.last_reboot_time_);
+        } else {
+          sub->MergeFrom(*from._impl_.last_reboot_time_);
+        }
       }
     }
   }
@@ -1705,8 +1721,8 @@ void ServerInfoResponse::InternalSwap(ServerInfoResponse* PROTOBUF_RESTRICT PROT
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.node_, &other->_impl_.node_, arena);
-  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.last_reboot_time_, &other->_impl_.last_reboot_time_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.disk_usage_, &other->_impl_.disk_usage_, arena);
+  swap(_impl_.last_reboot_time_, other->_impl_.last_reboot_time_);
 }
 
 ::google::protobuf::Metadata ServerInfoResponse::GetMetadata() const {

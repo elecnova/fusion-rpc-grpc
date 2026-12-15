@@ -21,17 +21,17 @@ class ServerInfoResponse extends \Google\Protobuf\Internal\Message
      */
     protected $node = '';
     /**
-     * 最近重启时间
-     *
-     * Generated from protobuf field <code>string last_reboot_time = 2 [json_name = "lastRebootTime"];</code>
-     */
-    protected $last_reboot_time = '';
-    /**
      * 磁盘占用 {当前使用}/{磁盘总}
      *
      * Generated from protobuf field <code>string disk_usage = 3 [json_name = "diskUsage"];</code>
      */
     protected $disk_usage = '';
+    /**
+     * 最近重启时间
+     *
+     * Generated from protobuf field <code>.google.protobuf.Timestamp last_reboot_time = 2 [json_name = "lastRebootTime"];</code>
+     */
+    protected $last_reboot_time = null;
 
     /**
      * Constructor.
@@ -41,10 +41,10 @@ class ServerInfoResponse extends \Google\Protobuf\Internal\Message
      *
      *     @type string $node
      *           接入节点名称
-     *     @type string $last_reboot_time
-     *           最近重启时间
      *     @type string $disk_usage
      *           磁盘占用 {当前使用}/{磁盘总}
+     *     @type \Google\Protobuf\Timestamp $last_reboot_time
+     *           最近重启时间
      * }
      */
     public function __construct($data = null)
@@ -80,32 +80,6 @@ class ServerInfoResponse extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 最近重启时间
-     *
-     * Generated from protobuf field <code>string last_reboot_time = 2 [json_name = "lastRebootTime"];</code>
-     * @return string
-     */
-    public function getLastRebootTime()
-    {
-        return $this->last_reboot_time;
-    }
-
-    /**
-     * 最近重启时间
-     *
-     * Generated from protobuf field <code>string last_reboot_time = 2 [json_name = "lastRebootTime"];</code>
-     * @param string $var
-     * @return $this
-     */
-    public function setLastRebootTime(string $var)
-    {
-        GPBUtil::checkString($var, true);
-        $this->last_reboot_time = $var;
-
-        return $this;
-    }
-
-    /**
      * 磁盘占用 {当前使用}/{磁盘总}
      *
      * Generated from protobuf field <code>string disk_usage = 3 [json_name = "diskUsage"];</code>
@@ -127,6 +101,41 @@ class ServerInfoResponse extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkString($var, true);
         $this->disk_usage = $var;
+
+        return $this;
+    }
+
+    /**
+     * 最近重启时间
+     *
+     * Generated from protobuf field <code>.google.protobuf.Timestamp last_reboot_time = 2 [json_name = "lastRebootTime"];</code>
+     * @return \Google\Protobuf\Timestamp|null
+     */
+    public function getLastRebootTime()
+    {
+        return $this->last_reboot_time;
+    }
+
+    public function hasLastRebootTime()
+    {
+        return isset($this->last_reboot_time);
+    }
+
+    public function clearLastRebootTime()
+    {
+        unset($this->last_reboot_time);
+    }
+
+    /**
+     * 最近重启时间
+     *
+     * Generated from protobuf field <code>.google.protobuf.Timestamp last_reboot_time = 2 [json_name = "lastRebootTime"];</code>
+     * @param \Google\Protobuf\Timestamp $var
+     * @return $this
+     */
+    public function setLastRebootTime(\Google\Protobuf\Timestamp|null $var)
+    {
+        $this->last_reboot_time = $var;
 
         return $this;
     }
