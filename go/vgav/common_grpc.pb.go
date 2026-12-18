@@ -21,6 +21,7 @@ const _ = grpc.SupportPackageIsVersion9
 const (
 	CommonService_ServerMonitor_FullMethodName = "/fusion.rpc.proto.vgav.CommonService/ServerMonitor"
 	CommonService_ServerInfo_FullMethodName    = "/fusion.rpc.proto.vgav.CommonService/ServerInfo"
+	CommonService_AgentSession_FullMethodName  = "/fusion.rpc.proto.vgav.CommonService/AgentSession"
 )
 
 // CommonServiceClient is the client API for CommonService service.
@@ -29,6 +30,7 @@ const (
 type CommonServiceClient interface {
 	ServerMonitor(ctx context.Context, in *ServerMonitorRequest, opts ...grpc.CallOption) (*ServerMonitorResponse, error)
 	ServerInfo(ctx context.Context, in *ServerInfoRequest, opts ...grpc.CallOption) (*ServerInfoResponse, error)
+	AgentSession(ctx context.Context, in *AgentSessionRequest, opts ...grpc.CallOption) (*AgentSessionResponse, error)
 }
 
 type commonServiceClient struct {
@@ -59,12 +61,23 @@ func (c *commonServiceClient) ServerInfo(ctx context.Context, in *ServerInfoRequ
 	return out, nil
 }
 
+func (c *commonServiceClient) AgentSession(ctx context.Context, in *AgentSessionRequest, opts ...grpc.CallOption) (*AgentSessionResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AgentSessionResponse)
+	err := c.cc.Invoke(ctx, CommonService_AgentSession_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // CommonServiceServer is the server API for CommonService service.
 // All implementations must embed UnimplementedCommonServiceServer
 // for forward compatibility.
 type CommonServiceServer interface {
 	ServerMonitor(context.Context, *ServerMonitorRequest) (*ServerMonitorResponse, error)
 	ServerInfo(context.Context, *ServerInfoRequest) (*ServerInfoResponse, error)
+	AgentSession(context.Context, *AgentSessionRequest) (*AgentSessionResponse, error)
 	mustEmbedUnimplementedCommonServiceServer()
 }
 
@@ -80,6 +93,9 @@ func (UnimplementedCommonServiceServer) ServerMonitor(context.Context, *ServerMo
 }
 func (UnimplementedCommonServiceServer) ServerInfo(context.Context, *ServerInfoRequest) (*ServerInfoResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ServerInfo not implemented")
+}
+func (UnimplementedCommonServiceServer) AgentSession(context.Context, *AgentSessionRequest) (*AgentSessionResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method AgentSession not implemented")
 }
 func (UnimplementedCommonServiceServer) mustEmbedUnimplementedCommonServiceServer() {}
 func (UnimplementedCommonServiceServer) testEmbeddedByValue()                       {}
@@ -138,6 +154,24 @@ func _CommonService_ServerInfo_Handler(srv interface{}, ctx context.Context, dec
 	return interceptor(ctx, in, info, handler)
 }
 
+func _CommonService_AgentSession_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AgentSessionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommonServiceServer).AgentSession(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommonService_AgentSession_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommonServiceServer).AgentSession(ctx, req.(*AgentSessionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // CommonService_ServiceDesc is the grpc.ServiceDesc for CommonService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -152,6 +186,10 @@ var CommonService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ServerInfo",
 			Handler:    _CommonService_ServerInfo_Handler,
+		},
+		{
+			MethodName: "AgentSession",
+			Handler:    _CommonService_AgentSession_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

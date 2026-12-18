@@ -12,7 +12,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file vgav/common.proto.
  */
 export const file_vgav_common: GenFile = /*@__PURE__*/
-  fileDesc("ChF2Z2F2L2NvbW1vbi5wcm90bxIVZnVzaW9uLnJwYy5wcm90by52Z2F2IjoKCFBhZ2VJbmZvEgwKBHBhZ2UYASABKAUSEQoJcGFnZV9zaXplGAIgASgFEg0KBXRvdGFsGAMgASgFIhYKFFNlcnZlck1vbml0b3JSZXF1ZXN0IhMKEVNlcnZlckluZm9SZXF1ZXN0IpcBChVTZXJ2ZXJNb25pdG9yUmVzcG9uc2USEAoIY3B1X2luZm8YASABKAkSEwoLbWVtb3J5X2luZm8YAiABKAkSFgoOYmFuZHdpZHRoX2luZm8YAyABKAkSCwoDY3B1GAQgASgBEg4KBm1lbW9yeRgFIAEoARIRCgliYW5kd2lkdGgYBiABKAESDwoHc2Vzc2lvbhgHIAEoBSJsChJTZXJ2ZXJJbmZvUmVzcG9uc2USDAoEbm9kZRgBIAEoCRISCgpkaXNrX3VzYWdlGAMgASgJEjQKEGxhc3RfcmVib290X3RpbWUYAiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wMuIBCg1Db21tb25TZXJ2aWNlEmwKDVNlcnZlck1vbml0b3ISKy5mdXNpb24ucnBjLnByb3RvLnZnYXYuU2VydmVyTW9uaXRvclJlcXVlc3QaLC5mdXNpb24ucnBjLnByb3RvLnZnYXYuU2VydmVyTW9uaXRvclJlc3BvbnNlIgASYwoKU2VydmVySW5mbxIoLmZ1c2lvbi5ycGMucHJvdG8udmdhdi5TZXJ2ZXJJbmZvUmVxdWVzdBopLmZ1c2lvbi5ycGMucHJvdG8udmdhdi5TZXJ2ZXJJbmZvUmVzcG9uc2UiAELSAQoZY29tLmZ1c2lvbi5ycGMucHJvdG8udmdhdkILQ29tbW9uUHJvdG9QAVowZ2l0aHViLmNvbS9lbGVjbm92YS9mdXNpb24tcnBjLWdycGMvZ28vdmdhdjt2Z2F2ogIERlJQVqoCFUZ1c2lvbi5ScGMuUHJvdG8uVmdhdsoCFUZ1c2lvblxScGNcUHJvdG9cVmdhduICIUZ1c2lvblxScGNcUHJvdG9cVmdhdlxHUEJNZXRhZGF0YeoCGEZ1c2lvbjo6UnBjOjpQcm90bzo6VmdhdmIGcHJvdG8z", [file_google_protobuf_timestamp]);
+  fileDesc("ChF2Z2F2L2NvbW1vbi5wcm90bxIVZnVzaW9uLnJwYy5wcm90by52Z2F2IjoKCFBhZ2VJbmZvEgwKBHBhZ2UYASABKAUSEQoJcGFnZV9zaXplGAIgASgFEg0KBXRvdGFsGAMgASgFIhYKFFNlcnZlck1vbml0b3JSZXF1ZXN0IhMKEVNlcnZlckluZm9SZXF1ZXN0IpcBChVTZXJ2ZXJNb25pdG9yUmVzcG9uc2USEAoIY3B1X2luZm8YASABKAkSEwoLbWVtb3J5X2luZm8YAiABKAkSFgoOYmFuZHdpZHRoX2luZm8YAyABKAkSCwoDY3B1GAQgASgBEg4KBm1lbW9yeRgFIAEoARIRCgliYW5kd2lkdGgYBiABKAESDwoHc2Vzc2lvbhgHIAEoBSJsChJTZXJ2ZXJJbmZvUmVzcG9uc2USDAoEbm9kZRgBIAEoCRISCgpkaXNrX3VzYWdlGAMgASgJEjQKEGxhc3RfcmVib290X3RpbWUYAiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wIiQKE0FnZW50U2Vzc2lvblJlcXVlc3QSDQoFbGltaXQYASABKAUiIwoUQWdlbnRTZXNzaW9uUmVzcG9uc2USCwoDbXNnGAEgASgJMs0CCg1Db21tb25TZXJ2aWNlEmwKDVNlcnZlck1vbml0b3ISKy5mdXNpb24ucnBjLnByb3RvLnZnYXYuU2VydmVyTW9uaXRvclJlcXVlc3QaLC5mdXNpb24ucnBjLnByb3RvLnZnYXYuU2VydmVyTW9uaXRvclJlc3BvbnNlIgASYwoKU2VydmVySW5mbxIoLmZ1c2lvbi5ycGMucHJvdG8udmdhdi5TZXJ2ZXJJbmZvUmVxdWVzdBopLmZ1c2lvbi5ycGMucHJvdG8udmdhdi5TZXJ2ZXJJbmZvUmVzcG9uc2UiABJpCgxBZ2VudFNlc3Npb24SKi5mdXNpb24ucnBjLnByb3RvLnZnYXYuQWdlbnRTZXNzaW9uUmVxdWVzdBorLmZ1c2lvbi5ycGMucHJvdG8udmdhdi5BZ2VudFNlc3Npb25SZXNwb25zZSIAQtIBChljb20uZnVzaW9uLnJwYy5wcm90by52Z2F2QgtDb21tb25Qcm90b1ABWjBnaXRodWIuY29tL2VsZWNub3ZhL2Z1c2lvbi1ycGMtZ3JwYy9nby92Z2F2O3ZnYXaiAgRGUlBWqgIVRnVzaW9uLlJwYy5Qcm90by5WZ2F2ygIVRnVzaW9uXFJwY1xQcm90b1xWZ2F24gIhRnVzaW9uXFJwY1xQcm90b1xWZ2F2XEdQQk1ldGFkYXRh6gIYRnVzaW9uOjpScGM6OlByb3RvOjpWZ2F2YgZwcm90bzM", [file_google_protobuf_timestamp]);
 
 /**
  * @generated from message fusion.rpc.proto.vgav.PageInfo
@@ -162,6 +162,42 @@ export const ServerInfoResponseSchema: GenMessage<ServerInfoResponse> = /*@__PUR
   messageDesc(file_vgav_common, 4);
 
 /**
+ * @generated from message fusion.rpc.proto.vgav.AgentSessionRequest
+ */
+export type AgentSessionRequest = Message<"fusion.rpc.proto.vgav.AgentSessionRequest"> & {
+  /**
+   * 会话最大空闲时间(分钟)
+   *
+   * @generated from field: int32 limit = 1;
+   */
+  limit: number;
+};
+
+/**
+ * Describes the message fusion.rpc.proto.vgav.AgentSessionRequest.
+ * Use `create(AgentSessionRequestSchema)` to create a new message.
+ */
+export const AgentSessionRequestSchema: GenMessage<AgentSessionRequest> = /*@__PURE__*/
+  messageDesc(file_vgav_common, 5);
+
+/**
+ * @generated from message fusion.rpc.proto.vgav.AgentSessionResponse
+ */
+export type AgentSessionResponse = Message<"fusion.rpc.proto.vgav.AgentSessionResponse"> & {
+  /**
+   * @generated from field: string msg = 1;
+   */
+  msg: string;
+};
+
+/**
+ * Describes the message fusion.rpc.proto.vgav.AgentSessionResponse.
+ * Use `create(AgentSessionResponseSchema)` to create a new message.
+ */
+export const AgentSessionResponseSchema: GenMessage<AgentSessionResponse> = /*@__PURE__*/
+  messageDesc(file_vgav_common, 6);
+
+/**
  * @generated from service fusion.rpc.proto.vgav.CommonService
  */
 export const CommonService: GenService<{
@@ -180,6 +216,14 @@ export const CommonService: GenService<{
     methodKind: "unary";
     input: typeof ServerInfoRequestSchema;
     output: typeof ServerInfoResponseSchema;
+  },
+  /**
+   * @generated from rpc fusion.rpc.proto.vgav.CommonService.AgentSession
+   */
+  agentSession: {
+    methodKind: "unary";
+    input: typeof AgentSessionRequestSchema;
+    output: typeof AgentSessionResponseSchema;
   },
 }> = /*@__PURE__*/
   serviceDesc(file_vgav_common, 0);

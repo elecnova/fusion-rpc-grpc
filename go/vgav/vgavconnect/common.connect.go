@@ -29,6 +29,8 @@ const (
 	CommonServiceServerMonitorProcedure = "/fusion.rpc.proto.vgav.CommonService/ServerMonitor"
 	// CommonServiceServerInfoProcedure is the procedure name of the CommonService's ServerInfo RPC.
 	CommonServiceServerInfoProcedure = "/fusion.rpc.proto.vgav.CommonService/ServerInfo"
+	// CommonServiceAgentSessionProcedure is the procedure name of the CommonService's AgentSession RPC.
+	CommonServiceAgentSessionProcedure = "/fusion.rpc.proto.vgav.CommonService/AgentSession"
 )
 
 var (
@@ -46,12 +48,20 @@ var (
 			Procedure:  CommonServiceServerInfoProcedure,
 		}
 	})
+	commonServiceAgentSessionSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     vgav.File_vgav_common_proto.Services().ByName("CommonService").Methods().ByName("AgentSession"),
+			Procedure:  CommonServiceAgentSessionProcedure,
+		}
+	})
 )
 
 // CommonServiceClient is a client for the fusion.rpc.proto.vgav.CommonService service.
 type CommonServiceClient interface {
 	ServerMonitor(context.Context, *vgav.ServerMonitorRequest) (*vgav.ServerMonitorResponse, error)
 	ServerInfo(context.Context, *vgav.ServerInfoRequest) (*vgav.ServerInfoResponse, error)
+	AgentSession(context.Context, *vgav.AgentSessionRequest) (*vgav.AgentSessionResponse, error)
 }
 
 // NewCommonServiceClient constructs a client for the fusion.rpc.proto.vgav.CommonService service.
@@ -64,6 +74,7 @@ func NewCommonServiceClient(client *connect.Client) CommonServiceClient {
 type CommonServiceHandler interface {
 	ServerMonitor(context.Context, *vgav.ServerMonitorRequest) (*vgav.ServerMonitorResponse, error)
 	ServerInfo(context.Context, *vgav.ServerInfoRequest) (*vgav.ServerInfoResponse, error)
+	AgentSession(context.Context, *vgav.AgentSessionRequest) (*vgav.AgentSessionResponse, error)
 }
 
 // RegisterCommonServiceHandler registers svc as the fusion.rpc.proto.vgav.CommonService
@@ -73,6 +84,7 @@ func RegisterCommonServiceHandler(server *connect.Server, svc CommonServiceHandl
 	server.Register(
 		connect.Method{Spec: commonServiceServerMonitorSpec(), Handler: adapter.serverMonitor},
 		connect.Method{Spec: commonServiceServerInfoSpec(), Handler: adapter.serverInfo},
+		connect.Method{Spec: commonServiceAgentSessionSpec(), Handler: adapter.agentSession},
 	)
 }
 
@@ -85,6 +97,10 @@ func (UnimplementedCommonServiceHandler) ServerMonitor(context.Context, *vgav.Se
 
 func (UnimplementedCommonServiceHandler) ServerInfo(context.Context, *vgav.ServerInfoRequest) (*vgav.ServerInfoResponse, error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, "fusion.rpc.proto.vgav.CommonService.ServerInfo is not implemented")
+}
+
+func (UnimplementedCommonServiceHandler) AgentSession(context.Context, *vgav.AgentSessionRequest) (*vgav.AgentSessionResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "fusion.rpc.proto.vgav.CommonService.AgentSession is not implemented")
 }
 
 type commonServiceClient struct {
@@ -102,6 +118,14 @@ func (c *commonServiceClient) ServerMonitor(ctx context.Context, req *vgav.Serve
 func (c *commonServiceClient) ServerInfo(ctx context.Context, req *vgav.ServerInfoRequest) (*vgav.ServerInfoResponse, error) {
 	var res vgav.ServerInfoResponse
 	if err := c.client.CallUnary(ctx, commonServiceServerInfoSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *commonServiceClient) AgentSession(ctx context.Context, req *vgav.AgentSessionRequest) (*vgav.AgentSessionResponse, error) {
+	var res vgav.AgentSessionResponse
+	if err := c.client.CallUnary(ctx, commonServiceAgentSessionSpec(), req, &res); err != nil {
 		return nil, err
 	}
 	return &res, nil
@@ -127,6 +151,18 @@ func (h commonServiceHandler) serverInfo(ctx context.Context, _ connect.Spec, st
 		return err
 	}
 	res, err := h.svc.ServerInfo(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h commonServiceHandler) agentSession(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req vgav.AgentSessionRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.AgentSession(ctx, &req)
 	if err != nil {
 		return err
 	}

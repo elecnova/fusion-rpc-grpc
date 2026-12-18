@@ -51,6 +51,16 @@ public final class CommonProto extends com.google.protobuf.GeneratedFile {
   static final 
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_fusion_rpc_proto_vgav_ServerInfoResponse_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_fusion_rpc_proto_vgav_AgentSessionRequest_descriptor;
+  static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_fusion_rpc_proto_vgav_AgentSessionRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_fusion_rpc_proto_vgav_AgentSessionResponse_descriptor;
+  static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_fusion_rpc_proto_vgav_AgentSessionResponse_fieldAccessorTable;
 
   public static com.google.protobuf.Descriptors.FileDescriptor
       getDescriptor() {
@@ -77,18 +87,23 @@ public final class CommonProto extends com.google.protobuf.GeneratedFile {
         "oResponse\022\022\n\004node\030\001 \001(\tR\004node\022\035\n\ndisk_us" +
         "age\030\003 \001(\tR\tdiskUsage\022D\n\020last_reboot_time" +
         "\030\002 \001(\0132\032.google.protobuf.TimestampR\016last" +
-        "RebootTime2\342\001\n\rCommonService\022l\n\rServerMo" +
-        "nitor\022+.fusion.rpc.proto.vgav.ServerMoni" +
-        "torRequest\032,.fusion.rpc.proto.vgav.Serve" +
-        "rMonitorResponse\"\000\022c\n\nServerInfo\022(.fusio" +
-        "n.rpc.proto.vgav.ServerInfoRequest\032).fus" +
-        "ion.rpc.proto.vgav.ServerInfoResponse\"\000B" +
-        "\322\001\n\031com.fusion.rpc.proto.vgavB\013CommonPro" +
-        "toP\001Z0github.com/elecnova/fusion-rpc-grp" +
-        "c/go/vgav;vgav\242\002\004FRPV\252\002\025Fusion.Rpc.Proto" +
-        ".Vgav\312\002\025Fusion\\Rpc\\Proto\\Vgav\342\002!Fusion\\R" +
-        "pc\\Proto\\Vgav\\GPBMetadata\352\002\030Fusion::Rpc:" +
-        ":Proto::Vgavb\006proto3"
+        "RebootTime\"+\n\023AgentSessionRequest\022\024\n\005lim" +
+        "it\030\001 \001(\005R\005limit\"(\n\024AgentSessionResponse\022" +
+        "\020\n\003msg\030\001 \001(\tR\003msg2\315\002\n\rCommonService\022l\n\rS" +
+        "erverMonitor\022+.fusion.rpc.proto.vgav.Ser" +
+        "verMonitorRequest\032,.fusion.rpc.proto.vga" +
+        "v.ServerMonitorResponse\"\000\022c\n\nServerInfo\022" +
+        "(.fusion.rpc.proto.vgav.ServerInfoReques" +
+        "t\032).fusion.rpc.proto.vgav.ServerInfoResp" +
+        "onse\"\000\022i\n\014AgentSession\022*.fusion.rpc.prot" +
+        "o.vgav.AgentSessionRequest\032+.fusion.rpc." +
+        "proto.vgav.AgentSessionResponse\"\000B\322\001\n\031co" +
+        "m.fusion.rpc.proto.vgavB\013CommonProtoP\001Z0" +
+        "github.com/elecnova/fusion-rpc-grpc/go/v" +
+        "gav;vgav\242\002\004FRPV\252\002\025Fusion.Rpc.Proto.Vgav\312" +
+        "\002\025Fusion\\Rpc\\Proto\\Vgav\342\002!Fusion\\Rpc\\Pro" +
+        "to\\Vgav\\GPBMetadata\352\002\030Fusion::Rpc::Proto" +
+        "::Vgavb\006proto3"
       };
       descriptor = com.google.protobuf.Descriptors.FileDescriptor
         .internalBuildGeneratedFileFrom(descriptorData,
@@ -130,6 +145,18 @@ public final class CommonProto extends com.google.protobuf.GeneratedFile {
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_fusion_rpc_proto_vgav_ServerInfoResponse_descriptor,
         new java.lang.String[] { "Node", "DiskUsage", "LastRebootTime", });
+    internal_static_fusion_rpc_proto_vgav_AgentSessionRequest_descriptor =
+      getDescriptor().getMessageType(5);
+    internal_static_fusion_rpc_proto_vgav_AgentSessionRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_fusion_rpc_proto_vgav_AgentSessionRequest_descriptor,
+        new java.lang.String[] { "Limit", });
+    internal_static_fusion_rpc_proto_vgav_AgentSessionResponse_descriptor =
+      getDescriptor().getMessageType(6);
+    internal_static_fusion_rpc_proto_vgav_AgentSessionResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_fusion_rpc_proto_vgav_AgentSessionResponse_descriptor,
+        new java.lang.String[] { "Msg", });
     descriptor.resolveAllFeaturesImmutable();
     com.google.protobuf.TimestampProto.getDescriptor();
   }

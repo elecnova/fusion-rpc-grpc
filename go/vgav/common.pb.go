@@ -316,6 +316,95 @@ func (x *ServerInfoResponse) GetLastRebootTime() *timestamppb.Timestamp {
 	return nil
 }
 
+type AgentSessionRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 会话最大空闲时间(分钟)
+	Limit         int32 `protobuf:"varint,1,opt,name=limit,proto3" json:"limit,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AgentSessionRequest) Reset() {
+	*x = AgentSessionRequest{}
+	mi := &file_vgav_common_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AgentSessionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AgentSessionRequest) ProtoMessage() {}
+
+func (x *AgentSessionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_vgav_common_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AgentSessionRequest.ProtoReflect.Descriptor instead.
+func (*AgentSessionRequest) Descriptor() ([]byte, []int) {
+	return file_vgav_common_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *AgentSessionRequest) GetLimit() int32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+type AgentSessionResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Msg           string                 `protobuf:"bytes,1,opt,name=msg,proto3" json:"msg,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AgentSessionResponse) Reset() {
+	*x = AgentSessionResponse{}
+	mi := &file_vgav_common_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AgentSessionResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AgentSessionResponse) ProtoMessage() {}
+
+func (x *AgentSessionResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_vgav_common_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AgentSessionResponse.ProtoReflect.Descriptor instead.
+func (*AgentSessionResponse) Descriptor() ([]byte, []int) {
+	return file_vgav_common_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *AgentSessionResponse) GetMsg() string {
+	if x != nil {
+		return x.Msg
+	}
+	return ""
+}
+
 var File_vgav_common_proto protoreflect.FileDescriptor
 
 const file_vgav_common_proto_rawDesc = "" +
@@ -340,11 +429,16 @@ const file_vgav_common_proto_rawDesc = "" +
 	"\x04node\x18\x01 \x01(\tR\x04node\x12\x1d\n" +
 	"\n" +
 	"disk_usage\x18\x03 \x01(\tR\tdiskUsage\x12D\n" +
-	"\x10last_reboot_time\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\x0elastRebootTime2\xe2\x01\n" +
+	"\x10last_reboot_time\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\x0elastRebootTime\"+\n" +
+	"\x13AgentSessionRequest\x12\x14\n" +
+	"\x05limit\x18\x01 \x01(\x05R\x05limit\"(\n" +
+	"\x14AgentSessionResponse\x12\x10\n" +
+	"\x03msg\x18\x01 \x01(\tR\x03msg2\xcd\x02\n" +
 	"\rCommonService\x12l\n" +
 	"\rServerMonitor\x12+.fusion.rpc.proto.vgav.ServerMonitorRequest\x1a,.fusion.rpc.proto.vgav.ServerMonitorResponse\"\x00\x12c\n" +
 	"\n" +
-	"ServerInfo\x12(.fusion.rpc.proto.vgav.ServerInfoRequest\x1a).fusion.rpc.proto.vgav.ServerInfoResponse\"\x00B\xd2\x01\n" +
+	"ServerInfo\x12(.fusion.rpc.proto.vgav.ServerInfoRequest\x1a).fusion.rpc.proto.vgav.ServerInfoResponse\"\x00\x12i\n" +
+	"\fAgentSession\x12*.fusion.rpc.proto.vgav.AgentSessionRequest\x1a+.fusion.rpc.proto.vgav.AgentSessionResponse\"\x00B\xd2\x01\n" +
 	"\x19com.fusion.rpc.proto.vgavB\vCommonProtoP\x01Z0github.com/elecnova/fusion-rpc-grpc/go/vgav;vgav\xa2\x02\x04FRPV\xaa\x02\x15Fusion.Rpc.Proto.Vgav\xca\x02\x15Fusion\\Rpc\\Proto\\Vgav\xe2\x02!Fusion\\Rpc\\Proto\\Vgav\\GPBMetadata\xea\x02\x18Fusion::Rpc::Proto::Vgavb\x06proto3"
 
 var (
@@ -359,23 +453,27 @@ func file_vgav_common_proto_rawDescGZIP() []byte {
 	return file_vgav_common_proto_rawDescData
 }
 
-var file_vgav_common_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
+var file_vgav_common_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
 var file_vgav_common_proto_goTypes = []any{
 	(*PageInfo)(nil),              // 0: fusion.rpc.proto.vgav.PageInfo
 	(*ServerMonitorRequest)(nil),  // 1: fusion.rpc.proto.vgav.ServerMonitorRequest
 	(*ServerInfoRequest)(nil),     // 2: fusion.rpc.proto.vgav.ServerInfoRequest
 	(*ServerMonitorResponse)(nil), // 3: fusion.rpc.proto.vgav.ServerMonitorResponse
 	(*ServerInfoResponse)(nil),    // 4: fusion.rpc.proto.vgav.ServerInfoResponse
-	(*timestamppb.Timestamp)(nil), // 5: google.protobuf.Timestamp
+	(*AgentSessionRequest)(nil),   // 5: fusion.rpc.proto.vgav.AgentSessionRequest
+	(*AgentSessionResponse)(nil),  // 6: fusion.rpc.proto.vgav.AgentSessionResponse
+	(*timestamppb.Timestamp)(nil), // 7: google.protobuf.Timestamp
 }
 var file_vgav_common_proto_depIdxs = []int32{
-	5, // 0: fusion.rpc.proto.vgav.ServerInfoResponse.last_reboot_time:type_name -> google.protobuf.Timestamp
+	7, // 0: fusion.rpc.proto.vgav.ServerInfoResponse.last_reboot_time:type_name -> google.protobuf.Timestamp
 	1, // 1: fusion.rpc.proto.vgav.CommonService.ServerMonitor:input_type -> fusion.rpc.proto.vgav.ServerMonitorRequest
 	2, // 2: fusion.rpc.proto.vgav.CommonService.ServerInfo:input_type -> fusion.rpc.proto.vgav.ServerInfoRequest
-	3, // 3: fusion.rpc.proto.vgav.CommonService.ServerMonitor:output_type -> fusion.rpc.proto.vgav.ServerMonitorResponse
-	4, // 4: fusion.rpc.proto.vgav.CommonService.ServerInfo:output_type -> fusion.rpc.proto.vgav.ServerInfoResponse
-	3, // [3:5] is the sub-list for method output_type
-	1, // [1:3] is the sub-list for method input_type
+	5, // 3: fusion.rpc.proto.vgav.CommonService.AgentSession:input_type -> fusion.rpc.proto.vgav.AgentSessionRequest
+	3, // 4: fusion.rpc.proto.vgav.CommonService.ServerMonitor:output_type -> fusion.rpc.proto.vgav.ServerMonitorResponse
+	4, // 5: fusion.rpc.proto.vgav.CommonService.ServerInfo:output_type -> fusion.rpc.proto.vgav.ServerInfoResponse
+	6, // 6: fusion.rpc.proto.vgav.CommonService.AgentSession:output_type -> fusion.rpc.proto.vgav.AgentSessionResponse
+	4, // [4:7] is the sub-list for method output_type
+	1, // [1:4] is the sub-list for method input_type
 	1, // [1:1] is the sub-list for extension type_name
 	1, // [1:1] is the sub-list for extension extendee
 	0, // [0:1] is the sub-list for field type_name
@@ -392,7 +490,7 @@ func file_vgav_common_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_vgav_common_proto_rawDesc), len(file_vgav_common_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   5,
+			NumMessages:   7,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
