@@ -28,6 +28,8 @@ const (
 const (
 	// TaskRegistryUpsertProcedure is the procedure name of the TaskRegistry's Upsert RPC.
 	TaskRegistryUpsertProcedure = "/fusion.cron.v1.TaskRegistry/Upsert"
+	// TaskRegistryGetProcedure is the procedure name of the TaskRegistry's Get RPC.
+	TaskRegistryGetProcedure = "/fusion.cron.v1.TaskRegistry/Get"
 	// ExecReporterReportExecProcedure is the procedure name of the ExecReporter's ReportExec RPC.
 	ExecReporterReportExecProcedure = "/fusion.cron.v1.ExecReporter/ReportExec"
 )
@@ -40,11 +42,19 @@ var (
 			Procedure:  TaskRegistryUpsertProcedure,
 		}
 	})
+	taskRegistryGetSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     cron.File_cron_task_registry_proto.Services().ByName("TaskRegistry").Methods().ByName("Get"),
+			Procedure:  TaskRegistryGetProcedure,
+		}
+	})
 )
 
 // TaskRegistryClient is a client for the fusion.cron.v1.TaskRegistry service.
 type TaskRegistryClient interface {
 	Upsert(context.Context, *cron.UpsertTaskRequest) (*cron.UpsertTaskResponse, error)
+	Get(context.Context, *cron.GetTaskRequest) (*cron.GetTaskResponse, error)
 }
 
 // NewTaskRegistryClient constructs a client for the fusion.cron.v1.TaskRegistry service. Multiple
@@ -56,6 +66,7 @@ func NewTaskRegistryClient(client *connect.Client) TaskRegistryClient {
 // TaskRegistryHandler is an implementation of the fusion.cron.v1.TaskRegistry service.
 type TaskRegistryHandler interface {
 	Upsert(context.Context, *cron.UpsertTaskRequest) (*cron.UpsertTaskResponse, error)
+	Get(context.Context, *cron.GetTaskRequest) (*cron.GetTaskResponse, error)
 }
 
 // RegisterTaskRegistryHandler registers svc as the fusion.cron.v1.TaskRegistry implementation on
@@ -64,6 +75,7 @@ func RegisterTaskRegistryHandler(server *connect.Server, svc TaskRegistryHandler
 	adapter := taskRegistryHandler{svc: svc}
 	server.Register(
 		connect.Method{Spec: taskRegistryUpsertSpec(), Handler: adapter.upsert},
+		connect.Method{Spec: taskRegistryGetSpec(), Handler: adapter.get},
 	)
 }
 
@@ -72,6 +84,10 @@ type UnimplementedTaskRegistryHandler struct{}
 
 func (UnimplementedTaskRegistryHandler) Upsert(context.Context, *cron.UpsertTaskRequest) (*cron.UpsertTaskResponse, error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, "fusion.cron.v1.TaskRegistry.Upsert is not implemented")
+}
+
+func (UnimplementedTaskRegistryHandler) Get(context.Context, *cron.GetTaskRequest) (*cron.GetTaskResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "fusion.cron.v1.TaskRegistry.Get is not implemented")
 }
 
 type taskRegistryClient struct {
@@ -86,6 +102,14 @@ func (c *taskRegistryClient) Upsert(ctx context.Context, req *cron.UpsertTaskReq
 	return &res, nil
 }
 
+func (c *taskRegistryClient) Get(ctx context.Context, req *cron.GetTaskRequest) (*cron.GetTaskResponse, error) {
+	var res cron.GetTaskResponse
+	if err := c.client.CallUnary(ctx, taskRegistryGetSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
 type taskRegistryHandler struct{ svc TaskRegistryHandler }
 
 func (h taskRegistryHandler) upsert(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
@@ -94,6 +118,18 @@ func (h taskRegistryHandler) upsert(ctx context.Context, _ connect.Spec, stream 
 		return err
 	}
 	res, err := h.svc.Upsert(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h taskRegistryHandler) get(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req cron.GetTaskRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.Get(ctx, &req)
 	if err != nil {
 		return err
 	}

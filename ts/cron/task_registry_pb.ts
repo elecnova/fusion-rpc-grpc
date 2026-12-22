@@ -10,7 +10,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file cron/task_registry.proto.
  */
 export const file_cron_task_registry: GenFile = /*@__PURE__*/
-  fileDesc("Chhjcm9uL3Rhc2tfcmVnaXN0cnkucHJvdG8SDmZ1c2lvbi5jcm9uLnYxIjIKC0NhbGxDb250ZXh0EhAKCG9wZXJhdG9yGAEgASgJEhEKCWNsaWVudF9pcBgCIAEoCSKTAgoIVGFza1NwZWMSDwoHam9iX2tleRgBIAEoCRIRCgl0YXNrX3R5cGUYAiABKAkSDwoHc2VydmljZRgDIAEoCRIMCgRtb2RlGAQgASgJEgwKBGNyb24YBSABKAkSCgoCdHoYBiABKAkSDQoFcXVldWUYByABKAkSDwoHYmFja29mZhgIIAEoCRINCgVvd25lchgJIAEoCRIMCgRub3RlGAogASgJEhMKC3BhcmFtc19qc29uGAsgASgMEhgKEGJhY2tvZmZfY2ZnX2pzb24YDCABKAwSFgoOZGVsYXlfY2ZnX2pzb24YDSABKAwSEwoLdGltZW91dF9zZWMYDiABKAUSEQoJbWF4X3JldHJ5GA8gASgFIrcCChFSZXBvcnRFeGVjUmVxdWVzdBIoCgNjdHgYASABKAsyGy5mdXNpb24uY3Jvbi52MS5DYWxsQ29udGV4dBIQCghhc3lucV9pZBgCIAEoCRINCgVwaGFzZRgDIAEoCRIUCgdzdWNjZXNzGAQgASgISACIAQESGAoLZHVyYXRpb25fbXMYBSABKANIAYgBARIRCgllcnJvcl9tc2cYBiABKAkSEAoIc3RhcnRfYXQYByABKAkSDgoGZW5kX2F0GAggASgJEhcKD3dvcmtlcl9pbnN0YW5jZRgJIAEoCRITCgtvdXRwdXRfanNvbhgKIAEoDBIYCgtyZXRyeV9jb3VudBgLIAEoBUgCiAEBQgoKCF9zdWNjZXNzQg4KDF9kdXJhdGlvbl9tc0IOCgxfcmV0cnlfY291bnQiZQoRVXBzZXJ0VGFza1JlcXVlc3QSKAoDY3R4GAEgASgLMhsuZnVzaW9uLmNyb24udjEuQ2FsbENvbnRleHQSJgoEdGFzaxgCIAEoCzIYLmZ1c2lvbi5jcm9uLnYxLlRhc2tTcGVjIjEKElVwc2VydFRhc2tSZXNwb25zZRIKCgJpZBgBIAEoCRIPCgdqb2Jfa2V5GAIgASgJIgcKBUVtcHR5Ml8KDFRhc2tSZWdpc3RyeRJPCgZVcHNlcnQSIS5mdXNpb24uY3Jvbi52MS5VcHNlcnRUYXNrUmVxdWVzdBoiLmZ1c2lvbi5jcm9uLnYxLlVwc2VydFRhc2tSZXNwb25zZTJWCgxFeGVjUmVwb3J0ZXISRgoKUmVwb3J0RXhlYxIhLmZ1c2lvbi5jcm9uLnYxLlJlcG9ydEV4ZWNSZXF1ZXN0GhUuZnVzaW9uLmNyb24udjEuRW1wdHlCtQEKEmNvbS5mdXNpb24uY3Jvbi52MUIRVGFza1JlZ2lzdHJ5UHJvdG9QAVoyZ2l0aHViLmNvbS9lbGVjbm92YS9mdXNpb24tcnBjLWdycGMvZ28vY3Jvbjtjcm9ucGKiAgNGQ1iqAg5GdXNpb24uQ3Jvbi5WMcoCDkZ1c2lvblxDcm9uXFYx4gIaRnVzaW9uXENyb25cVjFcR1BCTWV0YWRhdGHqAhBGdXNpb246OkNyb246OlYxYgZwcm90bzM");
+  fileDesc("Chhjcm9uL3Rhc2tfcmVnaXN0cnkucHJvdG8SDmZ1c2lvbi5jcm9uLnYxIjIKC0NhbGxDb250ZXh0EhAKCG9wZXJhdG9yGAEgASgJEhEKCWNsaWVudF9pcBgCIAEoCSKTAgoIVGFza1NwZWMSDwoHam9iX2tleRgBIAEoCRIRCgl0YXNrX3R5cGUYAiABKAkSDwoHc2VydmljZRgDIAEoCRIMCgRtb2RlGAQgASgJEgwKBGNyb24YBSABKAkSCgoCdHoYBiABKAkSDQoFcXVldWUYByABKAkSDwoHYmFja29mZhgIIAEoCRINCgVvd25lchgJIAEoCRIMCgRub3RlGAogASgJEhMKC3BhcmFtc19qc29uGAsgASgMEhgKEGJhY2tvZmZfY2ZnX2pzb24YDCABKAwSFgoOZGVsYXlfY2ZnX2pzb24YDSABKAwSEwoLdGltZW91dF9zZWMYDiABKAUSEQoJbWF4X3JldHJ5GA8gASgFIrcCChFSZXBvcnRFeGVjUmVxdWVzdBIoCgNjdHgYASABKAsyGy5mdXNpb24uY3Jvbi52MS5DYWxsQ29udGV4dBIQCghhc3lucV9pZBgCIAEoCRINCgVwaGFzZRgDIAEoCRIUCgdzdWNjZXNzGAQgASgISACIAQESGAoLZHVyYXRpb25fbXMYBSABKANIAYgBARIRCgllcnJvcl9tc2cYBiABKAkSEAoIc3RhcnRfYXQYByABKAkSDgoGZW5kX2F0GAggASgJEhcKD3dvcmtlcl9pbnN0YW5jZRgJIAEoCRITCgtvdXRwdXRfanNvbhgKIAEoDBIYCgtyZXRyeV9jb3VudBgLIAEoBUgCiAEBQgoKCF9zdWNjZXNzQg4KDF9kdXJhdGlvbl9tc0IOCgxfcmV0cnlfY291bnQiZQoRVXBzZXJ0VGFza1JlcXVlc3QSKAoDY3R4GAEgASgLMhsuZnVzaW9uLmNyb24udjEuQ2FsbENvbnRleHQSJgoEdGFzaxgCIAEoCzIYLmZ1c2lvbi5jcm9uLnYxLlRhc2tTcGVjIjEKElVwc2VydFRhc2tSZXNwb25zZRIKCgJpZBgBIAEoCRIPCgdqb2Jfa2V5GAIgASgJIlcKDkdldFRhc2tSZXF1ZXN0EigKA2N0eBgBIAEoCzIbLmZ1c2lvbi5jcm9uLnYxLkNhbGxDb250ZXh0Eg8KB2pvYl9rZXkYAiABKAkSCgoCaWQYAyABKAkifgoPR2V0VGFza1Jlc3BvbnNlEgoKAmlkGAEgASgJEg8KB2pvYl9rZXkYAiABKAkSDAoEbW9kZRgDIAEoCRIMCgRjcm9uGAQgASgJEgoKAnR6GAUgASgJEg8KB2VuYWJsZWQYBiABKAgSFQoNcmVnaXN0cnlfbG9jaxgHIAEoCCIHCgVFbXB0eTKnAQoMVGFza1JlZ2lzdHJ5Ek8KBlVwc2VydBIhLmZ1c2lvbi5jcm9uLnYxLlVwc2VydFRhc2tSZXF1ZXN0GiIuZnVzaW9uLmNyb24udjEuVXBzZXJ0VGFza1Jlc3BvbnNlEkYKA0dldBIeLmZ1c2lvbi5jcm9uLnYxLkdldFRhc2tSZXF1ZXN0Gh8uZnVzaW9uLmNyb24udjEuR2V0VGFza1Jlc3BvbnNlMlYKDEV4ZWNSZXBvcnRlchJGCgpSZXBvcnRFeGVjEiEuZnVzaW9uLmNyb24udjEuUmVwb3J0RXhlY1JlcXVlc3QaFS5mdXNpb24uY3Jvbi52MS5FbXB0eUK1AQoSY29tLmZ1c2lvbi5jcm9uLnYxQhFUYXNrUmVnaXN0cnlQcm90b1ABWjJnaXRodWIuY29tL2VsZWNub3ZhL2Z1c2lvbi1ycGMtZ3JwYy9nby9jcm9uO2Nyb25wYqICA0ZDWKoCDkZ1c2lvbi5Dcm9uLlYxygIORnVzaW9uXENyb25cVjHiAhpGdXNpb25cQ3JvblxWMVxHUEJNZXRhZGF0YeoCEEZ1c2lvbjo6Q3Jvbjo6VjFiBnByb3RvMw");
 
 /**
  * @generated from message fusion.cron.v1.CallContext
@@ -277,6 +277,92 @@ export const UpsertTaskResponseSchema: GenMessage<UpsertTaskResponse> = /*@__PUR
   messageDesc(file_cron_task_registry, 4);
 
 /**
+ * @generated from message fusion.cron.v1.GetTaskRequest
+ */
+export type GetTaskRequest = Message<"fusion.cron.v1.GetTaskRequest"> & {
+  /**
+   * @generated from field: fusion.cron.v1.CallContext ctx = 1;
+   */
+  ctx?: CallContext | undefined;
+
+  /**
+   * 消费方业务键
+   *
+   * @generated from field: string job_key = 2;
+   */
+  jobKey: string;
+
+  /**
+   * Upsert返回的任务主键
+   *
+   * @generated from field: string id = 3;
+   */
+  id: string;
+};
+
+/**
+ * Describes the message fusion.cron.v1.GetTaskRequest.
+ * Use `create(GetTaskRequestSchema)` to create a new message.
+ */
+export const GetTaskRequestSchema: GenMessage<GetTaskRequest> = /*@__PURE__*/
+  messageDesc(file_cron_task_registry, 5);
+
+/**
+ * @generated from message fusion.cron.v1.GetTaskResponse
+ */
+export type GetTaskResponse = Message<"fusion.cron.v1.GetTaskResponse"> & {
+  /**
+   * 任务主键
+   *
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * @generated from field: string job_key = 2;
+   */
+  jobKey: string;
+
+  /**
+   * cron或once
+   *
+   * @generated from field: string mode = 3;
+   */
+  mode: string;
+
+  /**
+   * cron 表达式
+   *
+   * @generated from field: string cron = 4;
+   */
+  cron: string;
+
+  /**
+   * 时区
+   *
+   * @generated from field: string tz = 5;
+   */
+  tz: string;
+
+  /**
+   * @generated from field: bool enabled = 6;
+   */
+  enabled: boolean;
+
+  /**
+   * @generated from field: bool registry_lock = 7;
+   */
+  registryLock: boolean;
+};
+
+/**
+ * Describes the message fusion.cron.v1.GetTaskResponse.
+ * Use `create(GetTaskResponseSchema)` to create a new message.
+ */
+export const GetTaskResponseSchema: GenMessage<GetTaskResponse> = /*@__PURE__*/
+  messageDesc(file_cron_task_registry, 6);
+
+/**
  * @generated from message fusion.cron.v1.Empty
  */
 export type Empty = Message<"fusion.cron.v1.Empty"> & {
@@ -287,7 +373,7 @@ export type Empty = Message<"fusion.cron.v1.Empty"> & {
  * Use `create(EmptySchema)` to create a new message.
  */
 export const EmptySchema: GenMessage<Empty> = /*@__PURE__*/
-  messageDesc(file_cron_task_registry, 5);
+  messageDesc(file_cron_task_registry, 7);
 
 /**
  * @generated from service fusion.cron.v1.TaskRegistry
@@ -300,6 +386,14 @@ export const TaskRegistry: GenService<{
     methodKind: "unary";
     input: typeof UpsertTaskRequestSchema;
     output: typeof UpsertTaskResponseSchema;
+  },
+  /**
+   * @generated from rpc fusion.cron.v1.TaskRegistry.Get
+   */
+  get: {
+    methodKind: "unary";
+    input: typeof GetTaskRequestSchema;
+    output: typeof GetTaskResponseSchema;
   },
 }> = /*@__PURE__*/
   serviceDesc(file_cron_task_registry, 0);

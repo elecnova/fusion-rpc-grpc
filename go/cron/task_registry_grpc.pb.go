@@ -20,6 +20,7 @@ const _ = grpc.SupportPackageIsVersion9
 
 const (
 	TaskRegistry_Upsert_FullMethodName = "/fusion.cron.v1.TaskRegistry/Upsert"
+	TaskRegistry_Get_FullMethodName    = "/fusion.cron.v1.TaskRegistry/Get"
 )
 
 // TaskRegistryClient is the client API for TaskRegistry service.
@@ -27,6 +28,7 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type TaskRegistryClient interface {
 	Upsert(ctx context.Context, in *UpsertTaskRequest, opts ...grpc.CallOption) (*UpsertTaskResponse, error)
+	Get(ctx context.Context, in *GetTaskRequest, opts ...grpc.CallOption) (*GetTaskResponse, error)
 }
 
 type taskRegistryClient struct {
@@ -47,11 +49,22 @@ func (c *taskRegistryClient) Upsert(ctx context.Context, in *UpsertTaskRequest, 
 	return out, nil
 }
 
+func (c *taskRegistryClient) Get(ctx context.Context, in *GetTaskRequest, opts ...grpc.CallOption) (*GetTaskResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetTaskResponse)
+	err := c.cc.Invoke(ctx, TaskRegistry_Get_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // TaskRegistryServer is the server API for TaskRegistry service.
 // All implementations must embed UnimplementedTaskRegistryServer
 // for forward compatibility.
 type TaskRegistryServer interface {
 	Upsert(context.Context, *UpsertTaskRequest) (*UpsertTaskResponse, error)
+	Get(context.Context, *GetTaskRequest) (*GetTaskResponse, error)
 	mustEmbedUnimplementedTaskRegistryServer()
 }
 
@@ -64,6 +77,9 @@ type UnimplementedTaskRegistryServer struct{}
 
 func (UnimplementedTaskRegistryServer) Upsert(context.Context, *UpsertTaskRequest) (*UpsertTaskResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method Upsert not implemented")
+}
+func (UnimplementedTaskRegistryServer) Get(context.Context, *GetTaskRequest) (*GetTaskResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method Get not implemented")
 }
 func (UnimplementedTaskRegistryServer) mustEmbedUnimplementedTaskRegistryServer() {}
 func (UnimplementedTaskRegistryServer) testEmbeddedByValue()                      {}
@@ -104,6 +120,24 @@ func _TaskRegistry_Upsert_Handler(srv interface{}, ctx context.Context, dec func
 	return interceptor(ctx, in, info, handler)
 }
 
+func _TaskRegistry_Get_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetTaskRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(TaskRegistryServer).Get(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: TaskRegistry_Get_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(TaskRegistryServer).Get(ctx, req.(*GetTaskRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // TaskRegistry_ServiceDesc is the grpc.ServiceDesc for TaskRegistry service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -114,6 +148,10 @@ var TaskRegistry_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "Upsert",
 			Handler:    _TaskRegistry_Upsert_Handler,
+		},
+		{
+			MethodName: "Get",
+			Handler:    _TaskRegistry_Get_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
