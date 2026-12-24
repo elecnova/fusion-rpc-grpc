@@ -49,6 +49,10 @@ PROTOBUF_CONSTINIT ::google::protobuf::internal::ReflectionData
         {&::_pbi::kDescriptorMethods, &::descriptor_table_cron_2ftask_5fregistry_2eproto, /* tracker*/ nullptr,},
         // ::fusion::cron::v1::GetTaskResponse
         {&::_pbi::kDescriptorMethods, &::descriptor_table_cron_2ftask_5fregistry_2eproto, /* tracker*/ nullptr,},
+        // ::fusion::cron::v1::DeleteTaskRequest
+        {&::_pbi::kDescriptorMethods, &::descriptor_table_cron_2ftask_5fregistry_2eproto, /* tracker*/ nullptr,},
+        // ::fusion::cron::v1::EnableTaskRequest
+        {&::_pbi::kDescriptorMethods, &::descriptor_table_cron_2ftask_5fregistry_2eproto, /* tracker*/ nullptr,},
         // ::fusion::cron::v1::Empty
         {&::_pbi::kDescriptorMethods, &::descriptor_table_cron_2ftask_5fregistry_2eproto, /* tracker*/ nullptr,},
 };
@@ -652,7 +656,7 @@ constexpr auto Empty::_Internal::GenerateClassData() {
       &Empty::Clear, &Empty::ByteSizeLong, &Empty::_InternalSerialize,
 #endif  // PROTOBUF_CUSTOM_VTABLE
       PROTOBUF_FIELD_OFFSET(Empty, _impl_._cached_size_),
-      &file_reflection_data[7],
+      &file_reflection_data[9],
   };
 }
 struct EmptyGlobalsTypeInternal : ::_pbi::MessageGlobalsBase {
@@ -1249,6 +1253,274 @@ static_assert(PROTOBUF_FIELD_OFFSET(GetTaskRequestGlobalsTypeInternal, _default)
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
     PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const GetTaskRequestGlobalsTypeInternal GetTaskRequest_globals_
         PROTOBUF_MESSAGE_GLOBALS_SECTION(.data.rel.ro);
+class EnableTaskRequest::_Internal {
+ public:
+  using HasBits = decltype(::std::declval<EnableTaskRequest>()._impl_._has_bits_);
+  static constexpr ::int32_t kHasBitsOffset =
+      8 * PROTOBUF_FIELD_OFFSET(EnableTaskRequest, _impl_._has_bits_);
+
+  static constexpr EnableTaskRequest::ParseTableT_ GenerateParseTable(
+      const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL class_data);
+  static constexpr auto GenerateClassData();
+
+  static void* PROTOBUF_NONNULL PlacementNew(const void* PROTOBUF_NONNULL,
+                                      void* PROTOBUF_NONNULL mem,
+                                      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto NewImpl();
+};
+
+constexpr EnableTaskRequest::ParseTableT_ EnableTaskRequest::_Internal::GenerateParseTable(const ::_pbi::ClassData* class_data) {
+  return ParseTableT_{
+    {
+      PROTOBUF_FIELD_OFFSET(EnableTaskRequest, _impl_._has_bits_),
+      0, // no _extensions_
+      4, 24,  // max_field_number, fast_idx_mask
+      offsetof(ParseTableT_, field_lookup_table),
+      4294967280,  // skipmap
+      offsetof(ParseTableT_, field_entries),
+      4,  // num_field_entries
+      1,  // num_aux_entries
+      offsetof(ParseTableT_, aux_entries),
+      class_data,
+      nullptr,  // post_loop_handler
+      ::_pbi::TcParser::MpUnknownFields,  // fallback
+    }, {{
+      // bool enabled = 4 [json_name = "enabled"];
+      {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(EnableTaskRequest, _impl_.enabled_), 3>(),
+       {32, 3, 0,
+        PROTOBUF_FIELD_OFFSET(EnableTaskRequest, _impl_.enabled_)}},
+      // .fusion.cron.v1.CallContext ctx = 1 [json_name = "ctx"];
+      {::_pbi::TcParser::FastMcS1,
+       {10, 2, 0,
+        PROTOBUF_FIELD_OFFSET(EnableTaskRequest, _impl_.ctx_)}},
+      // string job_key = 2 [json_name = "jobKey"];
+      {::_pbi::TcParser::FastUS1,
+       {18, 0, 0,
+        PROTOBUF_FIELD_OFFSET(EnableTaskRequest, _impl_.job_key_)}},
+      // string id = 3 [json_name = "id"];
+      {::_pbi::TcParser::FastUS1,
+       {26, 1, 0,
+        PROTOBUF_FIELD_OFFSET(EnableTaskRequest, _impl_.id_)}},
+    }}, {{
+      65535, 65535
+    }}, {{
+      // .fusion.cron.v1.CallContext ctx = 1 [json_name = "ctx"];
+      {PROTOBUF_FIELD_OFFSET(EnableTaskRequest, _impl_.ctx_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvClassData)},
+      // string job_key = 2 [json_name = "jobKey"];
+      {PROTOBUF_FIELD_OFFSET(EnableTaskRequest, _impl_.job_key_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      // string id = 3 [json_name = "id"];
+      {PROTOBUF_FIELD_OFFSET(EnableTaskRequest, _impl_.id_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      // bool enabled = 4 [json_name = "enabled"];
+      {PROTOBUF_FIELD_OFFSET(EnableTaskRequest, _impl_.enabled_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    }},
+    {{
+        {::_pbi::FieldAuxClassData(), &::fusion::cron::v1::CallContext_globals_},
+    }},
+    {{
+      "\40\0\7\2\0\0\0\0"
+      "fusion.cron.v1.EnableTaskRequest"
+      "job_key"
+      "id"
+    }},
+  };
+}
+
+
+inline constexpr EnableTaskRequest::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    ::_pbi::ConstantInitialized) noexcept
+      : job_key_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        id_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        ctx_{nullptr},
+        enabled_{false} {}
+
+template <typename>
+constexpr EnableTaskRequest::EnableTaskRequest(::_pbi::ConstantInitialized,
+                       const ::_pbi::ClassData* PROTOBUF_NONNULL class_data)
+    : Super_(
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          class_data
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          ),
+      _impl_(internal_visibility(), ::_pbi::ConstantInitialized()) {
+}
+inline void* PROTOBUF_NONNULL EnableTaskRequest::_Internal::PlacementNew(
+    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
+  return ::new (mem) EnableTaskRequest(arena);
+}
+constexpr auto EnableTaskRequest::_Internal::NewImpl() {
+  return ::google::protobuf::internal::MessageCreator::CopyInit(sizeof(EnableTaskRequest), alignof(EnableTaskRequest));
+}
+constexpr auto EnableTaskRequest::_Internal::GenerateClassData() {
+  return ::google::protobuf::internal::ClassData{
+      nullptr,  // IsInitialized
+      &EnableTaskRequest::MergeImpl,
+      Super_::GetNewImpl<EnableTaskRequest>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+      &EnableTaskRequest::SharedDtor,
+      &Clear, &ByteSizeLong, &_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      PROTOBUF_FIELD_OFFSET(EnableTaskRequest, _impl_._cached_size_),
+      &file_reflection_data[8],
+  };
+}
+struct EnableTaskRequestGlobalsTypeInternal : ::_pbi::MessageGlobalsBase {
+  constexpr EnableTaskRequestGlobalsTypeInternal()
+      : MessageGlobalsBase(
+            ::_pbi::PrivateAccess::GenerateClassData<EnableTaskRequest>()),
+        _default(::_pbi::ConstantInitialized{}, GetClassData()),
+         _table(
+            ::_pbi::PrivateAccess::GenerateParseTable<EnableTaskRequest>(
+                GetClassData())) {}
+  ~EnableTaskRequestGlobalsTypeInternal() {}
+  union {
+    alignas(::_pbi::kMaxMessageAlignment) EnableTaskRequest _default;
+  };
+  decltype(::_pbi::PrivateAccess::GenerateParseTable<EnableTaskRequest>(
+      ::std::declval<const ::_pbi::ClassData*>())) _table;
+};
+static_assert(PROTOBUF_FIELD_OFFSET(EnableTaskRequestGlobalsTypeInternal, _default) ==
+              ::_pbi::MessageGlobalsBase::OffsetToDefault());
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const EnableTaskRequestGlobalsTypeInternal EnableTaskRequest_globals_
+        PROTOBUF_MESSAGE_GLOBALS_SECTION(.data.rel.ro);
+class DeleteTaskRequest::_Internal {
+ public:
+  using HasBits = decltype(::std::declval<DeleteTaskRequest>()._impl_._has_bits_);
+  static constexpr ::int32_t kHasBitsOffset =
+      8 * PROTOBUF_FIELD_OFFSET(DeleteTaskRequest, _impl_._has_bits_);
+
+  static constexpr DeleteTaskRequest::ParseTableT_ GenerateParseTable(
+      const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL class_data);
+  static constexpr auto GenerateClassData();
+
+  static void* PROTOBUF_NONNULL PlacementNew(const void* PROTOBUF_NONNULL,
+                                      void* PROTOBUF_NONNULL mem,
+                                      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto NewImpl();
+};
+
+constexpr DeleteTaskRequest::ParseTableT_ DeleteTaskRequest::_Internal::GenerateParseTable(const ::_pbi::ClassData* class_data) {
+  return ParseTableT_{
+    {
+      PROTOBUF_FIELD_OFFSET(DeleteTaskRequest, _impl_._has_bits_),
+      0, // no _extensions_
+      3, 24,  // max_field_number, fast_idx_mask
+      offsetof(ParseTableT_, field_lookup_table),
+      4294967288,  // skipmap
+      offsetof(ParseTableT_, field_entries),
+      3,  // num_field_entries
+      1,  // num_aux_entries
+      offsetof(ParseTableT_, aux_entries),
+      class_data,
+      nullptr,  // post_loop_handler
+      ::_pbi::TcParser::MpUnknownFields,  // fallback
+    }, {{
+      {::_pbi::TcParser::MiniParse, {}},
+      // .fusion.cron.v1.CallContext ctx = 1 [json_name = "ctx"];
+      {::_pbi::TcParser::FastMcS1,
+       {10, 2, 0,
+        PROTOBUF_FIELD_OFFSET(DeleteTaskRequest, _impl_.ctx_)}},
+      // string job_key = 2 [json_name = "jobKey"];
+      {::_pbi::TcParser::FastUS1,
+       {18, 0, 0,
+        PROTOBUF_FIELD_OFFSET(DeleteTaskRequest, _impl_.job_key_)}},
+      // string id = 3 [json_name = "id"];
+      {::_pbi::TcParser::FastUS1,
+       {26, 1, 0,
+        PROTOBUF_FIELD_OFFSET(DeleteTaskRequest, _impl_.id_)}},
+    }}, {{
+      65535, 65535
+    }}, {{
+      // .fusion.cron.v1.CallContext ctx = 1 [json_name = "ctx"];
+      {PROTOBUF_FIELD_OFFSET(DeleteTaskRequest, _impl_.ctx_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvClassData)},
+      // string job_key = 2 [json_name = "jobKey"];
+      {PROTOBUF_FIELD_OFFSET(DeleteTaskRequest, _impl_.job_key_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      // string id = 3 [json_name = "id"];
+      {PROTOBUF_FIELD_OFFSET(DeleteTaskRequest, _impl_.id_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+    }},
+    {{
+        {::_pbi::FieldAuxClassData(), &::fusion::cron::v1::CallContext_globals_},
+    }},
+    {{
+      "\40\0\7\2\0\0\0\0"
+      "fusion.cron.v1.DeleteTaskRequest"
+      "job_key"
+      "id"
+    }},
+  };
+}
+
+
+inline constexpr DeleteTaskRequest::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    ::_pbi::ConstantInitialized) noexcept
+      : job_key_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        id_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        ctx_{nullptr} {}
+
+template <typename>
+constexpr DeleteTaskRequest::DeleteTaskRequest(::_pbi::ConstantInitialized,
+                       const ::_pbi::ClassData* PROTOBUF_NONNULL class_data)
+    : Super_(
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          class_data
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          ),
+      _impl_(internal_visibility(), ::_pbi::ConstantInitialized()) {
+}
+inline void* PROTOBUF_NONNULL DeleteTaskRequest::_Internal::PlacementNew(
+    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
+  return ::new (mem) DeleteTaskRequest(arena);
+}
+constexpr auto DeleteTaskRequest::_Internal::NewImpl() {
+  return ::google::protobuf::internal::MessageCreator::CopyInit(sizeof(DeleteTaskRequest), alignof(DeleteTaskRequest));
+}
+constexpr auto DeleteTaskRequest::_Internal::GenerateClassData() {
+  return ::google::protobuf::internal::ClassData{
+      nullptr,  // IsInitialized
+      &DeleteTaskRequest::MergeImpl,
+      Super_::GetNewImpl<DeleteTaskRequest>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+      &DeleteTaskRequest::SharedDtor,
+      &Clear, &ByteSizeLong, &_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      PROTOBUF_FIELD_OFFSET(DeleteTaskRequest, _impl_._cached_size_),
+      &file_reflection_data[7],
+  };
+}
+struct DeleteTaskRequestGlobalsTypeInternal : ::_pbi::MessageGlobalsBase {
+  constexpr DeleteTaskRequestGlobalsTypeInternal()
+      : MessageGlobalsBase(
+            ::_pbi::PrivateAccess::GenerateClassData<DeleteTaskRequest>()),
+        _default(::_pbi::ConstantInitialized{}, GetClassData()),
+         _table(
+            ::_pbi::PrivateAccess::GenerateParseTable<DeleteTaskRequest>(
+                GetClassData())) {}
+  ~DeleteTaskRequestGlobalsTypeInternal() {}
+  union {
+    alignas(::_pbi::kMaxMessageAlignment) DeleteTaskRequest _default;
+  };
+  decltype(::_pbi::PrivateAccess::GenerateParseTable<DeleteTaskRequest>(
+      ::std::declval<const ::_pbi::ClassData*>())) _table;
+};
+static_assert(PROTOBUF_FIELD_OFFSET(DeleteTaskRequestGlobalsTypeInternal, _default) ==
+              ::_pbi::MessageGlobalsBase::OffsetToDefault());
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const DeleteTaskRequestGlobalsTypeInternal DeleteTaskRequest_globals_
+        PROTOBUF_MESSAGE_GLOBALS_SECTION(.data.rel.ro);
 }  // namespace v1
 }  // namespace cron
 }  // namespace fusion
@@ -1364,6 +1636,26 @@ const ::uint32_t
         4,
         5,
         6,
+        0x081, // bitmap
+        PROTOBUF_FIELD_OFFSET(::fusion::cron::v1::DeleteTaskRequest, _impl_._has_bits_),
+        6, // hasbit index offset
+        PROTOBUF_FIELD_OFFSET(::fusion::cron::v1::DeleteTaskRequest, _impl_.ctx_),
+        PROTOBUF_FIELD_OFFSET(::fusion::cron::v1::DeleteTaskRequest, _impl_.job_key_),
+        PROTOBUF_FIELD_OFFSET(::fusion::cron::v1::DeleteTaskRequest, _impl_.id_),
+        2,
+        0,
+        1,
+        0x081, // bitmap
+        PROTOBUF_FIELD_OFFSET(::fusion::cron::v1::EnableTaskRequest, _impl_._has_bits_),
+        7, // hasbit index offset
+        PROTOBUF_FIELD_OFFSET(::fusion::cron::v1::EnableTaskRequest, _impl_.ctx_),
+        PROTOBUF_FIELD_OFFSET(::fusion::cron::v1::EnableTaskRequest, _impl_.job_key_),
+        PROTOBUF_FIELD_OFFSET(::fusion::cron::v1::EnableTaskRequest, _impl_.id_),
+        PROTOBUF_FIELD_OFFSET(::fusion::cron::v1::EnableTaskRequest, _impl_.enabled_),
+        2,
+        0,
+        1,
+        3,
         0x000, // bitmap
 };
 
@@ -1376,7 +1668,9 @@ static const ::_pbi::MigrationSchema
         {72, sizeof(::fusion::cron::v1::UpsertTaskResponse)},
         {79, sizeof(::fusion::cron::v1::GetTaskRequest)},
         {88, sizeof(::fusion::cron::v1::GetTaskResponse)},
-        {105, sizeof(::fusion::cron::v1::Empty)},
+        {105, sizeof(::fusion::cron::v1::DeleteTaskRequest)},
+        {114, sizeof(::fusion::cron::v1::EnableTaskRequest)},
+        {125, sizeof(::fusion::cron::v1::Empty)},
 };
 static const ::_pbi::MessageGlobalsBase* PROTOBUF_NONNULL const
     file_message_globals[] = {
@@ -1387,6 +1681,8 @@ static const ::_pbi::MessageGlobalsBase* PROTOBUF_NONNULL const
         &::fusion::cron::v1::UpsertTaskResponse_globals_,
         &::fusion::cron::v1::GetTaskRequest_globals_,
         &::fusion::cron::v1::GetTaskResponse_globals_,
+        &::fusion::cron::v1::DeleteTaskRequest_globals_,
+        &::fusion::cron::v1::EnableTaskRequest_globals_,
         &::fusion::cron::v1::Empty_globals_,
 };
 const char descriptor_table_protodef_cron_2ftask_5fregistry_2eproto[] ABSL_ATTRIBUTE_SECTION_VARIABLE(
@@ -1426,30 +1722,40 @@ const char descriptor_table_protodef_cron_2ftask_5fregistry_2eproto[] ABSL_ATTRI
     "\030\002 \001(\tR\006jobKey\022\022\n\004mode\030\003 \001(\tR\004mode\022\022\n\004cr"
     "on\030\004 \001(\tR\004cron\022\016\n\002tz\030\005 \001(\tR\002tz\022\030\n\007enable"
     "d\030\006 \001(\010R\007enabled\022#\n\rregistry_lock\030\007 \001(\010R"
-    "\014registryLock\"\007\n\005Empty2\247\001\n\014TaskRegistry\022"
-    "O\n\006Upsert\022!.fusion.cron.v1.UpsertTaskReq"
-    "uest\032\".fusion.cron.v1.UpsertTaskResponse"
-    "\022F\n\003Get\022\036.fusion.cron.v1.GetTaskRequest\032"
-    "\037.fusion.cron.v1.GetTaskResponse2V\n\014Exec"
-    "Reporter\022F\n\nReportExec\022!.fusion.cron.v1."
-    "ReportExecRequest\032\025.fusion.cron.v1.Empty"
-    "B\265\001\n\022com.fusion.cron.v1B\021TaskRegistryPro"
-    "toP\001Z2github.com/elecnova/fusion-rpc-grp"
-    "c/go/cron;cronpb\242\002\003FCX\252\002\016Fusion.Cron.V1\312"
-    "\002\016Fusion\\Cron\\V1\342\002\032Fusion\\Cron\\V1\\GPBMet"
-    "adata\352\002\020Fusion::Cron::V1b\006proto3"
+    "\014registryLock\"k\n\021DeleteTaskRequest\022-\n\003ct"
+    "x\030\001 \001(\0132\033.fusion.cron.v1.CallContextR\003ct"
+    "x\022\027\n\007job_key\030\002 \001(\tR\006jobKey\022\016\n\002id\030\003 \001(\tR\002"
+    "id\"\205\001\n\021EnableTaskRequest\022-\n\003ctx\030\001 \001(\0132\033."
+    "fusion.cron.v1.CallContextR\003ctx\022\027\n\007job_k"
+    "ey\030\002 \001(\tR\006jobKey\022\016\n\002id\030\003 \001(\tR\002id\022\030\n\007enab"
+    "led\030\004 \001(\010R\007enabled\"\007\n\005Empty2\257\002\n\014TaskRegi"
+    "stry\022O\n\006Upsert\022!.fusion.cron.v1.UpsertTa"
+    "skRequest\032\".fusion.cron.v1.UpsertTaskRes"
+    "ponse\022F\n\003Get\022\036.fusion.cron.v1.GetTaskReq"
+    "uest\032\037.fusion.cron.v1.GetTaskResponse\022B\n"
+    "\006Delete\022!.fusion.cron.v1.DeleteTaskReque"
+    "st\032\025.fusion.cron.v1.Empty\022B\n\006Enable\022!.fu"
+    "sion.cron.v1.EnableTaskRequest\032\025.fusion."
+    "cron.v1.Empty2V\n\014ExecReporter\022F\n\nReportE"
+    "xec\022!.fusion.cron.v1.ReportExecRequest\032\025"
+    ".fusion.cron.v1.EmptyB\265\001\n\022com.fusion.cro"
+    "n.v1B\021TaskRegistryProtoP\001Z2github.com/el"
+    "ecnova/fusion-rpc-grpc/go/cron;cronpb\242\002\003"
+    "FCX\252\002\016Fusion.Cron.V1\312\002\016Fusion\\Cron\\V1\342\002\032"
+    "Fusion\\Cron\\V1\\GPBMetadata\352\002\020Fusion::Cro"
+    "n::V1b\006proto3"
 };
 static ::absl::once_flag descriptor_table_cron_2ftask_5fregistry_2eproto_once;
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_cron_2ftask_5fregistry_2eproto = {
     false,
     false,
-    1872,
+    2253,
     descriptor_table_protodef_cron_2ftask_5fregistry_2eproto,
     "cron/task_registry.proto",
     &descriptor_table_cron_2ftask_5fregistry_2eproto_once,
     nullptr,
     0,
-    8,
+    10,
     schemas,
     file_message_globals,
     TableStruct_cron_2ftask_5fregistry_2eproto::offsets,
@@ -3944,6 +4250,574 @@ void GetTaskResponse::InternalSwap(GetTaskResponse* PROTOBUF_RESTRICT PROTOBUF_N
 
 ::google::protobuf::Metadata GetTaskResponse::GetMetadata() const {
   return Super_::GetMetadataImpl(GetTaskResponse_globals_.class_data);
+}
+// ===================================================================
+
+DeleteTaskRequest::DeleteTaskRequest(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : Super_(arena, &DeleteTaskRequest_globals_.class_data) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : Super_(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:fusion.cron.v1.DeleteTaskRequest)
+}
+PROTOBUF_NDEBUG_INLINE DeleteTaskRequest::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+    [[maybe_unused]] const ::fusion::cron::v1::DeleteTaskRequest& from_msg)
+      : _has_bits_{from._has_bits_},
+        job_key_(arena, from.job_key_),
+        id_(arena, from.id_) {}
+
+DeleteTaskRequest::DeleteTaskRequest(
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
+    const DeleteTaskRequest& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : Super_(arena, &DeleteTaskRequest_globals_.class_data) {
+
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : Super_(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  DeleteTaskRequest& this_ [[maybe_unused]] = *this;
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+  ::uint32_t cached_has_bits = _impl_._has_bits_[0];
+  _impl_.ctx_ = (CheckHasBit(cached_has_bits, 0x00000004U))
+                 ? Super_::CopyConstruct(arena, *from._impl_.ctx_)
+                 : nullptr;
+
+  // @@protoc_insertion_point(copy_constructor:fusion.cron.v1.DeleteTaskRequest)
+}
+PROTOBUF_NDEBUG_INLINE DeleteTaskRequest::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+      : job_key_(arena),
+        id_(arena) {}
+
+inline void DeleteTaskRequest::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+  _impl_.ctx_ = {};
+}
+DeleteTaskRequest::~DeleteTaskRequest() {
+  // @@protoc_insertion_point(destructor:fusion.cron.v1.DeleteTaskRequest)
+  SharedDtor(*this);
+}
+PROTOBUF_NO_CUSTOM_VTABLE_INLINE void DeleteTaskRequest::SharedDtor(
+    MessageLite& self) {
+  DeleteTaskRequest& this_ = static_cast<DeleteTaskRequest&>(self);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(!::_pbi::HasArena(this_));
+  this_._impl_.job_key_.Destroy();
+  this_._impl_.id_.Destroy();
+  delete this_._impl_.ctx_;
+  this_._impl_.~Impl_();
+}
+
+PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+DeleteTaskRequest::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&DeleteTaskRequest_globals_);
+  ::google::protobuf::internal::PrefetchToLocalCache(
+      ::google::protobuf::internal::MessageGlobalsBase::ToParseTableBase(&DeleteTaskRequest_globals_));
+  return &DeleteTaskRequest_globals_.class_data;
+}
+PROTOBUF_NO_CUSTOM_VTABLE_INLINE
+void DeleteTaskRequest::Clear(MessageLite& base) {
+  DeleteTaskRequest& this_ = static_cast<DeleteTaskRequest&>(base);
+
+  // @@protoc_insertion_point(message_clear_start:fusion.cron.v1.DeleteTaskRequest)
+  ::google::protobuf::internal::TSanWrite(&this_._impl_);
+  ::uint32_t cached_has_bits [[maybe_unused]] = 0;
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      this_._impl_.job_key_.ClearNonDefaultToEmpty();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      this_._impl_.id_.ClearNonDefaultToEmpty();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      ABSL_DCHECK(this_._impl_.ctx_ != nullptr);
+      this_._impl_.ctx_->Clear();
+    }
+  }
+  this_._impl_._has_bits_.Clear();
+  this_._internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+#if !defined(PROTOBUF_CUSTOM_VTABLE)
+PROTOBUF_NOINLINE void DeleteTaskRequest::Clear() { Clear(*this); }
+#endif  // PROTOBUF_CUSTOM_VTABLE
+
+PROTOBUF_NO_CUSTOM_VTABLE_INLINE
+::uint8_t* PROTOBUF_NULLABLE DeleteTaskRequest::_InternalSerialize(
+    const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NULLABLE target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
+  const DeleteTaskRequest& this_ = static_cast<const DeleteTaskRequest&>(base);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(serialize_to_array_start:fusion.cron.v1.DeleteTaskRequest)
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
+    // .fusion.cron.v1.CallContext ctx = 1 [json_name = "ctx"];
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      {
+        auto* sub = this_._impl_.ctx_;
+        target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+            1, *sub, sub->GetCachedSize(), target, stream);
+      }
+    }
+
+    // string job_key = 2 [json_name = "jobKey"];
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      if (!this_._internal_job_key().empty()) {
+        const ::std::string& _s = this_._internal_job_key();
+        ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+            _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "fusion.cron.v1.DeleteTaskRequest.job_key");
+        target = stream->WriteStringMaybeAliased(2, _s, target);
+      }
+    }
+
+    // string id = 3 [json_name = "id"];
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      if (!this_._internal_id().empty()) {
+        const ::std::string& _s = this_._internal_id();
+        ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+            _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "fusion.cron.v1.DeleteTaskRequest.id");
+        target = stream->WriteStringMaybeAliased(3, _s, target);
+      }
+    }
+
+  }
+  if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+    target =
+        ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+            this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:fusion.cron.v1.DeleteTaskRequest)
+  return target;
+}
+#if !defined(PROTOBUF_CUSTOM_VTABLE)
+::uint8_t* PROTOBUF_NULLABLE DeleteTaskRequest::_InternalSerialize(
+    ::uint8_t* PROTOBUF_NULLABLE target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+  return _InternalSerialize(*this, target, stream);
+}
+#endif  // !PROTOBUF_CUSTOM_VTABLE
+
+PROTOBUF_NO_CUSTOM_VTABLE_INLINE
+::size_t DeleteTaskRequest::ByteSizeLong(const MessageLite& base) {
+  const DeleteTaskRequest& this_ = static_cast<const DeleteTaskRequest&>(base);
+  // @@protoc_insertion_point(message_byte_size_start:fusion.cron.v1.DeleteTaskRequest)
+  ::size_t total_size = 0;
+
+  ::uint32_t cached_has_bits [[maybe_unused]] = 0;
+
+  ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+  cached_has_bits = this_._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
+    // string job_key = 2 [json_name = "jobKey"];
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      if (!this_._internal_job_key().empty()) {
+        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                        this_._internal_job_key());
+      }
+    }
+    // string id = 3 [json_name = "id"];
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      if (!this_._internal_id().empty()) {
+        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                        this_._internal_id());
+      }
+    }
+    // .fusion.cron.v1.CallContext ctx = 1 [json_name = "ctx"];
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      total_size +=
+          1 + ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.ctx_);
+    }
+  }
+  return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                             &this_._impl_._cached_size_);
+}
+#if !defined(PROTOBUF_CUSTOM_VTABLE)
+::size_t DeleteTaskRequest::ByteSizeLong() const { return ByteSizeLong(*this); }
+#endif  // !PROTOBUF_CUSTOM_VTABLE
+
+void DeleteTaskRequest::MergeImpl(::google::protobuf::MessageLite& to_msg,
+                      const ::google::protobuf::MessageLite& from_msg) {
+  DeleteTaskRequest& this_ = static_cast<DeleteTaskRequest&>(to_msg);
+  auto& from = static_cast<const DeleteTaskRequest&>(from_msg);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    from.CheckHasBitConsistency();
+  }
+  ::google::protobuf::Arena* arena = this_.GetArena();
+  // @@protoc_insertion_point(class_specific_merge_from_start:fusion.cron.v1.DeleteTaskRequest)
+  ABSL_DCHECK_NE(&from, &this_);
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      if (!from._internal_job_key().empty()) {
+        this_._internal_set_job_key(from._internal_job_key());
+      } else if (this_._impl_.job_key_.IsDefault()) {
+        this_._internal_set_job_key("");
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      if (!from._internal_id().empty()) {
+        this_._internal_set_id(from._internal_id());
+      } else if (this_._impl_.id_.IsDefault()) {
+        this_._internal_set_id("");
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      ABSL_DCHECK(from._impl_.ctx_ != nullptr);
+      {
+        auto*& sub = this_._impl_.ctx_;
+        if (sub == nullptr) {
+          sub = Super_::CopyConstruct(arena, *from._impl_.ctx_);
+        } else {
+          sub->MergeFrom(*from._impl_.ctx_);
+        }
+      }
+    }
+  }
+  this_._impl_._has_bits_[0] |= cached_has_bits;
+  this_._internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+
+void DeleteTaskRequest::CopyFrom(const DeleteTaskRequest& from) {
+  // @@protoc_insertion_point(class_specific_copy_from_start:fusion.cron.v1.DeleteTaskRequest)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void DeleteTaskRequest::InternalSwap(DeleteTaskRequest* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
+  using ::std::swap;
+  auto* arena = GetArena();
+  ABSL_DCHECK_EQ(arena, other->GetArena());
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.job_key_, &other->_impl_.job_key_, arena);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.id_, &other->_impl_.id_, arena);
+  swap(_impl_.ctx_, other->_impl_.ctx_);
+}
+
+::google::protobuf::Metadata DeleteTaskRequest::GetMetadata() const {
+  return Super_::GetMetadataImpl(DeleteTaskRequest_globals_.class_data);
+}
+// ===================================================================
+
+EnableTaskRequest::EnableTaskRequest(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : Super_(arena, &EnableTaskRequest_globals_.class_data) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : Super_(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:fusion.cron.v1.EnableTaskRequest)
+}
+PROTOBUF_NDEBUG_INLINE EnableTaskRequest::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+    [[maybe_unused]] const ::fusion::cron::v1::EnableTaskRequest& from_msg)
+      : _has_bits_{from._has_bits_},
+        job_key_(arena, from.job_key_),
+        id_(arena, from.id_) {}
+
+EnableTaskRequest::EnableTaskRequest(
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
+    const EnableTaskRequest& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : Super_(arena, &EnableTaskRequest_globals_.class_data) {
+
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : Super_(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  EnableTaskRequest& this_ [[maybe_unused]] = *this;
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+  ::uint32_t cached_has_bits = _impl_._has_bits_[0];
+  _impl_.ctx_ = (CheckHasBit(cached_has_bits, 0x00000004U))
+                 ? Super_::CopyConstruct(arena, *from._impl_.ctx_)
+                 : nullptr;
+  _impl_.enabled_ = from._impl_.enabled_;
+
+  // @@protoc_insertion_point(copy_constructor:fusion.cron.v1.EnableTaskRequest)
+}
+PROTOBUF_NDEBUG_INLINE EnableTaskRequest::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+      : job_key_(arena),
+        id_(arena) {}
+
+inline void EnableTaskRequest::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+  ::memset(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, ctx_),
+           0,
+           offsetof(Impl_, enabled_) -
+               offsetof(Impl_, ctx_) +
+               sizeof(Impl_::enabled_));
+}
+EnableTaskRequest::~EnableTaskRequest() {
+  // @@protoc_insertion_point(destructor:fusion.cron.v1.EnableTaskRequest)
+  SharedDtor(*this);
+}
+PROTOBUF_NO_CUSTOM_VTABLE_INLINE void EnableTaskRequest::SharedDtor(
+    MessageLite& self) {
+  EnableTaskRequest& this_ = static_cast<EnableTaskRequest&>(self);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(!::_pbi::HasArena(this_));
+  this_._impl_.job_key_.Destroy();
+  this_._impl_.id_.Destroy();
+  delete this_._impl_.ctx_;
+  this_._impl_.~Impl_();
+}
+
+PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+EnableTaskRequest::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&EnableTaskRequest_globals_);
+  ::google::protobuf::internal::PrefetchToLocalCache(
+      ::google::protobuf::internal::MessageGlobalsBase::ToParseTableBase(&EnableTaskRequest_globals_));
+  return &EnableTaskRequest_globals_.class_data;
+}
+PROTOBUF_NO_CUSTOM_VTABLE_INLINE
+void EnableTaskRequest::Clear(MessageLite& base) {
+  EnableTaskRequest& this_ = static_cast<EnableTaskRequest&>(base);
+
+  // @@protoc_insertion_point(message_clear_start:fusion.cron.v1.EnableTaskRequest)
+  ::google::protobuf::internal::TSanWrite(&this_._impl_);
+  ::uint32_t cached_has_bits [[maybe_unused]] = 0;
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x00000007U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      this_._impl_.job_key_.ClearNonDefaultToEmpty();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      this_._impl_.id_.ClearNonDefaultToEmpty();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      ABSL_DCHECK(this_._impl_.ctx_ != nullptr);
+      this_._impl_.ctx_->Clear();
+    }
+  }
+  this_._impl_.enabled_ = false;
+  this_._impl_._has_bits_.Clear();
+  this_._internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+#if !defined(PROTOBUF_CUSTOM_VTABLE)
+PROTOBUF_NOINLINE void EnableTaskRequest::Clear() { Clear(*this); }
+#endif  // PROTOBUF_CUSTOM_VTABLE
+
+PROTOBUF_NO_CUSTOM_VTABLE_INLINE
+::uint8_t* PROTOBUF_NULLABLE EnableTaskRequest::_InternalSerialize(
+    const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NULLABLE target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
+  const EnableTaskRequest& this_ = static_cast<const EnableTaskRequest&>(base);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(serialize_to_array_start:fusion.cron.v1.EnableTaskRequest)
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
+    // .fusion.cron.v1.CallContext ctx = 1 [json_name = "ctx"];
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      {
+        auto* sub = this_._impl_.ctx_;
+        target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+            1, *sub, sub->GetCachedSize(), target, stream);
+      }
+    }
+
+    // string job_key = 2 [json_name = "jobKey"];
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      if (!this_._internal_job_key().empty()) {
+        const ::std::string& _s = this_._internal_job_key();
+        ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+            _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "fusion.cron.v1.EnableTaskRequest.job_key");
+        target = stream->WriteStringMaybeAliased(2, _s, target);
+      }
+    }
+
+    // string id = 3 [json_name = "id"];
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      if (!this_._internal_id().empty()) {
+        const ::std::string& _s = this_._internal_id();
+        ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+            _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "fusion.cron.v1.EnableTaskRequest.id");
+        target = stream->WriteStringMaybeAliased(3, _s, target);
+      }
+    }
+
+    // bool enabled = 4 [json_name = "enabled"];
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      if (this_._internal_enabled() != 0) {
+        target = stream->EnsureSpace(target);
+        target = ::_pbi::WireFormatLite::WriteBoolToArray(
+            4, this_._internal_enabled(), target);
+      }
+    }
+
+  }
+  if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+    target =
+        ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+            this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:fusion.cron.v1.EnableTaskRequest)
+  return target;
+}
+#if !defined(PROTOBUF_CUSTOM_VTABLE)
+::uint8_t* PROTOBUF_NULLABLE EnableTaskRequest::_InternalSerialize(
+    ::uint8_t* PROTOBUF_NULLABLE target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+  return _InternalSerialize(*this, target, stream);
+}
+#endif  // !PROTOBUF_CUSTOM_VTABLE
+
+PROTOBUF_NO_CUSTOM_VTABLE_INLINE
+::size_t EnableTaskRequest::ByteSizeLong(const MessageLite& base) {
+  const EnableTaskRequest& this_ = static_cast<const EnableTaskRequest&>(base);
+  // @@protoc_insertion_point(message_byte_size_start:fusion.cron.v1.EnableTaskRequest)
+  ::size_t total_size = 0;
+
+  ::uint32_t cached_has_bits [[maybe_unused]] = 0;
+
+  ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+  cached_has_bits = this_._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
+    // string job_key = 2 [json_name = "jobKey"];
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      if (!this_._internal_job_key().empty()) {
+        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                        this_._internal_job_key());
+      }
+    }
+    // string id = 3 [json_name = "id"];
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      if (!this_._internal_id().empty()) {
+        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                        this_._internal_id());
+      }
+    }
+    // .fusion.cron.v1.CallContext ctx = 1 [json_name = "ctx"];
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      total_size +=
+          1 + ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.ctx_);
+    }
+    // bool enabled = 4 [json_name = "enabled"];
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      if (this_._internal_enabled() != 0) {
+        total_size += 2;
+      }
+    }
+  }
+  return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                             &this_._impl_._cached_size_);
+}
+#if !defined(PROTOBUF_CUSTOM_VTABLE)
+::size_t EnableTaskRequest::ByteSizeLong() const { return ByteSizeLong(*this); }
+#endif  // !PROTOBUF_CUSTOM_VTABLE
+
+void EnableTaskRequest::MergeImpl(::google::protobuf::MessageLite& to_msg,
+                      const ::google::protobuf::MessageLite& from_msg) {
+  EnableTaskRequest& this_ = static_cast<EnableTaskRequest&>(to_msg);
+  auto& from = static_cast<const EnableTaskRequest&>(from_msg);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    from.CheckHasBitConsistency();
+  }
+  ::google::protobuf::Arena* arena = this_.GetArena();
+  // @@protoc_insertion_point(class_specific_merge_from_start:fusion.cron.v1.EnableTaskRequest)
+  ABSL_DCHECK_NE(&from, &this_);
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      if (!from._internal_job_key().empty()) {
+        this_._internal_set_job_key(from._internal_job_key());
+      } else if (this_._impl_.job_key_.IsDefault()) {
+        this_._internal_set_job_key("");
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      if (!from._internal_id().empty()) {
+        this_._internal_set_id(from._internal_id());
+      } else if (this_._impl_.id_.IsDefault()) {
+        this_._internal_set_id("");
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      ABSL_DCHECK(from._impl_.ctx_ != nullptr);
+      {
+        auto*& sub = this_._impl_.ctx_;
+        if (sub == nullptr) {
+          sub = Super_::CopyConstruct(arena, *from._impl_.ctx_);
+        } else {
+          sub->MergeFrom(*from._impl_.ctx_);
+        }
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      if (from._internal_enabled() != 0) {
+        this_._impl_.enabled_ = from._impl_.enabled_;
+      }
+    }
+  }
+  this_._impl_._has_bits_[0] |= cached_has_bits;
+  this_._internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+
+void EnableTaskRequest::CopyFrom(const EnableTaskRequest& from) {
+  // @@protoc_insertion_point(class_specific_copy_from_start:fusion.cron.v1.EnableTaskRequest)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void EnableTaskRequest::InternalSwap(EnableTaskRequest* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
+  using ::std::swap;
+  auto* arena = GetArena();
+  ABSL_DCHECK_EQ(arena, other->GetArena());
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.job_key_, &other->_impl_.job_key_, arena);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.id_, &other->_impl_.id_, arena);
+  ::google::protobuf::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(EnableTaskRequest, _impl_.enabled_)
+      + sizeof(EnableTaskRequest::_impl_.enabled_)
+      - PROTOBUF_FIELD_OFFSET(EnableTaskRequest, _impl_.ctx_)>(
+          reinterpret_cast<char*>(&_impl_.ctx_),
+          reinterpret_cast<char*>(&other->_impl_.ctx_));
+}
+
+::google::protobuf::Metadata EnableTaskRequest::GetMetadata() const {
+  return Super_::GetMetadataImpl(EnableTaskRequest_globals_.class_data);
 }
 // ===================================================================
 

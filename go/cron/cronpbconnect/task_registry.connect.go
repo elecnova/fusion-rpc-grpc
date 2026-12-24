@@ -30,6 +30,10 @@ const (
 	TaskRegistryUpsertProcedure = "/fusion.cron.v1.TaskRegistry/Upsert"
 	// TaskRegistryGetProcedure is the procedure name of the TaskRegistry's Get RPC.
 	TaskRegistryGetProcedure = "/fusion.cron.v1.TaskRegistry/Get"
+	// TaskRegistryDeleteProcedure is the procedure name of the TaskRegistry's Delete RPC.
+	TaskRegistryDeleteProcedure = "/fusion.cron.v1.TaskRegistry/Delete"
+	// TaskRegistryEnableProcedure is the procedure name of the TaskRegistry's Enable RPC.
+	TaskRegistryEnableProcedure = "/fusion.cron.v1.TaskRegistry/Enable"
 	// ExecReporterReportExecProcedure is the procedure name of the ExecReporter's ReportExec RPC.
 	ExecReporterReportExecProcedure = "/fusion.cron.v1.ExecReporter/ReportExec"
 )
@@ -49,12 +53,28 @@ var (
 			Procedure:  TaskRegistryGetProcedure,
 		}
 	})
+	taskRegistryDeleteSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     cron.File_cron_task_registry_proto.Services().ByName("TaskRegistry").Methods().ByName("Delete"),
+			Procedure:  TaskRegistryDeleteProcedure,
+		}
+	})
+	taskRegistryEnableSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     cron.File_cron_task_registry_proto.Services().ByName("TaskRegistry").Methods().ByName("Enable"),
+			Procedure:  TaskRegistryEnableProcedure,
+		}
+	})
 )
 
 // TaskRegistryClient is a client for the fusion.cron.v1.TaskRegistry service.
 type TaskRegistryClient interface {
 	Upsert(context.Context, *cron.UpsertTaskRequest) (*cron.UpsertTaskResponse, error)
 	Get(context.Context, *cron.GetTaskRequest) (*cron.GetTaskResponse, error)
+	Delete(context.Context, *cron.DeleteTaskRequest) (*cron.Empty, error)
+	Enable(context.Context, *cron.EnableTaskRequest) (*cron.Empty, error)
 }
 
 // NewTaskRegistryClient constructs a client for the fusion.cron.v1.TaskRegistry service. Multiple
@@ -67,6 +87,8 @@ func NewTaskRegistryClient(client *connect.Client) TaskRegistryClient {
 type TaskRegistryHandler interface {
 	Upsert(context.Context, *cron.UpsertTaskRequest) (*cron.UpsertTaskResponse, error)
 	Get(context.Context, *cron.GetTaskRequest) (*cron.GetTaskResponse, error)
+	Delete(context.Context, *cron.DeleteTaskRequest) (*cron.Empty, error)
+	Enable(context.Context, *cron.EnableTaskRequest) (*cron.Empty, error)
 }
 
 // RegisterTaskRegistryHandler registers svc as the fusion.cron.v1.TaskRegistry implementation on
@@ -76,6 +98,8 @@ func RegisterTaskRegistryHandler(server *connect.Server, svc TaskRegistryHandler
 	server.Register(
 		connect.Method{Spec: taskRegistryUpsertSpec(), Handler: adapter.upsert},
 		connect.Method{Spec: taskRegistryGetSpec(), Handler: adapter.get},
+		connect.Method{Spec: taskRegistryDeleteSpec(), Handler: adapter.delete},
+		connect.Method{Spec: taskRegistryEnableSpec(), Handler: adapter.enable},
 	)
 }
 
@@ -88,6 +112,14 @@ func (UnimplementedTaskRegistryHandler) Upsert(context.Context, *cron.UpsertTask
 
 func (UnimplementedTaskRegistryHandler) Get(context.Context, *cron.GetTaskRequest) (*cron.GetTaskResponse, error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, "fusion.cron.v1.TaskRegistry.Get is not implemented")
+}
+
+func (UnimplementedTaskRegistryHandler) Delete(context.Context, *cron.DeleteTaskRequest) (*cron.Empty, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "fusion.cron.v1.TaskRegistry.Delete is not implemented")
+}
+
+func (UnimplementedTaskRegistryHandler) Enable(context.Context, *cron.EnableTaskRequest) (*cron.Empty, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "fusion.cron.v1.TaskRegistry.Enable is not implemented")
 }
 
 type taskRegistryClient struct {
@@ -105,6 +137,22 @@ func (c *taskRegistryClient) Upsert(ctx context.Context, req *cron.UpsertTaskReq
 func (c *taskRegistryClient) Get(ctx context.Context, req *cron.GetTaskRequest) (*cron.GetTaskResponse, error) {
 	var res cron.GetTaskResponse
 	if err := c.client.CallUnary(ctx, taskRegistryGetSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *taskRegistryClient) Delete(ctx context.Context, req *cron.DeleteTaskRequest) (*cron.Empty, error) {
+	var res cron.Empty
+	if err := c.client.CallUnary(ctx, taskRegistryDeleteSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *taskRegistryClient) Enable(ctx context.Context, req *cron.EnableTaskRequest) (*cron.Empty, error) {
+	var res cron.Empty
+	if err := c.client.CallUnary(ctx, taskRegistryEnableSpec(), req, &res); err != nil {
 		return nil, err
 	}
 	return &res, nil
@@ -130,6 +178,30 @@ func (h taskRegistryHandler) get(ctx context.Context, _ connect.Spec, stream con
 		return err
 	}
 	res, err := h.svc.Get(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h taskRegistryHandler) delete(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req cron.DeleteTaskRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.Delete(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h taskRegistryHandler) enable(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req cron.EnableTaskRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.Enable(ctx, &req)
 	if err != nil {
 		return err
 	}

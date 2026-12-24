@@ -609,6 +609,134 @@ func (x *GetTaskResponse) GetRegistryLock() bool {
 	return false
 }
 
+type DeleteTaskRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ctx           *CallContext           `protobuf:"bytes,1,opt,name=ctx,proto3" json:"ctx,omitempty"`
+	JobKey        string                 `protobuf:"bytes,2,opt,name=job_key,json=jobKey,proto3" json:"job_key,omitempty"` // 消费方业务键
+	Id            string                 `protobuf:"bytes,3,opt,name=id,proto3" json:"id,omitempty"`                       // 任务id
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteTaskRequest) Reset() {
+	*x = DeleteTaskRequest{}
+	mi := &file_cron_task_registry_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteTaskRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteTaskRequest) ProtoMessage() {}
+
+func (x *DeleteTaskRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_cron_task_registry_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteTaskRequest.ProtoReflect.Descriptor instead.
+func (*DeleteTaskRequest) Descriptor() ([]byte, []int) {
+	return file_cron_task_registry_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *DeleteTaskRequest) GetCtx() *CallContext {
+	if x != nil {
+		return x.Ctx
+	}
+	return nil
+}
+
+func (x *DeleteTaskRequest) GetJobKey() string {
+	if x != nil {
+		return x.JobKey
+	}
+	return ""
+}
+
+func (x *DeleteTaskRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type EnableTaskRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ctx           *CallContext           `protobuf:"bytes,1,opt,name=ctx,proto3" json:"ctx,omitempty"`
+	JobKey        string                 `protobuf:"bytes,2,opt,name=job_key,json=jobKey,proto3" json:"job_key,omitempty"` // 消费方业务键
+	Id            string                 `protobuf:"bytes,3,opt,name=id,proto3" json:"id,omitempty"`                       // 任务id
+	Enabled       bool                   `protobuf:"varint,4,opt,name=enabled,proto3" json:"enabled,omitempty"`            // true启用 false停用
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EnableTaskRequest) Reset() {
+	*x = EnableTaskRequest{}
+	mi := &file_cron_task_registry_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EnableTaskRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EnableTaskRequest) ProtoMessage() {}
+
+func (x *EnableTaskRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_cron_task_registry_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EnableTaskRequest.ProtoReflect.Descriptor instead.
+func (*EnableTaskRequest) Descriptor() ([]byte, []int) {
+	return file_cron_task_registry_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *EnableTaskRequest) GetCtx() *CallContext {
+	if x != nil {
+		return x.Ctx
+	}
+	return nil
+}
+
+func (x *EnableTaskRequest) GetJobKey() string {
+	if x != nil {
+		return x.JobKey
+	}
+	return ""
+}
+
+func (x *EnableTaskRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *EnableTaskRequest) GetEnabled() bool {
+	if x != nil {
+		return x.Enabled
+	}
+	return false
+}
+
 type Empty struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	unknownFields protoimpl.UnknownFields
@@ -617,7 +745,7 @@ type Empty struct {
 
 func (x *Empty) Reset() {
 	*x = Empty{}
-	mi := &file_cron_task_registry_proto_msgTypes[7]
+	mi := &file_cron_task_registry_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -629,7 +757,7 @@ func (x *Empty) String() string {
 func (*Empty) ProtoMessage() {}
 
 func (x *Empty) ProtoReflect() protoreflect.Message {
-	mi := &file_cron_task_registry_proto_msgTypes[7]
+	mi := &file_cron_task_registry_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -642,7 +770,7 @@ func (x *Empty) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Empty.ProtoReflect.Descriptor instead.
 func (*Empty) Descriptor() ([]byte, []int) {
-	return file_cron_task_registry_proto_rawDescGZIP(), []int{7}
+	return file_cron_task_registry_proto_rawDescGZIP(), []int{9}
 }
 
 var File_cron_task_registry_proto protoreflect.FileDescriptor
@@ -709,11 +837,22 @@ const file_cron_task_registry_proto_rawDesc = "" +
 	"\x04cron\x18\x04 \x01(\tR\x04cron\x12\x0e\n" +
 	"\x02tz\x18\x05 \x01(\tR\x02tz\x12\x18\n" +
 	"\aenabled\x18\x06 \x01(\bR\aenabled\x12#\n" +
-	"\rregistry_lock\x18\a \x01(\bR\fregistryLock\"\a\n" +
-	"\x05Empty2\xa7\x01\n" +
+	"\rregistry_lock\x18\a \x01(\bR\fregistryLock\"k\n" +
+	"\x11DeleteTaskRequest\x12-\n" +
+	"\x03ctx\x18\x01 \x01(\v2\x1b.fusion.cron.v1.CallContextR\x03ctx\x12\x17\n" +
+	"\ajob_key\x18\x02 \x01(\tR\x06jobKey\x12\x0e\n" +
+	"\x02id\x18\x03 \x01(\tR\x02id\"\x85\x01\n" +
+	"\x11EnableTaskRequest\x12-\n" +
+	"\x03ctx\x18\x01 \x01(\v2\x1b.fusion.cron.v1.CallContextR\x03ctx\x12\x17\n" +
+	"\ajob_key\x18\x02 \x01(\tR\x06jobKey\x12\x0e\n" +
+	"\x02id\x18\x03 \x01(\tR\x02id\x12\x18\n" +
+	"\aenabled\x18\x04 \x01(\bR\aenabled\"\a\n" +
+	"\x05Empty2\xaf\x02\n" +
 	"\fTaskRegistry\x12O\n" +
 	"\x06Upsert\x12!.fusion.cron.v1.UpsertTaskRequest\x1a\".fusion.cron.v1.UpsertTaskResponse\x12F\n" +
-	"\x03Get\x12\x1e.fusion.cron.v1.GetTaskRequest\x1a\x1f.fusion.cron.v1.GetTaskResponse2V\n" +
+	"\x03Get\x12\x1e.fusion.cron.v1.GetTaskRequest\x1a\x1f.fusion.cron.v1.GetTaskResponse\x12B\n" +
+	"\x06Delete\x12!.fusion.cron.v1.DeleteTaskRequest\x1a\x15.fusion.cron.v1.Empty\x12B\n" +
+	"\x06Enable\x12!.fusion.cron.v1.EnableTaskRequest\x1a\x15.fusion.cron.v1.Empty2V\n" +
 	"\fExecReporter\x12F\n" +
 	"\n" +
 	"ReportExec\x12!.fusion.cron.v1.ReportExecRequest\x1a\x15.fusion.cron.v1.EmptyB\xb5\x01\n" +
@@ -731,7 +870,7 @@ func file_cron_task_registry_proto_rawDescGZIP() []byte {
 	return file_cron_task_registry_proto_rawDescData
 }
 
-var file_cron_task_registry_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
+var file_cron_task_registry_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
 var file_cron_task_registry_proto_goTypes = []any{
 	(*CallContext)(nil),        // 0: fusion.cron.v1.CallContext
 	(*TaskSpec)(nil),           // 1: fusion.cron.v1.TaskSpec
@@ -740,24 +879,32 @@ var file_cron_task_registry_proto_goTypes = []any{
 	(*UpsertTaskResponse)(nil), // 4: fusion.cron.v1.UpsertTaskResponse
 	(*GetTaskRequest)(nil),     // 5: fusion.cron.v1.GetTaskRequest
 	(*GetTaskResponse)(nil),    // 6: fusion.cron.v1.GetTaskResponse
-	(*Empty)(nil),              // 7: fusion.cron.v1.Empty
+	(*DeleteTaskRequest)(nil),  // 7: fusion.cron.v1.DeleteTaskRequest
+	(*EnableTaskRequest)(nil),  // 8: fusion.cron.v1.EnableTaskRequest
+	(*Empty)(nil),              // 9: fusion.cron.v1.Empty
 }
 var file_cron_task_registry_proto_depIdxs = []int32{
-	0, // 0: fusion.cron.v1.ReportExecRequest.ctx:type_name -> fusion.cron.v1.CallContext
-	0, // 1: fusion.cron.v1.UpsertTaskRequest.ctx:type_name -> fusion.cron.v1.CallContext
-	1, // 2: fusion.cron.v1.UpsertTaskRequest.task:type_name -> fusion.cron.v1.TaskSpec
-	0, // 3: fusion.cron.v1.GetTaskRequest.ctx:type_name -> fusion.cron.v1.CallContext
-	3, // 4: fusion.cron.v1.TaskRegistry.Upsert:input_type -> fusion.cron.v1.UpsertTaskRequest
-	5, // 5: fusion.cron.v1.TaskRegistry.Get:input_type -> fusion.cron.v1.GetTaskRequest
-	2, // 6: fusion.cron.v1.ExecReporter.ReportExec:input_type -> fusion.cron.v1.ReportExecRequest
-	4, // 7: fusion.cron.v1.TaskRegistry.Upsert:output_type -> fusion.cron.v1.UpsertTaskResponse
-	6, // 8: fusion.cron.v1.TaskRegistry.Get:output_type -> fusion.cron.v1.GetTaskResponse
-	7, // 9: fusion.cron.v1.ExecReporter.ReportExec:output_type -> fusion.cron.v1.Empty
-	7, // [7:10] is the sub-list for method output_type
-	4, // [4:7] is the sub-list for method input_type
-	4, // [4:4] is the sub-list for extension type_name
-	4, // [4:4] is the sub-list for extension extendee
-	0, // [0:4] is the sub-list for field type_name
+	0,  // 0: fusion.cron.v1.ReportExecRequest.ctx:type_name -> fusion.cron.v1.CallContext
+	0,  // 1: fusion.cron.v1.UpsertTaskRequest.ctx:type_name -> fusion.cron.v1.CallContext
+	1,  // 2: fusion.cron.v1.UpsertTaskRequest.task:type_name -> fusion.cron.v1.TaskSpec
+	0,  // 3: fusion.cron.v1.GetTaskRequest.ctx:type_name -> fusion.cron.v1.CallContext
+	0,  // 4: fusion.cron.v1.DeleteTaskRequest.ctx:type_name -> fusion.cron.v1.CallContext
+	0,  // 5: fusion.cron.v1.EnableTaskRequest.ctx:type_name -> fusion.cron.v1.CallContext
+	3,  // 6: fusion.cron.v1.TaskRegistry.Upsert:input_type -> fusion.cron.v1.UpsertTaskRequest
+	5,  // 7: fusion.cron.v1.TaskRegistry.Get:input_type -> fusion.cron.v1.GetTaskRequest
+	7,  // 8: fusion.cron.v1.TaskRegistry.Delete:input_type -> fusion.cron.v1.DeleteTaskRequest
+	8,  // 9: fusion.cron.v1.TaskRegistry.Enable:input_type -> fusion.cron.v1.EnableTaskRequest
+	2,  // 10: fusion.cron.v1.ExecReporter.ReportExec:input_type -> fusion.cron.v1.ReportExecRequest
+	4,  // 11: fusion.cron.v1.TaskRegistry.Upsert:output_type -> fusion.cron.v1.UpsertTaskResponse
+	6,  // 12: fusion.cron.v1.TaskRegistry.Get:output_type -> fusion.cron.v1.GetTaskResponse
+	9,  // 13: fusion.cron.v1.TaskRegistry.Delete:output_type -> fusion.cron.v1.Empty
+	9,  // 14: fusion.cron.v1.TaskRegistry.Enable:output_type -> fusion.cron.v1.Empty
+	9,  // 15: fusion.cron.v1.ExecReporter.ReportExec:output_type -> fusion.cron.v1.Empty
+	11, // [11:16] is the sub-list for method output_type
+	6,  // [6:11] is the sub-list for method input_type
+	6,  // [6:6] is the sub-list for extension type_name
+	6,  // [6:6] is the sub-list for extension extendee
+	0,  // [0:6] is the sub-list for field type_name
 }
 
 func init() { file_cron_task_registry_proto_init() }
@@ -772,7 +919,7 @@ func file_cron_task_registry_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_cron_task_registry_proto_rawDesc), len(file_cron_task_registry_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   8,
+			NumMessages:   10,
 			NumExtensions: 0,
 			NumServices:   2,
 		},

@@ -51,9 +51,15 @@ namespace v1 {
 class CallContext;
 struct CallContextGlobalsTypeInternal;
 extern const CallContextGlobalsTypeInternal CallContext_globals_;
+class DeleteTaskRequest;
+struct DeleteTaskRequestGlobalsTypeInternal;
+extern const DeleteTaskRequestGlobalsTypeInternal DeleteTaskRequest_globals_;
 class Empty;
 struct EmptyGlobalsTypeInternal;
 extern const EmptyGlobalsTypeInternal Empty_globals_;
+class EnableTaskRequest;
+struct EnableTaskRequestGlobalsTypeInternal;
+extern const EnableTaskRequestGlobalsTypeInternal EnableTaskRequest_globals_;
 class GetTaskRequest;
 struct GetTaskRequestGlobalsTypeInternal;
 extern const GetTaskRequestGlobalsTypeInternal GetTaskRequest_globals_;
@@ -1020,7 +1026,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED Empty final : public ::google::prot
   [[nodiscard]] static const Empty& default_instance() {
     return *::google::protobuf::internal::MessageGlobalsBase::ToDefaultInstance<Empty>(&Empty_globals_);
   }
-  static constexpr int kIndexInFileMessages = 7;
+  static constexpr int kIndexInFileMessages = 9;
   friend void swap(Empty& a, Empty& b) { a.Swap(&b); }
   void Swap(Empty* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -2063,6 +2069,471 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED GetTaskRequest final : public ::goo
         ::google::protobuf::internal::InternalVisibility visibility,
         ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
         const GetTaskRequest& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::google::protobuf::internal::ArenaStringPtr job_key_;
+    ::google::protobuf::internal::ArenaStringPtr id_;
+    ::fusion::cron::v1::CallContext* PROTOBUF_NULLABLE ctx_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_cron_2ftask_5fregistry_2eproto;
+};
+// -------------------------------------------------------------------
+
+class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED EnableTaskRequest final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:fusion.cron.v1.EnableTaskRequest) */ {
+  using Super_ = ::google::protobuf::Message;
+
+ public:
+  EnableTaskRequest() : EnableTaskRequest(nullptr) {}
+  ~EnableTaskRequest() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(EnableTaskRequest* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(EnableTaskRequest));
+  }
+#endif
+
+  template <typename = void>
+  explicit constexpr EnableTaskRequest(::google::protobuf::internal::ConstantInitialized,
+                           const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+                               class_data);
+
+  EnableTaskRequest(const EnableTaskRequest& from) : EnableTaskRequest(nullptr, from) {}
+  EnableTaskRequest(EnableTaskRequest&& from) noexcept : EnableTaskRequest(nullptr, ::std::move(from)) {}
+  EnableTaskRequest& operator=(const EnableTaskRequest& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  EnableTaskRequest& operator=(EnableTaskRequest&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  [[nodiscard]] const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  [[nodiscard]] ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  [[nodiscard]] static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  [[nodiscard]] static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL
+  GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  [[nodiscard]] static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  [[nodiscard]] static const EnableTaskRequest& default_instance() {
+    return *::google::protobuf::internal::MessageGlobalsBase::ToDefaultInstance<EnableTaskRequest>(&EnableTaskRequest_globals_);
+  }
+  static constexpr int kIndexInFileMessages = 8;
+  friend void swap(EnableTaskRequest& a, EnableTaskRequest& b) { a.Swap(&b); }
+  void Swap(EnableTaskRequest* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(EnableTaskRequest* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  [[nodiscard]] EnableTaskRequest* PROTOBUF_NONNULL
+  New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return Super_::DefaultConstruct<EnableTaskRequest>(arena);
+  }
+  using Super_::CopyFrom;
+  void CopyFrom(const EnableTaskRequest& from);
+  using Super_::MergeFrom;
+  void MergeFrom(const EnableTaskRequest& from) { EnableTaskRequest::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  [[nodiscard]] bool IsInitialized() const {
+    return true;
+  }
+  private:
+  static void Clear(::google::protobuf::MessageLite& msg);
+  [[nodiscard]] static::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  [[nodiscard]] static ::uint8_t* PROTOBUF_NULLABLE _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NULLABLE target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  ABSL_ATTRIBUTE_REINITIALIZES PROTOBUF_ALWAYS_INLINE void Clear() {
+    Clear(*this);
+  }
+  PROTOBUF_ALWAYS_INLINE [[nodiscard]] ::size_t ByteSizeLong() const {
+    return ByteSizeLong(*this);
+  }
+  PROTOBUF_ALWAYS_INLINE [[nodiscard]] ::uint8_t* PROTOBUF_NULLABLE
+  _InternalSerialize(::uint8_t* PROTOBUF_NULLABLE target,
+                     ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL
+                         stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() final;
+  [[nodiscard]] ::size_t ByteSizeLong() const final;
+  [[nodiscard]] ::uint8_t* PROTOBUF_NULLABLE _InternalSerialize(
+      ::uint8_t* PROTOBUF_NULLABLE target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  [[nodiscard]] int GetCachedSize() const {
+    return _impl_._cached_size_.Get();
+  }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(EnableTaskRequest* PROTOBUF_NONNULL other);
+
+ private:
+  static ::absl::string_view FullMessageName() { return "fusion.cron.v1.EnableTaskRequest"; }
+
+  explicit EnableTaskRequest(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  EnableTaskRequest(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const EnableTaskRequest& from);
+  EnableTaskRequest(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, EnableTaskRequest&& from) noexcept
+      : EnableTaskRequest(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+
+ public:
+
+  [[nodiscard]] ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kJobKeyFieldNumber = 2,
+    kIdFieldNumber = 3,
+    kCtxFieldNumber = 1,
+    kEnabledFieldNumber = 4,
+  };
+  // string job_key = 2 [json_name = "jobKey"];
+  void clear_job_key() ;
+  [[nodiscard]] const ::std::string& job_key() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_job_key(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_job_key();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_job_key();
+  void set_allocated_job_key(::std::string* PROTOBUF_NULLABLE value);
+  // string id = 3 [json_name = "id"];
+  void clear_id() ;
+  [[nodiscard]] const ::std::string& id() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_id(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_id();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_id();
+  void set_allocated_id(::std::string* PROTOBUF_NULLABLE value);
+  // .fusion.cron.v1.CallContext ctx = 1 [json_name = "ctx"];
+  [[nodiscard]] bool has_ctx() const;
+  void clear_ctx() ;
+  [[nodiscard]] const ::fusion::cron::v1::CallContext& ctx() const;
+  [[nodiscard]] ::fusion::cron::v1::CallContext* PROTOBUF_NULLABLE release_ctx();
+  ::fusion::cron::v1::CallContext* PROTOBUF_NONNULL mutable_ctx();
+  void set_allocated_ctx(::fusion::cron::v1::CallContext* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_ctx(::fusion::cron::v1::CallContext* PROTOBUF_NULLABLE value);
+  ::fusion::cron::v1::CallContext* PROTOBUF_NULLABLE unsafe_arena_release_ctx();
+  // bool enabled = 4 [json_name = "enabled"];
+  void clear_enabled() ;
+  [[nodiscard]] bool enabled() const;
+  void set_enabled(bool value);
+  // @@protoc_insertion_point(class_scope:fusion.cron.v1.EnableTaskRequest)
+ private:
+  class _Internal;
+  using ParseTableT_ =
+      ::google::protobuf::internal::TcParseTable<2, 4,
+                          1, 50,
+                          2>;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  friend ::google::protobuf::internal::PrivateAccess;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+
+  // string job_key = 2 [json_name = "jobKey"];
+  const ::std::string& _internal_job_key() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_job_key(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_job_key();
+  // string id = 3 [json_name = "id"];
+  const ::std::string& _internal_id() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_id(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_id();
+  // .fusion.cron.v1.CallContext ctx = 1 [json_name = "ctx"];
+  const ::fusion::cron::v1::CallContext& _internal_ctx() const;
+  ::fusion::cron::v1::CallContext* PROTOBUF_NONNULL _internal_mutable_ctx();
+  // bool enabled = 4 [json_name = "enabled"];
+  bool _internal_enabled() const;
+  void _internal_set_enabled(bool value);
+
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::InternalVisibility visibility,
+                                    ::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const EnableTaskRequest& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::google::protobuf::internal::ArenaStringPtr job_key_;
+    ::google::protobuf::internal::ArenaStringPtr id_;
+    ::fusion::cron::v1::CallContext* PROTOBUF_NULLABLE ctx_;
+    bool enabled_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_cron_2ftask_5fregistry_2eproto;
+};
+// -------------------------------------------------------------------
+
+class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED DeleteTaskRequest final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:fusion.cron.v1.DeleteTaskRequest) */ {
+  using Super_ = ::google::protobuf::Message;
+
+ public:
+  DeleteTaskRequest() : DeleteTaskRequest(nullptr) {}
+  ~DeleteTaskRequest() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(DeleteTaskRequest* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(DeleteTaskRequest));
+  }
+#endif
+
+  template <typename = void>
+  explicit constexpr DeleteTaskRequest(::google::protobuf::internal::ConstantInitialized,
+                           const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+                               class_data);
+
+  DeleteTaskRequest(const DeleteTaskRequest& from) : DeleteTaskRequest(nullptr, from) {}
+  DeleteTaskRequest(DeleteTaskRequest&& from) noexcept : DeleteTaskRequest(nullptr, ::std::move(from)) {}
+  DeleteTaskRequest& operator=(const DeleteTaskRequest& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  DeleteTaskRequest& operator=(DeleteTaskRequest&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  [[nodiscard]] const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  [[nodiscard]] ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  [[nodiscard]] static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  [[nodiscard]] static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL
+  GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  [[nodiscard]] static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  [[nodiscard]] static const DeleteTaskRequest& default_instance() {
+    return *::google::protobuf::internal::MessageGlobalsBase::ToDefaultInstance<DeleteTaskRequest>(&DeleteTaskRequest_globals_);
+  }
+  static constexpr int kIndexInFileMessages = 7;
+  friend void swap(DeleteTaskRequest& a, DeleteTaskRequest& b) { a.Swap(&b); }
+  void Swap(DeleteTaskRequest* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(DeleteTaskRequest* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  [[nodiscard]] DeleteTaskRequest* PROTOBUF_NONNULL
+  New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return Super_::DefaultConstruct<DeleteTaskRequest>(arena);
+  }
+  using Super_::CopyFrom;
+  void CopyFrom(const DeleteTaskRequest& from);
+  using Super_::MergeFrom;
+  void MergeFrom(const DeleteTaskRequest& from) { DeleteTaskRequest::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  [[nodiscard]] bool IsInitialized() const {
+    return true;
+  }
+  private:
+  static void Clear(::google::protobuf::MessageLite& msg);
+  [[nodiscard]] static::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  [[nodiscard]] static ::uint8_t* PROTOBUF_NULLABLE _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NULLABLE target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  ABSL_ATTRIBUTE_REINITIALIZES PROTOBUF_ALWAYS_INLINE void Clear() {
+    Clear(*this);
+  }
+  PROTOBUF_ALWAYS_INLINE [[nodiscard]] ::size_t ByteSizeLong() const {
+    return ByteSizeLong(*this);
+  }
+  PROTOBUF_ALWAYS_INLINE [[nodiscard]] ::uint8_t* PROTOBUF_NULLABLE
+  _InternalSerialize(::uint8_t* PROTOBUF_NULLABLE target,
+                     ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL
+                         stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() final;
+  [[nodiscard]] ::size_t ByteSizeLong() const final;
+  [[nodiscard]] ::uint8_t* PROTOBUF_NULLABLE _InternalSerialize(
+      ::uint8_t* PROTOBUF_NULLABLE target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  [[nodiscard]] int GetCachedSize() const {
+    return _impl_._cached_size_.Get();
+  }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(DeleteTaskRequest* PROTOBUF_NONNULL other);
+
+ private:
+  static ::absl::string_view FullMessageName() { return "fusion.cron.v1.DeleteTaskRequest"; }
+
+  explicit DeleteTaskRequest(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  DeleteTaskRequest(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const DeleteTaskRequest& from);
+  DeleteTaskRequest(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, DeleteTaskRequest&& from) noexcept
+      : DeleteTaskRequest(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+
+ public:
+
+  [[nodiscard]] ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kJobKeyFieldNumber = 2,
+    kIdFieldNumber = 3,
+    kCtxFieldNumber = 1,
+  };
+  // string job_key = 2 [json_name = "jobKey"];
+  void clear_job_key() ;
+  [[nodiscard]] const ::std::string& job_key() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_job_key(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_job_key();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_job_key();
+  void set_allocated_job_key(::std::string* PROTOBUF_NULLABLE value);
+  // string id = 3 [json_name = "id"];
+  void clear_id() ;
+  [[nodiscard]] const ::std::string& id() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_id(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_id();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_id();
+  void set_allocated_id(::std::string* PROTOBUF_NULLABLE value);
+  // .fusion.cron.v1.CallContext ctx = 1 [json_name = "ctx"];
+  [[nodiscard]] bool has_ctx() const;
+  void clear_ctx() ;
+  [[nodiscard]] const ::fusion::cron::v1::CallContext& ctx() const;
+  [[nodiscard]] ::fusion::cron::v1::CallContext* PROTOBUF_NULLABLE release_ctx();
+  ::fusion::cron::v1::CallContext* PROTOBUF_NONNULL mutable_ctx();
+  void set_allocated_ctx(::fusion::cron::v1::CallContext* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_ctx(::fusion::cron::v1::CallContext* PROTOBUF_NULLABLE value);
+  ::fusion::cron::v1::CallContext* PROTOBUF_NULLABLE unsafe_arena_release_ctx();
+  // @@protoc_insertion_point(class_scope:fusion.cron.v1.DeleteTaskRequest)
+ private:
+  class _Internal;
+  using ParseTableT_ =
+      ::google::protobuf::internal::TcParseTable<2, 3,
+                          1, 50,
+                          2>;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  friend ::google::protobuf::internal::PrivateAccess;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+
+  // string job_key = 2 [json_name = "jobKey"];
+  const ::std::string& _internal_job_key() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_job_key(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_job_key();
+  // string id = 3 [json_name = "id"];
+  const ::std::string& _internal_id() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_id(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_id();
+  // .fusion.cron.v1.CallContext ctx = 1 [json_name = "ctx"];
+  const ::fusion::cron::v1::CallContext& _internal_ctx() const;
+  ::fusion::cron::v1::CallContext* PROTOBUF_NONNULL _internal_mutable_ctx();
+
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::InternalVisibility visibility,
+                                    ::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const DeleteTaskRequest& from_msg);
     ::google::protobuf::internal::HasBits<1> _has_bits_;
     ::google::protobuf::internal::CachedSize _cached_size_;
     ::google::protobuf::internal::ArenaStringPtr job_key_;
@@ -4668,6 +5139,490 @@ inline bool GetTaskResponse::_internal_registry_lock() const {
 inline void GetTaskResponse::_internal_set_registry_lock(bool value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.registry_lock_ = value;
+}
+
+// -------------------------------------------------------------------
+
+// DeleteTaskRequest
+
+// .fusion.cron.v1.CallContext ctx = 1 [json_name = "ctx"];
+inline bool DeleteTaskRequest::has_ctx() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000004U);
+  PROTOBUF_ASSUME(!value || _impl_.ctx_ != nullptr);
+  return value;
+}
+inline void DeleteTaskRequest::clear_ctx() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.ctx_ != nullptr) _impl_.ctx_->Clear();
+  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+}
+inline const ::fusion::cron::v1::CallContext& DeleteTaskRequest::_internal_ctx() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::fusion::cron::v1::CallContext* p = _impl_.ctx_;
+  return p != nullptr ? *p : *::google::protobuf::internal::MessageGlobalsBase::ToDefaultInstance<::fusion::cron::v1::CallContext>(&::fusion::cron::v1::CallContext_globals_);
+}
+inline const ::fusion::cron::v1::CallContext& DeleteTaskRequest::ctx() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:fusion.cron.v1.DeleteTaskRequest.ctx)
+  return _internal_ctx();
+}
+inline void DeleteTaskRequest::unsafe_arena_set_allocated_ctx(
+    ::fusion::cron::v1::CallContext* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (!::google::protobuf::internal::HasArena(*this)) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.ctx_);
+  }
+  _impl_.ctx_ = reinterpret_cast<::fusion::cron::v1::CallContext*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:fusion.cron.v1.DeleteTaskRequest.ctx)
+}
+inline ::fusion::cron::v1::CallContext* PROTOBUF_NULLABLE DeleteTaskRequest::release_ctx() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ::fusion::cron::v1::CallContext* released = _impl_.ctx_;
+  _impl_.ctx_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (!::google::protobuf::internal::HasArena(*this)) {
+      delete old;
+    }
+  } else {
+    if (::google::protobuf::internal::HasArena(*this)) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::fusion::cron::v1::CallContext* PROTOBUF_NULLABLE DeleteTaskRequest::unsafe_arena_release_ctx() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:fusion.cron.v1.DeleteTaskRequest.ctx)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ::fusion::cron::v1::CallContext* temp = _impl_.ctx_;
+  _impl_.ctx_ = nullptr;
+  return temp;
+}
+inline ::fusion::cron::v1::CallContext* PROTOBUF_NONNULL DeleteTaskRequest::_internal_mutable_ctx() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.ctx_ == nullptr) {
+    auto* p = Super_::DefaultConstruct<::fusion::cron::v1::CallContext>(GetArena());
+    _impl_.ctx_ = reinterpret_cast<::fusion::cron::v1::CallContext*>(p);
+  }
+  return _impl_.ctx_;
+}
+inline ::fusion::cron::v1::CallContext* PROTOBUF_NONNULL DeleteTaskRequest::mutable_ctx()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ::fusion::cron::v1::CallContext* _msg = _internal_mutable_ctx();
+  // @@protoc_insertion_point(field_mutable:fusion.cron.v1.DeleteTaskRequest.ctx)
+  return _msg;
+}
+inline void DeleteTaskRequest::set_allocated_ctx(::fusion::cron::v1::CallContext* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.ctx_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = value->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  }
+
+  _impl_.ctx_ = reinterpret_cast<::fusion::cron::v1::CallContext*>(value);
+  // @@protoc_insertion_point(field_set_allocated:fusion.cron.v1.DeleteTaskRequest.ctx)
+}
+
+// string job_key = 2 [json_name = "jobKey"];
+inline void DeleteTaskRequest::clear_job_key() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.job_key_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+}
+inline const ::std::string& DeleteTaskRequest::job_key() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:fusion.cron.v1.DeleteTaskRequest.job_key)
+  return _internal_job_key();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void DeleteTaskRequest::set_job_key(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  _impl_.job_key_.Set(static_cast<Arg_&&>(arg), args..., *this);
+  // @@protoc_insertion_point(field_set:fusion.cron.v1.DeleteTaskRequest.job_key)
+}
+inline ::std::string* PROTOBUF_NONNULL DeleteTaskRequest::mutable_job_key()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ::std::string* _s = _internal_mutable_job_key();
+  // @@protoc_insertion_point(field_mutable:fusion.cron.v1.DeleteTaskRequest.job_key)
+  return _s;
+}
+inline const ::std::string& DeleteTaskRequest::_internal_job_key() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.job_key_.Get();
+}
+inline void DeleteTaskRequest::_internal_set_job_key(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.job_key_.Set(value, *this);
+}
+inline ::std::string* PROTOBUF_NONNULL DeleteTaskRequest::_internal_mutable_job_key() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.job_key_.Mutable( *this);
+}
+inline ::std::string* PROTOBUF_NULLABLE DeleteTaskRequest::release_job_key() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:fusion.cron.v1.DeleteTaskRequest.job_key)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000001U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  auto* released = _impl_.job_key_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.job_key_.Set("", *this);
+  }
+  return released;
+}
+inline void DeleteTaskRequest::set_allocated_job_key(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  }
+  _impl_.job_key_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.job_key_.IsDefault()) {
+    _impl_.job_key_.Set("", *this);
+  }
+  // @@protoc_insertion_point(field_set_allocated:fusion.cron.v1.DeleteTaskRequest.job_key)
+}
+
+// string id = 3 [json_name = "id"];
+inline void DeleteTaskRequest::clear_id() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.id_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+}
+inline const ::std::string& DeleteTaskRequest::id() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:fusion.cron.v1.DeleteTaskRequest.id)
+  return _internal_id();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void DeleteTaskRequest::set_id(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  _impl_.id_.Set(static_cast<Arg_&&>(arg), args..., *this);
+  // @@protoc_insertion_point(field_set:fusion.cron.v1.DeleteTaskRequest.id)
+}
+inline ::std::string* PROTOBUF_NONNULL DeleteTaskRequest::mutable_id()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ::std::string* _s = _internal_mutable_id();
+  // @@protoc_insertion_point(field_mutable:fusion.cron.v1.DeleteTaskRequest.id)
+  return _s;
+}
+inline const ::std::string& DeleteTaskRequest::_internal_id() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.id_.Get();
+}
+inline void DeleteTaskRequest::_internal_set_id(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.id_.Set(value, *this);
+}
+inline ::std::string* PROTOBUF_NONNULL DeleteTaskRequest::_internal_mutable_id() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.id_.Mutable( *this);
+}
+inline ::std::string* PROTOBUF_NULLABLE DeleteTaskRequest::release_id() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:fusion.cron.v1.DeleteTaskRequest.id)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000002U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  auto* released = _impl_.id_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.id_.Set("", *this);
+  }
+  return released;
+}
+inline void DeleteTaskRequest::set_allocated_id(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  }
+  _impl_.id_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.id_.IsDefault()) {
+    _impl_.id_.Set("", *this);
+  }
+  // @@protoc_insertion_point(field_set_allocated:fusion.cron.v1.DeleteTaskRequest.id)
+}
+
+// -------------------------------------------------------------------
+
+// EnableTaskRequest
+
+// .fusion.cron.v1.CallContext ctx = 1 [json_name = "ctx"];
+inline bool EnableTaskRequest::has_ctx() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000004U);
+  PROTOBUF_ASSUME(!value || _impl_.ctx_ != nullptr);
+  return value;
+}
+inline void EnableTaskRequest::clear_ctx() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.ctx_ != nullptr) _impl_.ctx_->Clear();
+  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+}
+inline const ::fusion::cron::v1::CallContext& EnableTaskRequest::_internal_ctx() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::fusion::cron::v1::CallContext* p = _impl_.ctx_;
+  return p != nullptr ? *p : *::google::protobuf::internal::MessageGlobalsBase::ToDefaultInstance<::fusion::cron::v1::CallContext>(&::fusion::cron::v1::CallContext_globals_);
+}
+inline const ::fusion::cron::v1::CallContext& EnableTaskRequest::ctx() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:fusion.cron.v1.EnableTaskRequest.ctx)
+  return _internal_ctx();
+}
+inline void EnableTaskRequest::unsafe_arena_set_allocated_ctx(
+    ::fusion::cron::v1::CallContext* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (!::google::protobuf::internal::HasArena(*this)) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.ctx_);
+  }
+  _impl_.ctx_ = reinterpret_cast<::fusion::cron::v1::CallContext*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:fusion.cron.v1.EnableTaskRequest.ctx)
+}
+inline ::fusion::cron::v1::CallContext* PROTOBUF_NULLABLE EnableTaskRequest::release_ctx() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ::fusion::cron::v1::CallContext* released = _impl_.ctx_;
+  _impl_.ctx_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (!::google::protobuf::internal::HasArena(*this)) {
+      delete old;
+    }
+  } else {
+    if (::google::protobuf::internal::HasArena(*this)) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::fusion::cron::v1::CallContext* PROTOBUF_NULLABLE EnableTaskRequest::unsafe_arena_release_ctx() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:fusion.cron.v1.EnableTaskRequest.ctx)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ::fusion::cron::v1::CallContext* temp = _impl_.ctx_;
+  _impl_.ctx_ = nullptr;
+  return temp;
+}
+inline ::fusion::cron::v1::CallContext* PROTOBUF_NONNULL EnableTaskRequest::_internal_mutable_ctx() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.ctx_ == nullptr) {
+    auto* p = Super_::DefaultConstruct<::fusion::cron::v1::CallContext>(GetArena());
+    _impl_.ctx_ = reinterpret_cast<::fusion::cron::v1::CallContext*>(p);
+  }
+  return _impl_.ctx_;
+}
+inline ::fusion::cron::v1::CallContext* PROTOBUF_NONNULL EnableTaskRequest::mutable_ctx()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ::fusion::cron::v1::CallContext* _msg = _internal_mutable_ctx();
+  // @@protoc_insertion_point(field_mutable:fusion.cron.v1.EnableTaskRequest.ctx)
+  return _msg;
+}
+inline void EnableTaskRequest::set_allocated_ctx(::fusion::cron::v1::CallContext* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.ctx_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = value->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  }
+
+  _impl_.ctx_ = reinterpret_cast<::fusion::cron::v1::CallContext*>(value);
+  // @@protoc_insertion_point(field_set_allocated:fusion.cron.v1.EnableTaskRequest.ctx)
+}
+
+// string job_key = 2 [json_name = "jobKey"];
+inline void EnableTaskRequest::clear_job_key() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.job_key_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+}
+inline const ::std::string& EnableTaskRequest::job_key() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:fusion.cron.v1.EnableTaskRequest.job_key)
+  return _internal_job_key();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void EnableTaskRequest::set_job_key(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  _impl_.job_key_.Set(static_cast<Arg_&&>(arg), args..., *this);
+  // @@protoc_insertion_point(field_set:fusion.cron.v1.EnableTaskRequest.job_key)
+}
+inline ::std::string* PROTOBUF_NONNULL EnableTaskRequest::mutable_job_key()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ::std::string* _s = _internal_mutable_job_key();
+  // @@protoc_insertion_point(field_mutable:fusion.cron.v1.EnableTaskRequest.job_key)
+  return _s;
+}
+inline const ::std::string& EnableTaskRequest::_internal_job_key() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.job_key_.Get();
+}
+inline void EnableTaskRequest::_internal_set_job_key(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.job_key_.Set(value, *this);
+}
+inline ::std::string* PROTOBUF_NONNULL EnableTaskRequest::_internal_mutable_job_key() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.job_key_.Mutable( *this);
+}
+inline ::std::string* PROTOBUF_NULLABLE EnableTaskRequest::release_job_key() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:fusion.cron.v1.EnableTaskRequest.job_key)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000001U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  auto* released = _impl_.job_key_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.job_key_.Set("", *this);
+  }
+  return released;
+}
+inline void EnableTaskRequest::set_allocated_job_key(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  }
+  _impl_.job_key_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.job_key_.IsDefault()) {
+    _impl_.job_key_.Set("", *this);
+  }
+  // @@protoc_insertion_point(field_set_allocated:fusion.cron.v1.EnableTaskRequest.job_key)
+}
+
+// string id = 3 [json_name = "id"];
+inline void EnableTaskRequest::clear_id() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.id_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+}
+inline const ::std::string& EnableTaskRequest::id() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:fusion.cron.v1.EnableTaskRequest.id)
+  return _internal_id();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void EnableTaskRequest::set_id(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  _impl_.id_.Set(static_cast<Arg_&&>(arg), args..., *this);
+  // @@protoc_insertion_point(field_set:fusion.cron.v1.EnableTaskRequest.id)
+}
+inline ::std::string* PROTOBUF_NONNULL EnableTaskRequest::mutable_id()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ::std::string* _s = _internal_mutable_id();
+  // @@protoc_insertion_point(field_mutable:fusion.cron.v1.EnableTaskRequest.id)
+  return _s;
+}
+inline const ::std::string& EnableTaskRequest::_internal_id() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.id_.Get();
+}
+inline void EnableTaskRequest::_internal_set_id(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.id_.Set(value, *this);
+}
+inline ::std::string* PROTOBUF_NONNULL EnableTaskRequest::_internal_mutable_id() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.id_.Mutable( *this);
+}
+inline ::std::string* PROTOBUF_NULLABLE EnableTaskRequest::release_id() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:fusion.cron.v1.EnableTaskRequest.id)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000002U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  auto* released = _impl_.id_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.id_.Set("", *this);
+  }
+  return released;
+}
+inline void EnableTaskRequest::set_allocated_id(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  }
+  _impl_.id_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.id_.IsDefault()) {
+    _impl_.id_.Set("", *this);
+  }
+  // @@protoc_insertion_point(field_set_allocated:fusion.cron.v1.EnableTaskRequest.id)
+}
+
+// bool enabled = 4 [json_name = "enabled"];
+inline void EnableTaskRequest::clear_enabled() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.enabled_ = false;
+  ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+}
+inline bool EnableTaskRequest::enabled() const {
+  // @@protoc_insertion_point(field_get:fusion.cron.v1.EnableTaskRequest.enabled)
+  return _internal_enabled();
+}
+inline void EnableTaskRequest::set_enabled(bool value) {
+  _internal_set_enabled(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  // @@protoc_insertion_point(field_set:fusion.cron.v1.EnableTaskRequest.enabled)
+}
+inline bool EnableTaskRequest::_internal_enabled() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.enabled_;
+}
+inline void EnableTaskRequest::_internal_set_enabled(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.enabled_ = value;
 }
 
 // -------------------------------------------------------------------

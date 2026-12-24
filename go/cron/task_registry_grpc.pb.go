@@ -21,6 +21,8 @@ const _ = grpc.SupportPackageIsVersion9
 const (
 	TaskRegistry_Upsert_FullMethodName = "/fusion.cron.v1.TaskRegistry/Upsert"
 	TaskRegistry_Get_FullMethodName    = "/fusion.cron.v1.TaskRegistry/Get"
+	TaskRegistry_Delete_FullMethodName = "/fusion.cron.v1.TaskRegistry/Delete"
+	TaskRegistry_Enable_FullMethodName = "/fusion.cron.v1.TaskRegistry/Enable"
 )
 
 // TaskRegistryClient is the client API for TaskRegistry service.
@@ -29,6 +31,8 @@ const (
 type TaskRegistryClient interface {
 	Upsert(ctx context.Context, in *UpsertTaskRequest, opts ...grpc.CallOption) (*UpsertTaskResponse, error)
 	Get(ctx context.Context, in *GetTaskRequest, opts ...grpc.CallOption) (*GetTaskResponse, error)
+	Delete(ctx context.Context, in *DeleteTaskRequest, opts ...grpc.CallOption) (*Empty, error)
+	Enable(ctx context.Context, in *EnableTaskRequest, opts ...grpc.CallOption) (*Empty, error)
 }
 
 type taskRegistryClient struct {
@@ -59,12 +63,34 @@ func (c *taskRegistryClient) Get(ctx context.Context, in *GetTaskRequest, opts .
 	return out, nil
 }
 
+func (c *taskRegistryClient) Delete(ctx context.Context, in *DeleteTaskRequest, opts ...grpc.CallOption) (*Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Empty)
+	err := c.cc.Invoke(ctx, TaskRegistry_Delete_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *taskRegistryClient) Enable(ctx context.Context, in *EnableTaskRequest, opts ...grpc.CallOption) (*Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Empty)
+	err := c.cc.Invoke(ctx, TaskRegistry_Enable_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // TaskRegistryServer is the server API for TaskRegistry service.
 // All implementations must embed UnimplementedTaskRegistryServer
 // for forward compatibility.
 type TaskRegistryServer interface {
 	Upsert(context.Context, *UpsertTaskRequest) (*UpsertTaskResponse, error)
 	Get(context.Context, *GetTaskRequest) (*GetTaskResponse, error)
+	Delete(context.Context, *DeleteTaskRequest) (*Empty, error)
+	Enable(context.Context, *EnableTaskRequest) (*Empty, error)
 	mustEmbedUnimplementedTaskRegistryServer()
 }
 
@@ -80,6 +106,12 @@ func (UnimplementedTaskRegistryServer) Upsert(context.Context, *UpsertTaskReques
 }
 func (UnimplementedTaskRegistryServer) Get(context.Context, *GetTaskRequest) (*GetTaskResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method Get not implemented")
+}
+func (UnimplementedTaskRegistryServer) Delete(context.Context, *DeleteTaskRequest) (*Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method Delete not implemented")
+}
+func (UnimplementedTaskRegistryServer) Enable(context.Context, *EnableTaskRequest) (*Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method Enable not implemented")
 }
 func (UnimplementedTaskRegistryServer) mustEmbedUnimplementedTaskRegistryServer() {}
 func (UnimplementedTaskRegistryServer) testEmbeddedByValue()                      {}
@@ -138,6 +170,42 @@ func _TaskRegistry_Get_Handler(srv interface{}, ctx context.Context, dec func(in
 	return interceptor(ctx, in, info, handler)
 }
 
+func _TaskRegistry_Delete_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteTaskRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(TaskRegistryServer).Delete(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: TaskRegistry_Delete_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(TaskRegistryServer).Delete(ctx, req.(*DeleteTaskRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _TaskRegistry_Enable_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EnableTaskRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(TaskRegistryServer).Enable(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: TaskRegistry_Enable_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(TaskRegistryServer).Enable(ctx, req.(*EnableTaskRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // TaskRegistry_ServiceDesc is the grpc.ServiceDesc for TaskRegistry service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -152,6 +220,14 @@ var TaskRegistry_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "Get",
 			Handler:    _TaskRegistry_Get_Handler,
+		},
+		{
+			MethodName: "Delete",
+			Handler:    _TaskRegistry_Delete_Handler,
+		},
+		{
+			MethodName: "Enable",
+			Handler:    _TaskRegistry_Enable_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
