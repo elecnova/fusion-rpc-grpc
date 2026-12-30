@@ -851,6 +851,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED GetTaskResponse final : public ::go
     kTzFieldNumber = 5,
     kEnabledFieldNumber = 6,
     kRegistryLockFieldNumber = 7,
+    kTimeoutSecFieldNumber = 8,
   };
   // string id = 1 [json_name = "id"];
   void clear_id() ;
@@ -900,12 +901,16 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED GetTaskResponse final : public ::go
   void clear_registry_lock() ;
   [[nodiscard]] bool registry_lock() const;
   void set_registry_lock(bool value);
+  // int32 timeout_sec = 8 [json_name = "timeoutSec"];
+  void clear_timeout_sec() ;
+  [[nodiscard]] ::int32_t timeout_sec() const;
+  void set_timeout_sec(::int32_t value);
   // @@protoc_insertion_point(class_scope:fusion.cron.v1.GetTaskResponse)
  private:
   class _Internal;
   using ParseTableT_ =
-      ::google::protobuf::internal::TcParseTable<3, 7,
-                          0, 58,
+      ::google::protobuf::internal::TcParseTable<3, 8,
+                          0, 66,
                           2>;
 
   friend class ::google::protobuf::MessageLite;
@@ -942,6 +947,9 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED GetTaskResponse final : public ::go
   // bool registry_lock = 7 [json_name = "registryLock"];
   bool _internal_registry_lock() const;
   void _internal_set_registry_lock(bool value);
+  // int32 timeout_sec = 8 [json_name = "timeoutSec"];
+  ::int32_t _internal_timeout_sec() const;
+  void _internal_set_timeout_sec(::int32_t value);
 
   struct Impl_ {
     inline explicit constexpr Impl_(::google::protobuf::internal::InternalVisibility visibility,
@@ -962,6 +970,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED GetTaskResponse final : public ::go
     ::google::protobuf::internal::ArenaStringPtr tz_;
     bool enabled_;
     bool registry_lock_;
+    ::int32_t timeout_sec_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
   union { Impl_ _impl_; };
@@ -5139,6 +5148,30 @@ inline bool GetTaskResponse::_internal_registry_lock() const {
 inline void GetTaskResponse::_internal_set_registry_lock(bool value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.registry_lock_ = value;
+}
+
+// int32 timeout_sec = 8 [json_name = "timeoutSec"];
+inline void GetTaskResponse::clear_timeout_sec() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.timeout_sec_ = 0;
+  ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
+}
+inline ::int32_t GetTaskResponse::timeout_sec() const {
+  // @@protoc_insertion_point(field_get:fusion.cron.v1.GetTaskResponse.timeout_sec)
+  return _internal_timeout_sec();
+}
+inline void GetTaskResponse::set_timeout_sec(::int32_t value) {
+  _internal_set_timeout_sec(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  // @@protoc_insertion_point(field_set:fusion.cron.v1.GetTaskResponse.timeout_sec)
+}
+inline ::int32_t GetTaskResponse::_internal_timeout_sec() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.timeout_sec_;
+}
+inline void GetTaskResponse::_internal_set_timeout_sec(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.timeout_sec_ = value;
 }
 
 // -------------------------------------------------------------------

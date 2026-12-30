@@ -445,18 +445,21 @@ constexpr GetTaskResponse::ParseTableT_ GetTaskResponse::_Internal::GeneratePars
     {
       PROTOBUF_FIELD_OFFSET(GetTaskResponse, _impl_._has_bits_),
       0, // no _extensions_
-      7, 56,  // max_field_number, fast_idx_mask
+      8, 56,  // max_field_number, fast_idx_mask
       offsetof(ParseTableT_, field_lookup_table),
-      4294967168,  // skipmap
+      4294967040,  // skipmap
       offsetof(ParseTableT_, field_entries),
-      7,  // num_field_entries
+      8,  // num_field_entries
       0,  // num_aux_entries
       offsetof(ParseTableT_, field_names),  // no aux_entries
       class_data,
       nullptr,  // post_loop_handler
       ::_pbi::TcParser::MpUnknownFields,  // fallback
     }, {{
-      {::_pbi::TcParser::MiniParse, {}},
+      // int32 timeout_sec = 8 [json_name = "timeoutSec"];
+      {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(GetTaskResponse, _impl_.timeout_sec_), 7>(),
+       {64, 7, 0,
+        PROTOBUF_FIELD_OFFSET(GetTaskResponse, _impl_.timeout_sec_)}},
       // string id = 1 [json_name = "id"];
       {::_pbi::TcParser::FastUS1,
        {10, 0, 0,
@@ -502,10 +505,12 @@ constexpr GetTaskResponse::ParseTableT_ GetTaskResponse::_Internal::GeneratePars
       {PROTOBUF_FIELD_OFFSET(GetTaskResponse, _impl_.enabled_), _Internal::kHasBitsOffset + 5, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
       // bool registry_lock = 7 [json_name = "registryLock"];
       {PROTOBUF_FIELD_OFFSET(GetTaskResponse, _impl_.registry_lock_), _Internal::kHasBitsOffset + 6, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+      // int32 timeout_sec = 8 [json_name = "timeoutSec"];
+      {PROTOBUF_FIELD_OFFSET(GetTaskResponse, _impl_.timeout_sec_), _Internal::kHasBitsOffset + 7, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
     }},
     // no aux_entries
     {{
-      "\36\2\7\4\4\2\0\0"
+      "\36\2\7\4\4\2\0\0\0\0\0\0\0\0\0\0"
       "fusion.cron.v1.GetTaskResponse"
       "id"
       "job_key"
@@ -536,7 +541,8 @@ inline constexpr GetTaskResponse::Impl_::Impl_(
             &::google::protobuf::internal::fixed_address_empty_string,
             ::_pbi::ConstantInitialized()),
         enabled_{false},
-        registry_lock_{false} {}
+        registry_lock_{false},
+        timeout_sec_{0} {}
 
 template <typename>
 constexpr GetTaskResponse::GetTaskResponse(::_pbi::ConstantInitialized,
@@ -1621,7 +1627,7 @@ const ::uint32_t
         1,
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::fusion::cron::v1::GetTaskResponse, _impl_._has_bits_),
-        10, // hasbit index offset
+        11, // hasbit index offset
         PROTOBUF_FIELD_OFFSET(::fusion::cron::v1::GetTaskResponse, _impl_.id_),
         PROTOBUF_FIELD_OFFSET(::fusion::cron::v1::GetTaskResponse, _impl_.job_key_),
         PROTOBUF_FIELD_OFFSET(::fusion::cron::v1::GetTaskResponse, _impl_.mode_),
@@ -1629,6 +1635,7 @@ const ::uint32_t
         PROTOBUF_FIELD_OFFSET(::fusion::cron::v1::GetTaskResponse, _impl_.tz_),
         PROTOBUF_FIELD_OFFSET(::fusion::cron::v1::GetTaskResponse, _impl_.enabled_),
         PROTOBUF_FIELD_OFFSET(::fusion::cron::v1::GetTaskResponse, _impl_.registry_lock_),
+        PROTOBUF_FIELD_OFFSET(::fusion::cron::v1::GetTaskResponse, _impl_.timeout_sec_),
         0,
         1,
         2,
@@ -1636,6 +1643,7 @@ const ::uint32_t
         4,
         5,
         6,
+        7,
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::fusion::cron::v1::DeleteTaskRequest, _impl_._has_bits_),
         6, // hasbit index offset
@@ -1668,9 +1676,9 @@ static const ::_pbi::MigrationSchema
         {72, sizeof(::fusion::cron::v1::UpsertTaskResponse)},
         {79, sizeof(::fusion::cron::v1::GetTaskRequest)},
         {88, sizeof(::fusion::cron::v1::GetTaskResponse)},
-        {105, sizeof(::fusion::cron::v1::DeleteTaskRequest)},
-        {114, sizeof(::fusion::cron::v1::EnableTaskRequest)},
-        {125, sizeof(::fusion::cron::v1::Empty)},
+        {107, sizeof(::fusion::cron::v1::DeleteTaskRequest)},
+        {116, sizeof(::fusion::cron::v1::EnableTaskRequest)},
+        {127, sizeof(::fusion::cron::v1::Empty)},
 };
 static const ::_pbi::MessageGlobalsBase* PROTOBUF_NONNULL const
     file_message_globals[] = {
@@ -1717,39 +1725,40 @@ const char descriptor_table_protodef_cron_2ftask_5fregistry_2eproto[] ABSL_ATTRI
     "sponse\022\016\n\002id\030\001 \001(\tR\002id\022\027\n\007job_key\030\002 \001(\tR"
     "\006jobKey\"h\n\016GetTaskRequest\022-\n\003ctx\030\001 \001(\0132\033"
     ".fusion.cron.v1.CallContextR\003ctx\022\027\n\007job_"
-    "key\030\002 \001(\tR\006jobKey\022\016\n\002id\030\003 \001(\tR\002id\"\261\001\n\017Ge"
+    "key\030\002 \001(\tR\006jobKey\022\016\n\002id\030\003 \001(\tR\002id\"\322\001\n\017Ge"
     "tTaskResponse\022\016\n\002id\030\001 \001(\tR\002id\022\027\n\007job_key"
     "\030\002 \001(\tR\006jobKey\022\022\n\004mode\030\003 \001(\tR\004mode\022\022\n\004cr"
     "on\030\004 \001(\tR\004cron\022\016\n\002tz\030\005 \001(\tR\002tz\022\030\n\007enable"
     "d\030\006 \001(\010R\007enabled\022#\n\rregistry_lock\030\007 \001(\010R"
-    "\014registryLock\"k\n\021DeleteTaskRequest\022-\n\003ct"
-    "x\030\001 \001(\0132\033.fusion.cron.v1.CallContextR\003ct"
-    "x\022\027\n\007job_key\030\002 \001(\tR\006jobKey\022\016\n\002id\030\003 \001(\tR\002"
-    "id\"\205\001\n\021EnableTaskRequest\022-\n\003ctx\030\001 \001(\0132\033."
-    "fusion.cron.v1.CallContextR\003ctx\022\027\n\007job_k"
-    "ey\030\002 \001(\tR\006jobKey\022\016\n\002id\030\003 \001(\tR\002id\022\030\n\007enab"
-    "led\030\004 \001(\010R\007enabled\"\007\n\005Empty2\257\002\n\014TaskRegi"
-    "stry\022O\n\006Upsert\022!.fusion.cron.v1.UpsertTa"
-    "skRequest\032\".fusion.cron.v1.UpsertTaskRes"
-    "ponse\022F\n\003Get\022\036.fusion.cron.v1.GetTaskReq"
-    "uest\032\037.fusion.cron.v1.GetTaskResponse\022B\n"
-    "\006Delete\022!.fusion.cron.v1.DeleteTaskReque"
-    "st\032\025.fusion.cron.v1.Empty\022B\n\006Enable\022!.fu"
-    "sion.cron.v1.EnableTaskRequest\032\025.fusion."
-    "cron.v1.Empty2V\n\014ExecReporter\022F\n\nReportE"
-    "xec\022!.fusion.cron.v1.ReportExecRequest\032\025"
-    ".fusion.cron.v1.EmptyB\265\001\n\022com.fusion.cro"
-    "n.v1B\021TaskRegistryProtoP\001Z2github.com/el"
-    "ecnova/fusion-rpc-grpc/go/cron;cronpb\242\002\003"
-    "FCX\252\002\016Fusion.Cron.V1\312\002\016Fusion\\Cron\\V1\342\002\032"
-    "Fusion\\Cron\\V1\\GPBMetadata\352\002\020Fusion::Cro"
-    "n::V1b\006proto3"
+    "\014registryLock\022\037\n\013timeout_sec\030\010 \001(\005R\ntime"
+    "outSec\"k\n\021DeleteTaskRequest\022-\n\003ctx\030\001 \001(\013"
+    "2\033.fusion.cron.v1.CallContextR\003ctx\022\027\n\007jo"
+    "b_key\030\002 \001(\tR\006jobKey\022\016\n\002id\030\003 \001(\tR\002id\"\205\001\n\021"
+    "EnableTaskRequest\022-\n\003ctx\030\001 \001(\0132\033.fusion."
+    "cron.v1.CallContextR\003ctx\022\027\n\007job_key\030\002 \001("
+    "\tR\006jobKey\022\016\n\002id\030\003 \001(\tR\002id\022\030\n\007enabled\030\004 \001"
+    "(\010R\007enabled\"\007\n\005Empty2\257\002\n\014TaskRegistry\022O\n"
+    "\006Upsert\022!.fusion.cron.v1.UpsertTaskReque"
+    "st\032\".fusion.cron.v1.UpsertTaskResponse\022F"
+    "\n\003Get\022\036.fusion.cron.v1.GetTaskRequest\032\037."
+    "fusion.cron.v1.GetTaskResponse\022B\n\006Delete"
+    "\022!.fusion.cron.v1.DeleteTaskRequest\032\025.fu"
+    "sion.cron.v1.Empty\022B\n\006Enable\022!.fusion.cr"
+    "on.v1.EnableTaskRequest\032\025.fusion.cron.v1"
+    ".Empty2V\n\014ExecReporter\022F\n\nReportExec\022!.f"
+    "usion.cron.v1.ReportExecRequest\032\025.fusion"
+    ".cron.v1.EmptyB\265\001\n\022com.fusion.cron.v1B\021T"
+    "askRegistryProtoP\001Z2github.com/elecnova/"
+    "fusion-rpc-grpc/go/cron;cronpb\242\002\003FCX\252\002\016F"
+    "usion.Cron.V1\312\002\016Fusion\\Cron\\V1\342\002\032Fusion\\"
+    "Cron\\V1\\GPBMetadata\352\002\020Fusion::Cron::V1b\006"
+    "proto3"
 };
 static ::absl::once_flag descriptor_table_cron_2ftask_5fregistry_2eproto_once;
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_cron_2ftask_5fregistry_2eproto = {
     false,
     false,
-    2253,
+    2286,
     descriptor_table_protodef_cron_2ftask_5fregistry_2eproto,
     "cron/task_registry.proto",
     &descriptor_table_cron_2ftask_5fregistry_2eproto_once,
@@ -3902,9 +3911,9 @@ GetTaskResponse::GetTaskResponse(
                offsetof(Impl_, enabled_),
            reinterpret_cast<const char*>(&from._impl_) +
                offsetof(Impl_, enabled_),
-           offsetof(Impl_, registry_lock_) -
+           offsetof(Impl_, timeout_sec_) -
                offsetof(Impl_, enabled_) +
-               sizeof(Impl_::registry_lock_));
+               sizeof(Impl_::timeout_sec_));
 
   // @@protoc_insertion_point(copy_constructor:fusion.cron.v1.GetTaskResponse)
 }
@@ -3922,9 +3931,9 @@ inline void GetTaskResponse::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
   ::memset(reinterpret_cast<char*>(&_impl_) +
                offsetof(Impl_, enabled_),
            0,
-           offsetof(Impl_, registry_lock_) -
+           offsetof(Impl_, timeout_sec_) -
                offsetof(Impl_, enabled_) +
-               sizeof(Impl_::registry_lock_));
+               sizeof(Impl_::timeout_sec_));
 }
 GetTaskResponse::~GetTaskResponse() {
   // @@protoc_insertion_point(destructor:fusion.cron.v1.GetTaskResponse)
@@ -3979,11 +3988,13 @@ void GetTaskResponse::Clear(MessageLite& base) {
       this_._impl_.tz_.ClearNonDefaultToEmpty();
     }
   }
-  ::memset(&this_._impl_.enabled_, 0,
-           static_cast<::size_t>(
-               reinterpret_cast<char*>(&this_._impl_.registry_lock_) -
-               reinterpret_cast<char*>(&this_._impl_.enabled_)) +
-               sizeof(_impl_.registry_lock_));
+  if (BatchCheckHasBit(cached_has_bits, 0x000000e0U)) {
+    ::memset(&this_._impl_.enabled_, 0,
+             static_cast<::size_t>(
+                 reinterpret_cast<char*>(&this_._impl_.timeout_sec_) -
+                 reinterpret_cast<char*>(&this_._impl_.enabled_)) +
+                 sizeof(_impl_.timeout_sec_));
+  }
   this_._impl_._has_bits_.Clear();
   this_._internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
 }
@@ -4073,6 +4084,15 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
       }
     }
 
+    // int32 timeout_sec = 8 [json_name = "timeoutSec"];
+    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+      if (this_._internal_timeout_sec() != 0) {
+        target =
+            ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<8>(
+                stream, this_._internal_timeout_sec(), target);
+      }
+    }
+
   }
   if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
     target =
@@ -4148,6 +4168,13 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
         total_size += 2;
       }
     }
+    // int32 timeout_sec = 8 [json_name = "timeoutSec"];
+    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+      if (this_._internal_timeout_sec() != 0) {
+        total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
+            this_._internal_timeout_sec());
+      }
+    }
   }
   return this_.MaybeComputeUnknownFieldsSize(total_size,
                                              &this_._impl_._cached_size_);
@@ -4215,6 +4242,11 @@ void GetTaskResponse::MergeImpl(::google::protobuf::MessageLite& to_msg,
         this_._impl_.registry_lock_ = from._impl_.registry_lock_;
       }
     }
+    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+      if (from._internal_timeout_sec() != 0) {
+        this_._impl_.timeout_sec_ = from._impl_.timeout_sec_;
+      }
+    }
   }
   this_._impl_._has_bits_[0] |= cached_has_bits;
   this_._internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
@@ -4241,8 +4273,8 @@ void GetTaskResponse::InternalSwap(GetTaskResponse* PROTOBUF_RESTRICT PROTOBUF_N
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.cron_, &other->_impl_.cron_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.tz_, &other->_impl_.tz_, arena);
   ::google::protobuf::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(GetTaskResponse, _impl_.registry_lock_)
-      + sizeof(GetTaskResponse::_impl_.registry_lock_)
+      PROTOBUF_FIELD_OFFSET(GetTaskResponse, _impl_.timeout_sec_)
+      + sizeof(GetTaskResponse::_impl_.timeout_sec_)
       - PROTOBUF_FIELD_OFFSET(GetTaskResponse, _impl_.enabled_)>(
           reinterpret_cast<char*>(&_impl_.enabled_),
           reinterpret_cast<char*>(&other->_impl_.enabled_));

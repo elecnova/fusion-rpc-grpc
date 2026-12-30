@@ -118,33 +118,34 @@ public final class TaskRegistryProto extends com.google.protobuf.GeneratedFile {
         "sponse\022\016\n\002id\030\001 \001(\tR\002id\022\027\n\007job_key\030\002 \001(\tR" +
         "\006jobKey\"h\n\016GetTaskRequest\022-\n\003ctx\030\001 \001(\0132\033" +
         ".fusion.cron.v1.CallContextR\003ctx\022\027\n\007job_" +
-        "key\030\002 \001(\tR\006jobKey\022\016\n\002id\030\003 \001(\tR\002id\"\261\001\n\017Ge" +
+        "key\030\002 \001(\tR\006jobKey\022\016\n\002id\030\003 \001(\tR\002id\"\322\001\n\017Ge" +
         "tTaskResponse\022\016\n\002id\030\001 \001(\tR\002id\022\027\n\007job_key" +
         "\030\002 \001(\tR\006jobKey\022\022\n\004mode\030\003 \001(\tR\004mode\022\022\n\004cr" +
         "on\030\004 \001(\tR\004cron\022\016\n\002tz\030\005 \001(\tR\002tz\022\030\n\007enable" +
         "d\030\006 \001(\010R\007enabled\022#\n\rregistry_lock\030\007 \001(\010R" +
-        "\014registryLock\"k\n\021DeleteTaskRequest\022-\n\003ct" +
-        "x\030\001 \001(\0132\033.fusion.cron.v1.CallContextR\003ct" +
-        "x\022\027\n\007job_key\030\002 \001(\tR\006jobKey\022\016\n\002id\030\003 \001(\tR\002" +
-        "id\"\205\001\n\021EnableTaskRequest\022-\n\003ctx\030\001 \001(\0132\033." +
-        "fusion.cron.v1.CallContextR\003ctx\022\027\n\007job_k" +
-        "ey\030\002 \001(\tR\006jobKey\022\016\n\002id\030\003 \001(\tR\002id\022\030\n\007enab" +
-        "led\030\004 \001(\010R\007enabled\"\007\n\005Empty2\257\002\n\014TaskRegi" +
-        "stry\022O\n\006Upsert\022!.fusion.cron.v1.UpsertTa" +
-        "skRequest\032\".fusion.cron.v1.UpsertTaskRes" +
-        "ponse\022F\n\003Get\022\036.fusion.cron.v1.GetTaskReq" +
-        "uest\032\037.fusion.cron.v1.GetTaskResponse\022B\n" +
-        "\006Delete\022!.fusion.cron.v1.DeleteTaskReque" +
-        "st\032\025.fusion.cron.v1.Empty\022B\n\006Enable\022!.fu" +
-        "sion.cron.v1.EnableTaskRequest\032\025.fusion." +
-        "cron.v1.Empty2V\n\014ExecReporter\022F\n\nReportE" +
-        "xec\022!.fusion.cron.v1.ReportExecRequest\032\025" +
-        ".fusion.cron.v1.EmptyB\265\001\n\022com.fusion.cro" +
-        "n.v1B\021TaskRegistryProtoP\001Z2github.com/el" +
-        "ecnova/fusion-rpc-grpc/go/cron;cronpb\242\002\003" +
-        "FCX\252\002\016Fusion.Cron.V1\312\002\016Fusion\\Cron\\V1\342\002\032" +
-        "Fusion\\Cron\\V1\\GPBMetadata\352\002\020Fusion::Cro" +
-        "n::V1b\006proto3"
+        "\014registryLock\022\037\n\013timeout_sec\030\010 \001(\005R\ntime" +
+        "outSec\"k\n\021DeleteTaskRequest\022-\n\003ctx\030\001 \001(\013" +
+        "2\033.fusion.cron.v1.CallContextR\003ctx\022\027\n\007jo" +
+        "b_key\030\002 \001(\tR\006jobKey\022\016\n\002id\030\003 \001(\tR\002id\"\205\001\n\021" +
+        "EnableTaskRequest\022-\n\003ctx\030\001 \001(\0132\033.fusion." +
+        "cron.v1.CallContextR\003ctx\022\027\n\007job_key\030\002 \001(" +
+        "\tR\006jobKey\022\016\n\002id\030\003 \001(\tR\002id\022\030\n\007enabled\030\004 \001" +
+        "(\010R\007enabled\"\007\n\005Empty2\257\002\n\014TaskRegistry\022O\n" +
+        "\006Upsert\022!.fusion.cron.v1.UpsertTaskReque" +
+        "st\032\".fusion.cron.v1.UpsertTaskResponse\022F" +
+        "\n\003Get\022\036.fusion.cron.v1.GetTaskRequest\032\037." +
+        "fusion.cron.v1.GetTaskResponse\022B\n\006Delete" +
+        "\022!.fusion.cron.v1.DeleteTaskRequest\032\025.fu" +
+        "sion.cron.v1.Empty\022B\n\006Enable\022!.fusion.cr" +
+        "on.v1.EnableTaskRequest\032\025.fusion.cron.v1" +
+        ".Empty2V\n\014ExecReporter\022F\n\nReportExec\022!.f" +
+        "usion.cron.v1.ReportExecRequest\032\025.fusion" +
+        ".cron.v1.EmptyB\265\001\n\022com.fusion.cron.v1B\021T" +
+        "askRegistryProtoP\001Z2github.com/elecnova/" +
+        "fusion-rpc-grpc/go/cron;cronpb\242\002\003FCX\252\002\016F" +
+        "usion.Cron.V1\312\002\016Fusion\\Cron\\V1\342\002\032Fusion\\" +
+        "Cron\\V1\\GPBMetadata\352\002\020Fusion::Cron::V1b\006" +
+        "proto3"
       };
       descriptor = com.google.protobuf.Descriptors.FileDescriptor
         .internalBuildGeneratedFileFrom(descriptorData,
@@ -196,7 +197,7 @@ public final class TaskRegistryProto extends com.google.protobuf.GeneratedFile {
     internal_static_fusion_cron_v1_GetTaskResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_fusion_cron_v1_GetTaskResponse_descriptor,
-        new java.lang.String[] { "Id", "JobKey", "Mode", "Cron", "Tz", "Enabled", "RegistryLock", });
+        new java.lang.String[] { "Id", "JobKey", "Mode", "Cron", "Tz", "Enabled", "RegistryLock", "TimeoutSec", });
     internal_static_fusion_cron_v1_DeleteTaskRequest_descriptor =
       getDescriptor().getMessageType(7);
     internal_static_fusion_cron_v1_DeleteTaskRequest_fieldAccessorTable = new

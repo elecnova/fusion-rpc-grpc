@@ -113,4 +113,14 @@ public interface GetTaskResponseOrBuilder extends
    * @return The registryLock.
    */
   boolean getRegistryLock();
+
+  /**
+   * <pre>
+   * 执行超时时间(s)
+   * </pre>
+   *
+   * <code>int32 timeout_sec = 8 [json_name = "timeoutSec"];</code>
+   * @return The timeoutSec.
+   */
+  int getTimeoutSec();
 }

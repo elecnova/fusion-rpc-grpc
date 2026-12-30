@@ -50,6 +50,12 @@ class GetTaskResponse extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>bool registry_lock = 7 [json_name = "registryLock"];</code>
      */
     protected $registry_lock = false;
+    /**
+     * 执行超时时间(s)
+     *
+     * Generated from protobuf field <code>int32 timeout_sec = 8 [json_name = "timeoutSec"];</code>
+     */
+    protected $timeout_sec = 0;
 
     /**
      * Constructor.
@@ -68,6 +74,8 @@ class GetTaskResponse extends \Google\Protobuf\Internal\Message
      *           时区
      *     @type bool $enabled
      *     @type bool $registry_lock
+     *     @type int $timeout_sec
+     *           执行超时时间(s)
      * }
      */
     public function __construct($data = null)
@@ -240,6 +248,32 @@ class GetTaskResponse extends \Google\Protobuf\Internal\Message
     public function setRegistryLock(bool $var)
     {
         $this->registry_lock = $var;
+
+        return $this;
+    }
+
+    /**
+     * 执行超时时间(s)
+     *
+     * Generated from protobuf field <code>int32 timeout_sec = 8 [json_name = "timeoutSec"];</code>
+     * @return int
+     */
+    public function getTimeoutSec()
+    {
+        return $this->timeout_sec;
+    }
+
+    /**
+     * 执行超时时间(s)
+     *
+     * Generated from protobuf field <code>int32 timeout_sec = 8 [json_name = "timeoutSec"];</code>
+     * @param int $var
+     * @return $this
+     */
+    public function setTimeoutSec(int $var)
+    {
+        GPBUtil::checkInt32($var);
+        $this->timeout_sec = $var;
 
         return $this;
     }

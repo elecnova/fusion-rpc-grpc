@@ -526,6 +526,7 @@ type GetTaskResponse struct {
 	Tz            string                 `protobuf:"bytes,5,opt,name=tz,proto3" json:"tz,omitempty"`     // 时区
 	Enabled       bool                   `protobuf:"varint,6,opt,name=enabled,proto3" json:"enabled,omitempty"`
 	RegistryLock  bool                   `protobuf:"varint,7,opt,name=registry_lock,json=registryLock,proto3" json:"registry_lock,omitempty"`
+	TimeoutSec    int32                  `protobuf:"varint,8,opt,name=timeout_sec,json=timeoutSec,proto3" json:"timeout_sec,omitempty"` // 执行超时时间(s)
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -607,6 +608,13 @@ func (x *GetTaskResponse) GetRegistryLock() bool {
 		return x.RegistryLock
 	}
 	return false
+}
+
+func (x *GetTaskResponse) GetTimeoutSec() int32 {
+	if x != nil {
+		return x.TimeoutSec
+	}
+	return 0
 }
 
 type DeleteTaskRequest struct {
@@ -829,7 +837,7 @@ const file_cron_task_registry_proto_rawDesc = "" +
 	"\x0eGetTaskRequest\x12-\n" +
 	"\x03ctx\x18\x01 \x01(\v2\x1b.fusion.cron.v1.CallContextR\x03ctx\x12\x17\n" +
 	"\ajob_key\x18\x02 \x01(\tR\x06jobKey\x12\x0e\n" +
-	"\x02id\x18\x03 \x01(\tR\x02id\"\xb1\x01\n" +
+	"\x02id\x18\x03 \x01(\tR\x02id\"\xd2\x01\n" +
 	"\x0fGetTaskResponse\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x17\n" +
 	"\ajob_key\x18\x02 \x01(\tR\x06jobKey\x12\x12\n" +
@@ -837,7 +845,9 @@ const file_cron_task_registry_proto_rawDesc = "" +
 	"\x04cron\x18\x04 \x01(\tR\x04cron\x12\x0e\n" +
 	"\x02tz\x18\x05 \x01(\tR\x02tz\x12\x18\n" +
 	"\aenabled\x18\x06 \x01(\bR\aenabled\x12#\n" +
-	"\rregistry_lock\x18\a \x01(\bR\fregistryLock\"k\n" +
+	"\rregistry_lock\x18\a \x01(\bR\fregistryLock\x12\x1f\n" +
+	"\vtimeout_sec\x18\b \x01(\x05R\n" +
+	"timeoutSec\"k\n" +
 	"\x11DeleteTaskRequest\x12-\n" +
 	"\x03ctx\x18\x01 \x01(\v2\x1b.fusion.cron.v1.CallContextR\x03ctx\x12\x17\n" +
 	"\ajob_key\x18\x02 \x01(\tR\x06jobKey\x12\x0e\n" +

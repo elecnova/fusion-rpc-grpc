@@ -303,6 +303,21 @@ private static final long serialVersionUID = 0L;
     return registryLock_;
   }
 
+  public static final int TIMEOUT_SEC_FIELD_NUMBER = 8;
+  private int timeoutSec_ = 0;
+  /**
+   * <pre>
+   * 执行超时时间(s)
+   * </pre>
+   *
+   * <code>int32 timeout_sec = 8 [json_name = "timeoutSec"];</code>
+   * @return The timeoutSec.
+   */
+  @java.lang.Override
+  public int getTimeoutSec() {
+    return timeoutSec_;
+  }
+
   private byte memoizedIsInitialized = -1;
   @java.lang.Override
   public final boolean isInitialized() {
@@ -338,6 +353,9 @@ private static final long serialVersionUID = 0L;
     if (registryLock_ != false) {
       output.writeBool(7, registryLock_);
     }
+    if (timeoutSec_ != 0) {
+      output.writeInt32(8, timeoutSec_);
+    }
     getUnknownFields().writeTo(output);
   }
   private int computeSerializedSize_0() {
@@ -364,6 +382,10 @@ private static final long serialVersionUID = 0L;
     if (registryLock_ != false) {
       size += com.google.protobuf.CodedOutputStream
         .computeBoolSize(7, registryLock_);
+    }
+    if (timeoutSec_ != 0) {
+      size += com.google.protobuf.CodedOutputStream
+        .computeInt32Size(8, timeoutSec_);
     }
     return size;
   }
@@ -403,6 +425,8 @@ private static final long serialVersionUID = 0L;
         != other.getEnabled()) return false;
     if (getRegistryLock()
         != other.getRegistryLock()) return false;
+    if (getTimeoutSec()
+        != other.getTimeoutSec()) return false;
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
   }
@@ -430,6 +454,8 @@ private static final long serialVersionUID = 0L;
     hash = (37 * hash) + REGISTRY_LOCK_FIELD_NUMBER;
     hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
         getRegistryLock());
+    hash = (37 * hash) + TIMEOUT_SEC_FIELD_NUMBER;
+    hash = (53 * hash) + getTimeoutSec();
     hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
     return hash;
@@ -568,6 +594,7 @@ private static final long serialVersionUID = 0L;
       tz_ = "";
       enabled_ = false;
       registryLock_ = false;
+      timeoutSec_ = 0;
       return this;
     }
 
@@ -630,6 +657,10 @@ private static final long serialVersionUID = 0L;
         result.registryLock_ = registryLock_;
         
       }
+      if (((from_bitField0_ & 0x00000080) != 0)) {
+        result.timeoutSec_ = timeoutSec_;
+        
+      }
       result.bitField0_ |= to_bitField0_;
     }
 
@@ -675,6 +706,9 @@ private static final long serialVersionUID = 0L;
       }
       if (other.getRegistryLock() != false) {
         setRegistryLock(other.getRegistryLock());
+      }
+      if (other.getTimeoutSec() != 0) {
+        setTimeoutSec(other.getTimeoutSec());
       }
       this.mergeUnknownFields(other.getUnknownFields());
       onChanged();
@@ -735,6 +769,11 @@ private static final long serialVersionUID = 0L;
               bitField0_ |= 0x00000040;
               break;
             } // case 56
+            case 64: {
+              timeoutSec_ = input.readInt32();
+              bitField0_ |= 0x00000080;
+              break;
+            } // case 64
             default: {
               if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                 done = true; // was an endgroup tag
@@ -1252,6 +1291,50 @@ private static final long serialVersionUID = 0L;
     public Builder clearRegistryLock() {
       bitField0_ = (bitField0_ & ~0x00000040);
       registryLock_ = false;
+      onChanged();
+      return this;
+    }
+
+    private int timeoutSec_ ;
+    /**
+     * <pre>
+     * 执行超时时间(s)
+     * </pre>
+     *
+     * <code>int32 timeout_sec = 8 [json_name = "timeoutSec"];</code>
+     * @return The timeoutSec.
+     */
+    @java.lang.Override
+    public int getTimeoutSec() {
+      return timeoutSec_;
+    }
+    /**
+     * <pre>
+     * 执行超时时间(s)
+     * </pre>
+     *
+     * <code>int32 timeout_sec = 8 [json_name = "timeoutSec"];</code>
+     * @param value The timeoutSec to set.
+     * @return This builder for chaining.
+     */
+    public Builder setTimeoutSec(int value) {
+
+      timeoutSec_ = value;
+      bitField0_ |= 0x00000080;
+      onChanged();
+      return this;
+    }
+    /**
+     * <pre>
+     * 执行超时时间(s)
+     * </pre>
+     *
+     * <code>int32 timeout_sec = 8 [json_name = "timeoutSec"];</code>
+     * @return This builder for chaining.
+     */
+    public Builder clearTimeoutSec() {
+      bitField0_ = (bitField0_ & ~0x00000080);
+      timeoutSec_ = 0;
       onChanged();
       return this;
     }
