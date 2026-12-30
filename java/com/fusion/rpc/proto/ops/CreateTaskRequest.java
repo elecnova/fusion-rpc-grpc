@@ -32,7 +32,6 @@ private static final long serialVersionUID = 0L;
     super(builder);
   }
   private CreateTaskRequest() {
-    userId_ = "";
     firmwareId_ = "";
     deviceIds_ =
         com.google.protobuf.LazyStringArrayList.emptyList();
@@ -57,54 +56,7 @@ private static final long serialVersionUID = 0L;
   }
 
   private int bitField0_;
-  public static final int USER_ID_FIELD_NUMBER = 1;
-  @SuppressWarnings("serial")
-  private volatile java.lang.Object userId_ = "";
-  /**
-   * <pre>
-   * 操作人 ID
-   * </pre>
-   *
-   * <code>string user_id = 1 [json_name = "userId"];</code>
-   * @return The userId.
-   */
-  @java.lang.Override
-  public java.lang.String getUserId() {
-    java.lang.Object ref = userId_;
-    if (ref instanceof java.lang.String) {
-      return (java.lang.String) ref;
-    } else {
-      com.google.protobuf.ByteString bs = 
-          (com.google.protobuf.ByteString) ref;
-      java.lang.String s = bs.toStringUtf8();
-      userId_ = s;
-      return s;
-    }
-  }
-  /**
-   * <pre>
-   * 操作人 ID
-   * </pre>
-   *
-   * <code>string user_id = 1 [json_name = "userId"];</code>
-   * @return The bytes for userId.
-   */
-  @java.lang.Override
-  public com.google.protobuf.ByteString
-      getUserIdBytes() {
-    java.lang.Object ref = userId_;
-    if (ref instanceof java.lang.String) {
-      com.google.protobuf.ByteString b = 
-          com.google.protobuf.ByteString.copyFromUtf8(
-              (java.lang.String) ref);
-      userId_ = b;
-      return b;
-    } else {
-      return (com.google.protobuf.ByteString) ref;
-    }
-  }
-
-  public static final int FIRMWARE_ID_FIELD_NUMBER = 2;
+  public static final int FIRMWARE_ID_FIELD_NUMBER = 1;
   @SuppressWarnings("serial")
   private volatile java.lang.Object firmwareId_ = "";
   /**
@@ -112,7 +64,7 @@ private static final long serialVersionUID = 0L;
    * 固件 ID
    * </pre>
    *
-   * <code>string firmware_id = 2 [json_name = "firmwareId"];</code>
+   * <code>string firmware_id = 1 [json_name = "firmwareId"];</code>
    * @return The firmwareId.
    */
   @java.lang.Override
@@ -133,7 +85,7 @@ private static final long serialVersionUID = 0L;
    * 固件 ID
    * </pre>
    *
-   * <code>string firmware_id = 2 [json_name = "firmwareId"];</code>
+   * <code>string firmware_id = 1 [json_name = "firmwareId"];</code>
    * @return The bytes for firmwareId.
    */
   @java.lang.Override
@@ -151,7 +103,7 @@ private static final long serialVersionUID = 0L;
     }
   }
 
-  public static final int DEVICE_IDS_FIELD_NUMBER = 3;
+  public static final int DEVICE_IDS_FIELD_NUMBER = 2;
   @SuppressWarnings("serial")
   private com.google.protobuf.LazyStringArrayList deviceIds_ =
       com.google.protobuf.LazyStringArrayList.emptyList();
@@ -160,7 +112,7 @@ private static final long serialVersionUID = 0L;
    * 设备 ID 列表，不是设备 SN
    * </pre>
    *
-   * <code>repeated string device_ids = 3 [json_name = "deviceIds"];</code>
+   * <code>repeated string device_ids = 2 [json_name = "deviceIds"];</code>
    * @return A list containing the deviceIds.
    */
   public com.google.protobuf.ProtocolStringList
@@ -172,7 +124,7 @@ private static final long serialVersionUID = 0L;
    * 设备 ID 列表，不是设备 SN
    * </pre>
    *
-   * <code>repeated string device_ids = 3 [json_name = "deviceIds"];</code>
+   * <code>repeated string device_ids = 2 [json_name = "deviceIds"];</code>
    * @return The count of deviceIds.
    */
   public int getDeviceIdsCount() {
@@ -183,7 +135,7 @@ private static final long serialVersionUID = 0L;
    * 设备 ID 列表，不是设备 SN
    * </pre>
    *
-   * <code>repeated string device_ids = 3 [json_name = "deviceIds"];</code>
+   * <code>repeated string device_ids = 2 [json_name = "deviceIds"];</code>
    * @param index The index of the element to return.
    * @return The deviceIds at the given index.
    */
@@ -195,7 +147,7 @@ private static final long serialVersionUID = 0L;
    * 设备 ID 列表，不是设备 SN
    * </pre>
    *
-   * <code>repeated string device_ids = 3 [json_name = "deviceIds"];</code>
+   * <code>repeated string device_ids = 2 [json_name = "deviceIds"];</code>
    * @param index The index of the value to return.
    * @return The bytes of the deviceIds at the given index.
    */
@@ -218,24 +170,18 @@ private static final long serialVersionUID = 0L;
   @java.lang.Override
   public void writeTo(com.google.protobuf.CodedOutputStream output)
                       throws java.io.IOException {
-    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(userId_)) {
-      com.google.protobuf.GeneratedMessage.writeString(output, 1, userId_);
-    }
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(firmwareId_)) {
-      com.google.protobuf.GeneratedMessage.writeString(output, 2, firmwareId_);
+      com.google.protobuf.GeneratedMessage.writeString(output, 1, firmwareId_);
     }
     for (int i = 0; i < deviceIds_.size(); i++) {
-      com.google.protobuf.GeneratedMessage.writeString(output, 3, deviceIds_.getRaw(i));
+      com.google.protobuf.GeneratedMessage.writeString(output, 2, deviceIds_.getRaw(i));
     }
     getUnknownFields().writeTo(output);
   }
   private int computeSerializedSize_0() {
     int size = 0;
-    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(userId_)) {
-      size += com.google.protobuf.GeneratedMessage.computeStringSize(1, userId_);
-    }
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(firmwareId_)) {
-      size += com.google.protobuf.GeneratedMessage.computeStringSize(2, firmwareId_);
+      size += com.google.protobuf.GeneratedMessage.computeStringSize(1, firmwareId_);
     }
     {
       int dataSize = 0;
@@ -269,8 +215,6 @@ private static final long serialVersionUID = 0L;
     }
     com.fusion.rpc.proto.ops.CreateTaskRequest other = (com.fusion.rpc.proto.ops.CreateTaskRequest) obj;
 
-    if (!getUserId()
-        .equals(other.getUserId())) return false;
     if (!getFirmwareId()
         .equals(other.getFirmwareId())) return false;
     if (!getDeviceIdsList()
@@ -286,8 +230,6 @@ private static final long serialVersionUID = 0L;
     }
     int hash = 41;
     hash = (19 * hash) + getDescriptor().hashCode();
-    hash = (37 * hash) + USER_ID_FIELD_NUMBER;
-    hash = (53 * hash) + getUserId().hashCode();
     hash = (37 * hash) + FIRMWARE_ID_FIELD_NUMBER;
     hash = (53 * hash) + getFirmwareId().hashCode();
     if (getDeviceIdsCount() > 0) {
@@ -429,7 +371,6 @@ private static final long serialVersionUID = 0L;
     public Builder clear() {
       super.clear();
       bitField0_ = 0;
-      userId_ = "";
       firmwareId_ = "";
       deviceIds_ =
           com.google.protobuf.LazyStringArrayList.emptyList();
@@ -468,14 +409,10 @@ private static final long serialVersionUID = 0L;
       int from_bitField0_ = bitField0_;
       int to_bitField0_ = 0;
       if (((from_bitField0_ & 0x00000001) != 0)) {
-        result.userId_ = userId_;
-        ;
-      }
-      if (((from_bitField0_ & 0x00000002) != 0)) {
         result.firmwareId_ = firmwareId_;
         ;
       }
-      if (((from_bitField0_ & 0x00000004) != 0)) {
+      if (((from_bitField0_ & 0x00000002) != 0)) {
         deviceIds_.makeImmutable();
         result.deviceIds_ = deviceIds_;
       }
@@ -494,20 +431,15 @@ private static final long serialVersionUID = 0L;
 
     public Builder mergeFrom(com.fusion.rpc.proto.ops.CreateTaskRequest other) {
       if (other == com.fusion.rpc.proto.ops.CreateTaskRequest.getDefaultInstance()) return this;
-      if (!other.getUserId().isEmpty()) {
-        userId_ = other.userId_;
-        bitField0_ |= 0x00000001;
-        onChanged();
-      }
       if (!other.getFirmwareId().isEmpty()) {
         firmwareId_ = other.firmwareId_;
-        bitField0_ |= 0x00000002;
+        bitField0_ |= 0x00000001;
         onChanged();
       }
       if (!other.deviceIds_.isEmpty()) {
         if (deviceIds_.isEmpty()) {
           deviceIds_ = other.deviceIds_;
-          bitField0_ |= 0x00000004;
+          bitField0_ |= 0x00000002;
         } else {
           ensureDeviceIdsIsMutable();
           deviceIds_.addAll(other.deviceIds_);
@@ -539,20 +471,15 @@ private static final long serialVersionUID = 0L;
               done = true;
               break;
             case 10: {
-              userId_ = input.readStringRequireUtf8();
+              firmwareId_ = input.readStringRequireUtf8();
               bitField0_ |= 0x00000001;
               break;
             } // case 10
             case 18: {
-              firmwareId_ = input.readStringRequireUtf8();
-              bitField0_ |= 0x00000002;
-              break;
-            } // case 18
-            case 26: {
               ensureDeviceIdsIsMutable();
               deviceIds_.add(input.readStringRequireUtf8());
               break;
-            } // case 26
+            } // case 18
             default: {
               if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                 done = true; // was an endgroup tag
@@ -570,105 +497,13 @@ private static final long serialVersionUID = 0L;
     }
     private int bitField0_;
 
-    private java.lang.Object userId_ = "";
-    /**
-     * <pre>
-     * 操作人 ID
-     * </pre>
-     *
-     * <code>string user_id = 1 [json_name = "userId"];</code>
-     * @return The userId.
-     */
-    public java.lang.String getUserId() {
-      java.lang.Object ref = userId_;
-      if (!(ref instanceof java.lang.String)) {
-        com.google.protobuf.ByteString bs =
-            (com.google.protobuf.ByteString) ref;
-        java.lang.String s = bs.toStringUtf8();
-        userId_ = s;
-        return s;
-      } else {
-        return (java.lang.String) ref;
-      }
-    }
-    /**
-     * <pre>
-     * 操作人 ID
-     * </pre>
-     *
-     * <code>string user_id = 1 [json_name = "userId"];</code>
-     * @return The bytes for userId.
-     */
-    public com.google.protobuf.ByteString
-        getUserIdBytes() {
-      java.lang.Object ref = userId_;
-      if (ref instanceof String) {
-        com.google.protobuf.ByteString b = 
-            com.google.protobuf.ByteString.copyFromUtf8(
-                (java.lang.String) ref);
-        userId_ = b;
-        return b;
-      } else {
-        return (com.google.protobuf.ByteString) ref;
-      }
-    }
-    /**
-     * <pre>
-     * 操作人 ID
-     * </pre>
-     *
-     * <code>string user_id = 1 [json_name = "userId"];</code>
-     * @param value The userId to set.
-     * @return This builder for chaining.
-     */
-    public Builder setUserId(
-        java.lang.String value) {
-      java.util.Objects.requireNonNull(value);
-      userId_ = value;
-      bitField0_ |= 0x00000001;
-      onChanged();
-      return this;
-    }
-    /**
-     * <pre>
-     * 操作人 ID
-     * </pre>
-     *
-     * <code>string user_id = 1 [json_name = "userId"];</code>
-     * @return This builder for chaining.
-     */
-    public Builder clearUserId() {
-      userId_ = getDefaultInstance().getUserId();
-      bitField0_ = (bitField0_ & ~0x00000001);
-      onChanged();
-      return this;
-    }
-    /**
-     * <pre>
-     * 操作人 ID
-     * </pre>
-     *
-     * <code>string user_id = 1 [json_name = "userId"];</code>
-     * @param value The bytes for userId to set.
-     * @return This builder for chaining.
-     */
-    public Builder setUserIdBytes(
-        com.google.protobuf.ByteString value) {
-      java.util.Objects.requireNonNull(value);
-      checkByteStringIsUtf8(value);
-      userId_ = value;
-      bitField0_ |= 0x00000001;
-      onChanged();
-      return this;
-    }
-
     private java.lang.Object firmwareId_ = "";
     /**
      * <pre>
      * 固件 ID
      * </pre>
      *
-     * <code>string firmware_id = 2 [json_name = "firmwareId"];</code>
+     * <code>string firmware_id = 1 [json_name = "firmwareId"];</code>
      * @return The firmwareId.
      */
     public java.lang.String getFirmwareId() {
@@ -688,7 +523,7 @@ private static final long serialVersionUID = 0L;
      * 固件 ID
      * </pre>
      *
-     * <code>string firmware_id = 2 [json_name = "firmwareId"];</code>
+     * <code>string firmware_id = 1 [json_name = "firmwareId"];</code>
      * @return The bytes for firmwareId.
      */
     public com.google.protobuf.ByteString
@@ -709,7 +544,7 @@ private static final long serialVersionUID = 0L;
      * 固件 ID
      * </pre>
      *
-     * <code>string firmware_id = 2 [json_name = "firmwareId"];</code>
+     * <code>string firmware_id = 1 [json_name = "firmwareId"];</code>
      * @param value The firmwareId to set.
      * @return This builder for chaining.
      */
@@ -717,7 +552,7 @@ private static final long serialVersionUID = 0L;
         java.lang.String value) {
       java.util.Objects.requireNonNull(value);
       firmwareId_ = value;
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000001;
       onChanged();
       return this;
     }
@@ -726,12 +561,12 @@ private static final long serialVersionUID = 0L;
      * 固件 ID
      * </pre>
      *
-     * <code>string firmware_id = 2 [json_name = "firmwareId"];</code>
+     * <code>string firmware_id = 1 [json_name = "firmwareId"];</code>
      * @return This builder for chaining.
      */
     public Builder clearFirmwareId() {
       firmwareId_ = getDefaultInstance().getFirmwareId();
-      bitField0_ = (bitField0_ & ~0x00000002);
+      bitField0_ = (bitField0_ & ~0x00000001);
       onChanged();
       return this;
     }
@@ -740,7 +575,7 @@ private static final long serialVersionUID = 0L;
      * 固件 ID
      * </pre>
      *
-     * <code>string firmware_id = 2 [json_name = "firmwareId"];</code>
+     * <code>string firmware_id = 1 [json_name = "firmwareId"];</code>
      * @param value The bytes for firmwareId to set.
      * @return This builder for chaining.
      */
@@ -749,7 +584,7 @@ private static final long serialVersionUID = 0L;
       java.util.Objects.requireNonNull(value);
       checkByteStringIsUtf8(value);
       firmwareId_ = value;
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000001;
       onChanged();
       return this;
     }
@@ -760,14 +595,14 @@ private static final long serialVersionUID = 0L;
       if (!deviceIds_.isModifiable()) {
         deviceIds_ = new com.google.protobuf.LazyStringArrayList(deviceIds_);
       }
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000002;
     }
     /**
      * <pre>
      * 设备 ID 列表，不是设备 SN
      * </pre>
      *
-     * <code>repeated string device_ids = 3 [json_name = "deviceIds"];</code>
+     * <code>repeated string device_ids = 2 [json_name = "deviceIds"];</code>
      * @return A list containing the deviceIds.
      */
     public com.google.protobuf.ProtocolStringList
@@ -780,7 +615,7 @@ private static final long serialVersionUID = 0L;
      * 设备 ID 列表，不是设备 SN
      * </pre>
      *
-     * <code>repeated string device_ids = 3 [json_name = "deviceIds"];</code>
+     * <code>repeated string device_ids = 2 [json_name = "deviceIds"];</code>
      * @return The count of deviceIds.
      */
     public int getDeviceIdsCount() {
@@ -791,7 +626,7 @@ private static final long serialVersionUID = 0L;
      * 设备 ID 列表，不是设备 SN
      * </pre>
      *
-     * <code>repeated string device_ids = 3 [json_name = "deviceIds"];</code>
+     * <code>repeated string device_ids = 2 [json_name = "deviceIds"];</code>
      * @param index The index of the element to return.
      * @return The deviceIds at the given index.
      */
@@ -803,7 +638,7 @@ private static final long serialVersionUID = 0L;
      * 设备 ID 列表，不是设备 SN
      * </pre>
      *
-     * <code>repeated string device_ids = 3 [json_name = "deviceIds"];</code>
+     * <code>repeated string device_ids = 2 [json_name = "deviceIds"];</code>
      * @param index The index of the value to return.
      * @return The bytes of the deviceIds at the given index.
      */
@@ -816,7 +651,7 @@ private static final long serialVersionUID = 0L;
      * 设备 ID 列表，不是设备 SN
      * </pre>
      *
-     * <code>repeated string device_ids = 3 [json_name = "deviceIds"];</code>
+     * <code>repeated string device_ids = 2 [json_name = "deviceIds"];</code>
      * @param index The index to set the value at.
      * @param value The deviceIds to set.
      * @return This builder for chaining.
@@ -826,7 +661,7 @@ private static final long serialVersionUID = 0L;
       java.util.Objects.requireNonNull(value);
       ensureDeviceIdsIsMutable();
       deviceIds_.set(index, value);
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000002;
       onChanged();
       return this;
     }
@@ -835,7 +670,7 @@ private static final long serialVersionUID = 0L;
      * 设备 ID 列表，不是设备 SN
      * </pre>
      *
-     * <code>repeated string device_ids = 3 [json_name = "deviceIds"];</code>
+     * <code>repeated string device_ids = 2 [json_name = "deviceIds"];</code>
      * @param value The deviceIds to add.
      * @return This builder for chaining.
      */
@@ -844,7 +679,7 @@ private static final long serialVersionUID = 0L;
       java.util.Objects.requireNonNull(value);
       ensureDeviceIdsIsMutable();
       deviceIds_.add(value);
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000002;
       onChanged();
       return this;
     }
@@ -853,7 +688,7 @@ private static final long serialVersionUID = 0L;
      * 设备 ID 列表，不是设备 SN
      * </pre>
      *
-     * <code>repeated string device_ids = 3 [json_name = "deviceIds"];</code>
+     * <code>repeated string device_ids = 2 [json_name = "deviceIds"];</code>
      * @param values The deviceIds to add.
      * @return This builder for chaining.
      */
@@ -862,7 +697,7 @@ private static final long serialVersionUID = 0L;
       ensureDeviceIdsIsMutable();
       com.google.protobuf.AbstractMessageLite.Builder.addAll(
           values, deviceIds_);
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000002;
       onChanged();
       return this;
     }
@@ -871,13 +706,13 @@ private static final long serialVersionUID = 0L;
      * 设备 ID 列表，不是设备 SN
      * </pre>
      *
-     * <code>repeated string device_ids = 3 [json_name = "deviceIds"];</code>
+     * <code>repeated string device_ids = 2 [json_name = "deviceIds"];</code>
      * @return This builder for chaining.
      */
     public Builder clearDeviceIds() {
       deviceIds_ =
         com.google.protobuf.LazyStringArrayList.emptyList();
-      bitField0_ = (bitField0_ & ~0x00000004);;
+      bitField0_ = (bitField0_ & ~0x00000002);;
       onChanged();
       return this;
     }
@@ -886,7 +721,7 @@ private static final long serialVersionUID = 0L;
      * 设备 ID 列表，不是设备 SN
      * </pre>
      *
-     * <code>repeated string device_ids = 3 [json_name = "deviceIds"];</code>
+     * <code>repeated string device_ids = 2 [json_name = "deviceIds"];</code>
      * @param value The bytes of the deviceIds to add.
      * @return This builder for chaining.
      */
@@ -896,7 +731,7 @@ private static final long serialVersionUID = 0L;
       checkByteStringIsUtf8(value);
       ensureDeviceIdsIsMutable();
       deviceIds_.add(value);
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000002;
       onChanged();
       return this;
     }

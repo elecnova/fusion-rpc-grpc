@@ -30,6 +30,9 @@ const (
 	OTAServiceTaskProcedure = "/fusion.rpc.proto.ops.OTAService/Task"
 	// OTAServiceCreateTaskProcedure is the procedure name of the OTAService's CreateTask RPC.
 	OTAServiceCreateTaskProcedure = "/fusion.rpc.proto.ops.OTAService/CreateTask"
+	// OTAServiceListDeviceProgressProcedure is the procedure name of the OTAService's
+	// ListDeviceProgress RPC.
+	OTAServiceListDeviceProgressProcedure = "/fusion.rpc.proto.ops.OTAService/ListDeviceProgress"
 )
 
 var (
@@ -54,6 +57,13 @@ var (
 			Procedure:  OTAServiceCreateTaskProcedure,
 		}
 	})
+	oTAServiceListDeviceProgressSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     ops.File_ops_ota_service_proto.Services().ByName("OTAService").Methods().ByName("ListDeviceProgress"),
+			Procedure:  OTAServiceListDeviceProgressProcedure,
+		}
+	})
 )
 
 // OTAServiceClient is a client for the fusion.rpc.proto.ops.OTAService service.
@@ -64,6 +74,8 @@ type OTAServiceClient interface {
 	Task(context.Context, *ops.TaskRequest) (*ops.TaskResponse, error)
 	// 为设备创建 OTA 任务
 	CreateTask(context.Context, *ops.CreateTaskRequest) (*ops.CreateTaskResponse, error)
+	// 按设备 SN 查询升级进度记录
+	ListDeviceProgress(context.Context, *ops.ListDeviceProgressRequest) (*ops.ListDeviceProgressResponse, error)
 }
 
 // NewOTAServiceClient constructs a client for the fusion.rpc.proto.ops.OTAService service. Multiple
@@ -80,6 +92,8 @@ type OTAServiceHandler interface {
 	Task(context.Context, *ops.TaskRequest) (*ops.TaskResponse, error)
 	// 为设备创建 OTA 任务
 	CreateTask(context.Context, *ops.CreateTaskRequest) (*ops.CreateTaskResponse, error)
+	// 按设备 SN 查询升级进度记录
+	ListDeviceProgress(context.Context, *ops.ListDeviceProgressRequest) (*ops.ListDeviceProgressResponse, error)
 }
 
 // RegisterOTAServiceHandler registers svc as the fusion.rpc.proto.ops.OTAService implementation on
@@ -90,6 +104,7 @@ func RegisterOTAServiceHandler(server *connect.Server, svc OTAServiceHandler) {
 		connect.Method{Spec: oTAServiceListByModelSpec(), Handler: adapter.listByModel},
 		connect.Method{Spec: oTAServiceTaskSpec(), Handler: adapter.task},
 		connect.Method{Spec: oTAServiceCreateTaskSpec(), Handler: adapter.createTask},
+		connect.Method{Spec: oTAServiceListDeviceProgressSpec(), Handler: adapter.listDeviceProgress},
 	)
 }
 
@@ -106,6 +121,10 @@ func (UnimplementedOTAServiceHandler) Task(context.Context, *ops.TaskRequest) (*
 
 func (UnimplementedOTAServiceHandler) CreateTask(context.Context, *ops.CreateTaskRequest) (*ops.CreateTaskResponse, error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, "fusion.rpc.proto.ops.OTAService.CreateTask is not implemented")
+}
+
+func (UnimplementedOTAServiceHandler) ListDeviceProgress(context.Context, *ops.ListDeviceProgressRequest) (*ops.ListDeviceProgressResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "fusion.rpc.proto.ops.OTAService.ListDeviceProgress is not implemented")
 }
 
 type oTAServiceClient struct {
@@ -131,6 +150,14 @@ func (c *oTAServiceClient) Task(ctx context.Context, req *ops.TaskRequest) (*ops
 func (c *oTAServiceClient) CreateTask(ctx context.Context, req *ops.CreateTaskRequest) (*ops.CreateTaskResponse, error) {
 	var res ops.CreateTaskResponse
 	if err := c.client.CallUnary(ctx, oTAServiceCreateTaskSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *oTAServiceClient) ListDeviceProgress(ctx context.Context, req *ops.ListDeviceProgressRequest) (*ops.ListDeviceProgressResponse, error) {
+	var res ops.ListDeviceProgressResponse
+	if err := c.client.CallUnary(ctx, oTAServiceListDeviceProgressSpec(), req, &res); err != nil {
 		return nil, err
 	}
 	return &res, nil
@@ -168,6 +195,18 @@ func (h oTAServiceHandler) createTask(ctx context.Context, _ connect.Spec, strea
 		return err
 	}
 	res, err := h.svc.CreateTask(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h oTAServiceHandler) listDeviceProgress(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req ops.ListDeviceProgressRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.ListDeviceProgress(ctx, &req)
 	if err != nil {
 		return err
 	}

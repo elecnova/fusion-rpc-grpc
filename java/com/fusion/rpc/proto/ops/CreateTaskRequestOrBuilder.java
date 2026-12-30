@@ -12,30 +12,10 @@ public interface CreateTaskRequestOrBuilder extends
 
   /**
    * <pre>
-   * 操作人 ID
-   * </pre>
-   *
-   * <code>string user_id = 1 [json_name = "userId"];</code>
-   * @return The userId.
-   */
-  java.lang.String getUserId();
-  /**
-   * <pre>
-   * 操作人 ID
-   * </pre>
-   *
-   * <code>string user_id = 1 [json_name = "userId"];</code>
-   * @return The bytes for userId.
-   */
-  com.google.protobuf.ByteString
-      getUserIdBytes();
-
-  /**
-   * <pre>
    * 固件 ID
    * </pre>
    *
-   * <code>string firmware_id = 2 [json_name = "firmwareId"];</code>
+   * <code>string firmware_id = 1 [json_name = "firmwareId"];</code>
    * @return The firmwareId.
    */
   java.lang.String getFirmwareId();
@@ -44,7 +24,7 @@ public interface CreateTaskRequestOrBuilder extends
    * 固件 ID
    * </pre>
    *
-   * <code>string firmware_id = 2 [json_name = "firmwareId"];</code>
+   * <code>string firmware_id = 1 [json_name = "firmwareId"];</code>
    * @return The bytes for firmwareId.
    */
   com.google.protobuf.ByteString
@@ -55,7 +35,7 @@ public interface CreateTaskRequestOrBuilder extends
    * 设备 ID 列表，不是设备 SN
    * </pre>
    *
-   * <code>repeated string device_ids = 3 [json_name = "deviceIds"];</code>
+   * <code>repeated string device_ids = 2 [json_name = "deviceIds"];</code>
    * @return A list containing the deviceIds.
    */
   java.util.List<java.lang.String>
@@ -65,7 +45,7 @@ public interface CreateTaskRequestOrBuilder extends
    * 设备 ID 列表，不是设备 SN
    * </pre>
    *
-   * <code>repeated string device_ids = 3 [json_name = "deviceIds"];</code>
+   * <code>repeated string device_ids = 2 [json_name = "deviceIds"];</code>
    * @return The count of deviceIds.
    */
   int getDeviceIdsCount();
@@ -74,7 +54,7 @@ public interface CreateTaskRequestOrBuilder extends
    * 设备 ID 列表，不是设备 SN
    * </pre>
    *
-   * <code>repeated string device_ids = 3 [json_name = "deviceIds"];</code>
+   * <code>repeated string device_ids = 2 [json_name = "deviceIds"];</code>
    * @param index The index of the element to return.
    * @return The deviceIds at the given index.
    */
@@ -84,7 +64,7 @@ public interface CreateTaskRequestOrBuilder extends
    * 设备 ID 列表，不是设备 SN
    * </pre>
    *
-   * <code>repeated string device_ids = 3 [json_name = "deviceIds"];</code>
+   * <code>repeated string device_ids = 2 [json_name = "deviceIds"];</code>
    * @param index The index of the value to return.
    * @return The bytes of the deviceIds at the given index.
    */

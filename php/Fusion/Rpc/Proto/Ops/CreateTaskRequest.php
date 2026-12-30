@@ -17,21 +17,15 @@ use Google\Protobuf\RepeatedField;
 class CreateTaskRequest extends \Google\Protobuf\Internal\Message
 {
     /**
-     * 操作人 ID
-     *
-     * Generated from protobuf field <code>string user_id = 1 [json_name = "userId"];</code>
-     */
-    protected $user_id = '';
-    /**
      * 固件 ID
      *
-     * Generated from protobuf field <code>string firmware_id = 2 [json_name = "firmwareId"];</code>
+     * Generated from protobuf field <code>string firmware_id = 1 [json_name = "firmwareId"];</code>
      */
     protected $firmware_id = '';
     /**
      * 设备 ID 列表，不是设备 SN
      *
-     * Generated from protobuf field <code>repeated string device_ids = 3 [json_name = "deviceIds"];</code>
+     * Generated from protobuf field <code>repeated string device_ids = 2 [json_name = "deviceIds"];</code>
      */
     private $device_ids;
 
@@ -41,8 +35,6 @@ class CreateTaskRequest extends \Google\Protobuf\Internal\Message
      * @param array $data {
      *     Optional. Data for populating the Message object.
      *
-     *     @type string $user_id
-     *           操作人 ID
      *     @type string $firmware_id
      *           固件 ID
      *     @type string[] $device_ids
@@ -56,35 +48,9 @@ class CreateTaskRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 操作人 ID
-     *
-     * Generated from protobuf field <code>string user_id = 1 [json_name = "userId"];</code>
-     * @return string
-     */
-    public function getUserId()
-    {
-        return $this->user_id;
-    }
-
-    /**
-     * 操作人 ID
-     *
-     * Generated from protobuf field <code>string user_id = 1 [json_name = "userId"];</code>
-     * @param string $var
-     * @return $this
-     */
-    public function setUserId(string $var)
-    {
-        GPBUtil::checkString($var, true);
-        $this->user_id = $var;
-
-        return $this;
-    }
-
-    /**
      * 固件 ID
      *
-     * Generated from protobuf field <code>string firmware_id = 2 [json_name = "firmwareId"];</code>
+     * Generated from protobuf field <code>string firmware_id = 1 [json_name = "firmwareId"];</code>
      * @return string
      */
     public function getFirmwareId()
@@ -95,7 +61,7 @@ class CreateTaskRequest extends \Google\Protobuf\Internal\Message
     /**
      * 固件 ID
      *
-     * Generated from protobuf field <code>string firmware_id = 2 [json_name = "firmwareId"];</code>
+     * Generated from protobuf field <code>string firmware_id = 1 [json_name = "firmwareId"];</code>
      * @param string $var
      * @return $this
      */
@@ -110,7 +76,7 @@ class CreateTaskRequest extends \Google\Protobuf\Internal\Message
     /**
      * 设备 ID 列表，不是设备 SN
      *
-     * Generated from protobuf field <code>repeated string device_ids = 3 [json_name = "deviceIds"];</code>
+     * Generated from protobuf field <code>repeated string device_ids = 2 [json_name = "deviceIds"];</code>
      * @return RepeatedField<string>
      */
     public function getDeviceIds()
@@ -121,7 +87,7 @@ class CreateTaskRequest extends \Google\Protobuf\Internal\Message
     /**
      * 设备 ID 列表，不是设备 SN
      *
-     * Generated from protobuf field <code>repeated string device_ids = 3 [json_name = "deviceIds"];</code>
+     * Generated from protobuf field <code>repeated string device_ids = 2 [json_name = "deviceIds"];</code>
      * @param string[] $var
      * @return $this
      */

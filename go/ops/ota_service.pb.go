@@ -772,12 +772,10 @@ func (x *OTATaskAck) GetAckFirmwareMd5() string {
 // 创建 OTA 任务的请求
 type CreateTaskRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// 操作人 ID
-	UserId string `protobuf:"bytes,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
 	// 固件 ID
-	FirmwareId string `protobuf:"bytes,2,opt,name=firmware_id,json=firmwareId,proto3" json:"firmware_id,omitempty"`
+	FirmwareId string `protobuf:"bytes,1,opt,name=firmware_id,json=firmwareId,proto3" json:"firmware_id,omitempty"`
 	// 设备 ID 列表，不是设备 SN
-	DeviceIds     []string `protobuf:"bytes,3,rep,name=device_ids,json=deviceIds,proto3" json:"device_ids,omitempty"`
+	DeviceIds     []string `protobuf:"bytes,2,rep,name=device_ids,json=deviceIds,proto3" json:"device_ids,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -810,13 +808,6 @@ func (x *CreateTaskRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use CreateTaskRequest.ProtoReflect.Descriptor instead.
 func (*CreateTaskRequest) Descriptor() ([]byte, []int) {
 	return file_ops_ota_service_proto_rawDescGZIP(), []int{9}
-}
-
-func (x *CreateTaskRequest) GetUserId() string {
-	if x != nil {
-		return x.UserId
-	}
-	return ""
 }
 
 func (x *CreateTaskRequest) GetFirmwareId() string {
@@ -933,6 +924,187 @@ func (x *CreateTaskRes) GetTaskId() string {
 	return ""
 }
 
+// 按设备 SN 查询升级进度记录的请求
+type ListDeviceProgressRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 设备 SN
+	Sn string `protobuf:"bytes,1,opt,name=sn,proto3" json:"sn,omitempty"`
+	// 页码
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 页大小
+	PageSize      int32 `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListDeviceProgressRequest) Reset() {
+	*x = ListDeviceProgressRequest{}
+	mi := &file_ops_ota_service_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListDeviceProgressRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListDeviceProgressRequest) ProtoMessage() {}
+
+func (x *ListDeviceProgressRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_ops_ota_service_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListDeviceProgressRequest.ProtoReflect.Descriptor instead.
+func (*ListDeviceProgressRequest) Descriptor() ([]byte, []int) {
+	return file_ops_ota_service_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *ListDeviceProgressRequest) GetSn() string {
+	if x != nil {
+		return x.Sn
+	}
+	return ""
+}
+
+func (x *ListDeviceProgressRequest) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *ListDeviceProgressRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+// 设备升级进度记录及总数
+type ListDeviceProgressResponse struct {
+	state         protoimpl.MessageState    `protogen:"open.v1"`
+	Records       []*FirmwareDeviceProgress `protobuf:"bytes,1,rep,name=records,proto3" json:"records,omitempty"`
+	Total         int64                     `protobuf:"varint,2,opt,name=total,proto3" json:"total,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListDeviceProgressResponse) Reset() {
+	*x = ListDeviceProgressResponse{}
+	mi := &file_ops_ota_service_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListDeviceProgressResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListDeviceProgressResponse) ProtoMessage() {}
+
+func (x *ListDeviceProgressResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_ops_ota_service_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListDeviceProgressResponse.ProtoReflect.Descriptor instead.
+func (*ListDeviceProgressResponse) Descriptor() ([]byte, []int) {
+	return file_ops_ota_service_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *ListDeviceProgressResponse) GetRecords() []*FirmwareDeviceProgress {
+	if x != nil {
+		return x.Records
+	}
+	return nil
+}
+
+func (x *ListDeviceProgressResponse) GetTotal() int64 {
+	if x != nil {
+		return x.Total
+	}
+	return 0
+}
+
+// 单条设备升级进度记录
+type FirmwareDeviceProgress struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 更新时间
+	UploadAt *timestamppb.Timestamp `protobuf:"bytes,1,opt,name=upload_at,json=uploadAt,proto3" json:"upload_at,omitempty"`
+	// 文件名
+	FileName string `protobuf:"bytes,2,opt,name=file_name,json=fileName,proto3" json:"file_name,omitempty"`
+	// 升级进度百分比
+	Progress      float64 `protobuf:"fixed64,3,opt,name=progress,proto3" json:"progress,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FirmwareDeviceProgress) Reset() {
+	*x = FirmwareDeviceProgress{}
+	mi := &file_ops_ota_service_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FirmwareDeviceProgress) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FirmwareDeviceProgress) ProtoMessage() {}
+
+func (x *FirmwareDeviceProgress) ProtoReflect() protoreflect.Message {
+	mi := &file_ops_ota_service_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FirmwareDeviceProgress.ProtoReflect.Descriptor instead.
+func (*FirmwareDeviceProgress) Descriptor() ([]byte, []int) {
+	return file_ops_ota_service_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *FirmwareDeviceProgress) GetUploadAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UploadAt
+	}
+	return nil
+}
+
+func (x *FirmwareDeviceProgress) GetFileName() string {
+	if x != nil {
+		return x.FileName
+	}
+	return ""
+}
+
+func (x *FirmwareDeviceProgress) GetProgress() float64 {
+	if x != nil {
+		return x.Progress
+	}
+	return 0
+}
+
 var File_ops_ota_service_proto protoreflect.FileDescriptor
 
 const file_ops_ota_service_proto_rawDesc = "" +
@@ -1004,24 +1176,35 @@ const file_ops_ota_service_proto_rawDesc = "" +
 	"\rack_after_ver\x18\x04 \x01(\tR\vackAfterVer\x12(\n" +
 	"\x10ack_firmware_md5\x18\x05 \x01(\tR\x0eackFirmwareMd5B\f\n" +
 	"\n" +
-	"_ack_state\"l\n" +
-	"\x11CreateTaskRequest\x12\x17\n" +
-	"\auser_id\x18\x01 \x01(\tR\x06userId\x12\x1f\n" +
-	"\vfirmware_id\x18\x02 \x01(\tR\n" +
+	"_ack_state\"S\n" +
+	"\x11CreateTaskRequest\x12\x1f\n" +
+	"\vfirmware_id\x18\x01 \x01(\tR\n" +
 	"firmwareId\x12\x1d\n" +
 	"\n" +
-	"device_ids\x18\x03 \x03(\tR\tdeviceIds\"K\n" +
+	"device_ids\x18\x02 \x03(\tR\tdeviceIds\"K\n" +
 	"\x12CreateTaskResponse\x125\n" +
 	"\x03res\x18\x01 \x03(\v2#.fusion.rpc.proto.ops.CreateTaskResR\x03res\"E\n" +
 	"\rCreateTaskRes\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x17\n" +
-	"\atask_id\x18\x02 \x01(\tR\x06taskId2\xa0\x02\n" +
+	"\atask_id\x18\x02 \x01(\tR\x06taskId\"\\\n" +
+	"\x19ListDeviceProgressRequest\x12\x0e\n" +
+	"\x02sn\x18\x01 \x01(\tR\x02sn\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
+	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\"z\n" +
+	"\x1aListDeviceProgressResponse\x12F\n" +
+	"\arecords\x18\x01 \x03(\v2,.fusion.rpc.proto.ops.FirmwareDeviceProgressR\arecords\x12\x14\n" +
+	"\x05total\x18\x02 \x01(\x03R\x05total\"\x8a\x01\n" +
+	"\x16FirmwareDeviceProgress\x127\n" +
+	"\tupload_at\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\buploadAt\x12\x1b\n" +
+	"\tfile_name\x18\x02 \x01(\tR\bfileName\x12\x1a\n" +
+	"\bprogress\x18\x03 \x01(\x01R\bprogress2\x99\x03\n" +
 	"\n" +
 	"OTAService\x12b\n" +
 	"\vListByModel\x12(.fusion.rpc.proto.ops.ListByModelRequest\x1a).fusion.rpc.proto.ops.ListByModelResponse\x12M\n" +
 	"\x04Task\x12!.fusion.rpc.proto.ops.TaskRequest\x1a\".fusion.rpc.proto.ops.TaskResponse\x12_\n" +
 	"\n" +
-	"CreateTask\x12'.fusion.rpc.proto.ops.CreateTaskRequest\x1a(.fusion.rpc.proto.ops.CreateTaskResponseB\xcf\x01\n" +
+	"CreateTask\x12'.fusion.rpc.proto.ops.CreateTaskRequest\x1a(.fusion.rpc.proto.ops.CreateTaskResponse\x12w\n" +
+	"\x12ListDeviceProgress\x12/.fusion.rpc.proto.ops.ListDeviceProgressRequest\x1a0.fusion.rpc.proto.ops.ListDeviceProgressResponseB\xcf\x01\n" +
 	"\x18com.fusion.rpc.proto.opsB\x0fOtaServiceProtoP\x01Z.github.com/elecnova/fusion-rpc-grpc/go/ops;ops\xa2\x02\x04FRPO\xaa\x02\x14Fusion.Rpc.Proto.Ops\xca\x02\x14Fusion\\Rpc\\Proto\\Ops\xe2\x02 Fusion\\Rpc\\Proto\\Ops\\GPBMetadata\xea\x02\x17Fusion::Rpc::Proto::Opsb\x06proto3"
 
 var (
@@ -1036,46 +1219,53 @@ func file_ops_ota_service_proto_rawDescGZIP() []byte {
 	return file_ops_ota_service_proto_rawDescData
 }
 
-var file_ops_ota_service_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
+var file_ops_ota_service_proto_msgTypes = make([]protoimpl.MessageInfo, 15)
 var file_ops_ota_service_proto_goTypes = []any{
-	(*ListByModelRequest)(nil),    // 0: fusion.rpc.proto.ops.ListByModelRequest
-	(*ListByModelResponse)(nil),   // 1: fusion.rpc.proto.ops.ListByModelResponse
-	(*Firmware)(nil),              // 2: fusion.rpc.proto.ops.Firmware
-	(*TaskRequest)(nil),           // 3: fusion.rpc.proto.ops.TaskRequest
-	(*TaskResponse)(nil),          // 4: fusion.rpc.proto.ops.TaskResponse
-	(*OTATaskDevice)(nil),         // 5: fusion.rpc.proto.ops.OTATaskDevice
-	(*OTATaskIssue)(nil),          // 6: fusion.rpc.proto.ops.OTATaskIssue
-	(*OTATaskIssuePayload)(nil),   // 7: fusion.rpc.proto.ops.OTATaskIssuePayload
-	(*OTATaskAck)(nil),            // 8: fusion.rpc.proto.ops.OTATaskAck
-	(*CreateTaskRequest)(nil),     // 9: fusion.rpc.proto.ops.CreateTaskRequest
-	(*CreateTaskResponse)(nil),    // 10: fusion.rpc.proto.ops.CreateTaskResponse
-	(*CreateTaskRes)(nil),         // 11: fusion.rpc.proto.ops.CreateTaskRes
-	(*timestamppb.Timestamp)(nil), // 12: google.protobuf.Timestamp
+	(*ListByModelRequest)(nil),         // 0: fusion.rpc.proto.ops.ListByModelRequest
+	(*ListByModelResponse)(nil),        // 1: fusion.rpc.proto.ops.ListByModelResponse
+	(*Firmware)(nil),                   // 2: fusion.rpc.proto.ops.Firmware
+	(*TaskRequest)(nil),                // 3: fusion.rpc.proto.ops.TaskRequest
+	(*TaskResponse)(nil),               // 4: fusion.rpc.proto.ops.TaskResponse
+	(*OTATaskDevice)(nil),              // 5: fusion.rpc.proto.ops.OTATaskDevice
+	(*OTATaskIssue)(nil),               // 6: fusion.rpc.proto.ops.OTATaskIssue
+	(*OTATaskIssuePayload)(nil),        // 7: fusion.rpc.proto.ops.OTATaskIssuePayload
+	(*OTATaskAck)(nil),                 // 8: fusion.rpc.proto.ops.OTATaskAck
+	(*CreateTaskRequest)(nil),          // 9: fusion.rpc.proto.ops.CreateTaskRequest
+	(*CreateTaskResponse)(nil),         // 10: fusion.rpc.proto.ops.CreateTaskResponse
+	(*CreateTaskRes)(nil),              // 11: fusion.rpc.proto.ops.CreateTaskRes
+	(*ListDeviceProgressRequest)(nil),  // 12: fusion.rpc.proto.ops.ListDeviceProgressRequest
+	(*ListDeviceProgressResponse)(nil), // 13: fusion.rpc.proto.ops.ListDeviceProgressResponse
+	(*FirmwareDeviceProgress)(nil),     // 14: fusion.rpc.proto.ops.FirmwareDeviceProgress
+	(*timestamppb.Timestamp)(nil),      // 15: google.protobuf.Timestamp
 }
 var file_ops_ota_service_proto_depIdxs = []int32{
 	2,  // 0: fusion.rpc.proto.ops.ListByModelResponse.firmwares:type_name -> fusion.rpc.proto.ops.Firmware
-	12, // 1: fusion.rpc.proto.ops.Firmware.create_at:type_name -> google.protobuf.Timestamp
-	12, // 2: fusion.rpc.proto.ops.TaskResponse.create_at:type_name -> google.protobuf.Timestamp
-	12, // 3: fusion.rpc.proto.ops.TaskResponse.task_start_at:type_name -> google.protobuf.Timestamp
-	12, // 4: fusion.rpc.proto.ops.TaskResponse.task_end_at:type_name -> google.protobuf.Timestamp
+	15, // 1: fusion.rpc.proto.ops.Firmware.create_at:type_name -> google.protobuf.Timestamp
+	15, // 2: fusion.rpc.proto.ops.TaskResponse.create_at:type_name -> google.protobuf.Timestamp
+	15, // 3: fusion.rpc.proto.ops.TaskResponse.task_start_at:type_name -> google.protobuf.Timestamp
+	15, // 4: fusion.rpc.proto.ops.TaskResponse.task_end_at:type_name -> google.protobuf.Timestamp
 	5,  // 5: fusion.rpc.proto.ops.TaskResponse.device:type_name -> fusion.rpc.proto.ops.OTATaskDevice
 	6,  // 6: fusion.rpc.proto.ops.TaskResponse.issue:type_name -> fusion.rpc.proto.ops.OTATaskIssue
 	8,  // 7: fusion.rpc.proto.ops.TaskResponse.ack:type_name -> fusion.rpc.proto.ops.OTATaskAck
 	7,  // 8: fusion.rpc.proto.ops.OTATaskIssue.issue_payload:type_name -> fusion.rpc.proto.ops.OTATaskIssuePayload
-	12, // 9: fusion.rpc.proto.ops.OTATaskIssue.issue_at:type_name -> google.protobuf.Timestamp
-	12, // 10: fusion.rpc.proto.ops.OTATaskAck.ack_at:type_name -> google.protobuf.Timestamp
+	15, // 9: fusion.rpc.proto.ops.OTATaskIssue.issue_at:type_name -> google.protobuf.Timestamp
+	15, // 10: fusion.rpc.proto.ops.OTATaskAck.ack_at:type_name -> google.protobuf.Timestamp
 	11, // 11: fusion.rpc.proto.ops.CreateTaskResponse.res:type_name -> fusion.rpc.proto.ops.CreateTaskRes
-	0,  // 12: fusion.rpc.proto.ops.OTAService.ListByModel:input_type -> fusion.rpc.proto.ops.ListByModelRequest
-	3,  // 13: fusion.rpc.proto.ops.OTAService.Task:input_type -> fusion.rpc.proto.ops.TaskRequest
-	9,  // 14: fusion.rpc.proto.ops.OTAService.CreateTask:input_type -> fusion.rpc.proto.ops.CreateTaskRequest
-	1,  // 15: fusion.rpc.proto.ops.OTAService.ListByModel:output_type -> fusion.rpc.proto.ops.ListByModelResponse
-	4,  // 16: fusion.rpc.proto.ops.OTAService.Task:output_type -> fusion.rpc.proto.ops.TaskResponse
-	10, // 17: fusion.rpc.proto.ops.OTAService.CreateTask:output_type -> fusion.rpc.proto.ops.CreateTaskResponse
-	15, // [15:18] is the sub-list for method output_type
-	12, // [12:15] is the sub-list for method input_type
-	12, // [12:12] is the sub-list for extension type_name
-	12, // [12:12] is the sub-list for extension extendee
-	0,  // [0:12] is the sub-list for field type_name
+	14, // 12: fusion.rpc.proto.ops.ListDeviceProgressResponse.records:type_name -> fusion.rpc.proto.ops.FirmwareDeviceProgress
+	15, // 13: fusion.rpc.proto.ops.FirmwareDeviceProgress.upload_at:type_name -> google.protobuf.Timestamp
+	0,  // 14: fusion.rpc.proto.ops.OTAService.ListByModel:input_type -> fusion.rpc.proto.ops.ListByModelRequest
+	3,  // 15: fusion.rpc.proto.ops.OTAService.Task:input_type -> fusion.rpc.proto.ops.TaskRequest
+	9,  // 16: fusion.rpc.proto.ops.OTAService.CreateTask:input_type -> fusion.rpc.proto.ops.CreateTaskRequest
+	12, // 17: fusion.rpc.proto.ops.OTAService.ListDeviceProgress:input_type -> fusion.rpc.proto.ops.ListDeviceProgressRequest
+	1,  // 18: fusion.rpc.proto.ops.OTAService.ListByModel:output_type -> fusion.rpc.proto.ops.ListByModelResponse
+	4,  // 19: fusion.rpc.proto.ops.OTAService.Task:output_type -> fusion.rpc.proto.ops.TaskResponse
+	10, // 20: fusion.rpc.proto.ops.OTAService.CreateTask:output_type -> fusion.rpc.proto.ops.CreateTaskResponse
+	13, // 21: fusion.rpc.proto.ops.OTAService.ListDeviceProgress:output_type -> fusion.rpc.proto.ops.ListDeviceProgressResponse
+	18, // [18:22] is the sub-list for method output_type
+	14, // [14:18] is the sub-list for method input_type
+	14, // [14:14] is the sub-list for extension type_name
+	14, // [14:14] is the sub-list for extension extendee
+	0,  // [0:14] is the sub-list for field type_name
 }
 
 func init() { file_ops_ota_service_proto_init() }
@@ -1092,7 +1282,7 @@ func file_ops_ota_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_ops_ota_service_proto_rawDesc), len(file_ops_ota_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   12,
+			NumMessages:   15,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

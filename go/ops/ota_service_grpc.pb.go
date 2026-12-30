@@ -19,9 +19,10 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	OTAService_ListByModel_FullMethodName = "/fusion.rpc.proto.ops.OTAService/ListByModel"
-	OTAService_Task_FullMethodName        = "/fusion.rpc.proto.ops.OTAService/Task"
-	OTAService_CreateTask_FullMethodName  = "/fusion.rpc.proto.ops.OTAService/CreateTask"
+	OTAService_ListByModel_FullMethodName        = "/fusion.rpc.proto.ops.OTAService/ListByModel"
+	OTAService_Task_FullMethodName               = "/fusion.rpc.proto.ops.OTAService/Task"
+	OTAService_CreateTask_FullMethodName         = "/fusion.rpc.proto.ops.OTAService/CreateTask"
+	OTAService_ListDeviceProgress_FullMethodName = "/fusion.rpc.proto.ops.OTAService/ListDeviceProgress"
 )
 
 // OTAServiceClient is the client API for OTAService service.
@@ -36,6 +37,8 @@ type OTAServiceClient interface {
 	Task(ctx context.Context, in *TaskRequest, opts ...grpc.CallOption) (*TaskResponse, error)
 	// 为设备创建 OTA 任务
 	CreateTask(ctx context.Context, in *CreateTaskRequest, opts ...grpc.CallOption) (*CreateTaskResponse, error)
+	// 按设备 SN 查询升级进度记录
+	ListDeviceProgress(ctx context.Context, in *ListDeviceProgressRequest, opts ...grpc.CallOption) (*ListDeviceProgressResponse, error)
 }
 
 type oTAServiceClient struct {
@@ -76,6 +79,16 @@ func (c *oTAServiceClient) CreateTask(ctx context.Context, in *CreateTaskRequest
 	return out, nil
 }
 
+func (c *oTAServiceClient) ListDeviceProgress(ctx context.Context, in *ListDeviceProgressRequest, opts ...grpc.CallOption) (*ListDeviceProgressResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListDeviceProgressResponse)
+	err := c.cc.Invoke(ctx, OTAService_ListDeviceProgress_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // OTAServiceServer is the server API for OTAService service.
 // All implementations must embed UnimplementedOTAServiceServer
 // for forward compatibility.
@@ -88,6 +101,8 @@ type OTAServiceServer interface {
 	Task(context.Context, *TaskRequest) (*TaskResponse, error)
 	// 为设备创建 OTA 任务
 	CreateTask(context.Context, *CreateTaskRequest) (*CreateTaskResponse, error)
+	// 按设备 SN 查询升级进度记录
+	ListDeviceProgress(context.Context, *ListDeviceProgressRequest) (*ListDeviceProgressResponse, error)
 	mustEmbedUnimplementedOTAServiceServer()
 }
 
@@ -106,6 +121,9 @@ func (UnimplementedOTAServiceServer) Task(context.Context, *TaskRequest) (*TaskR
 }
 func (UnimplementedOTAServiceServer) CreateTask(context.Context, *CreateTaskRequest) (*CreateTaskResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateTask not implemented")
+}
+func (UnimplementedOTAServiceServer) ListDeviceProgress(context.Context, *ListDeviceProgressRequest) (*ListDeviceProgressResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListDeviceProgress not implemented")
 }
 func (UnimplementedOTAServiceServer) mustEmbedUnimplementedOTAServiceServer() {}
 func (UnimplementedOTAServiceServer) testEmbeddedByValue()                    {}
@@ -182,6 +200,24 @@ func _OTAService_CreateTask_Handler(srv interface{}, ctx context.Context, dec fu
 	return interceptor(ctx, in, info, handler)
 }
 
+func _OTAService_ListDeviceProgress_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListDeviceProgressRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OTAServiceServer).ListDeviceProgress(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OTAService_ListDeviceProgress_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OTAServiceServer).ListDeviceProgress(ctx, req.(*ListDeviceProgressRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // OTAService_ServiceDesc is the grpc.ServiceDesc for OTAService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -200,6 +236,10 @@ var OTAService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "CreateTask",
 			Handler:    _OTAService_CreateTask_Handler,
+		},
+		{
+			MethodName: "ListDeviceProgress",
+			Handler:    _OTAService_ListDeviceProgress_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

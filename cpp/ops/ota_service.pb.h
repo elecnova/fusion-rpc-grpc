@@ -61,12 +61,21 @@ extern const CreateTaskResponseGlobalsTypeInternal CreateTaskResponse_globals_;
 class Firmware;
 struct FirmwareGlobalsTypeInternal;
 extern const FirmwareGlobalsTypeInternal Firmware_globals_;
+class FirmwareDeviceProgress;
+struct FirmwareDeviceProgressGlobalsTypeInternal;
+extern const FirmwareDeviceProgressGlobalsTypeInternal FirmwareDeviceProgress_globals_;
 class ListByModelRequest;
 struct ListByModelRequestGlobalsTypeInternal;
 extern const ListByModelRequestGlobalsTypeInternal ListByModelRequest_globals_;
 class ListByModelResponse;
 struct ListByModelResponseGlobalsTypeInternal;
 extern const ListByModelResponseGlobalsTypeInternal ListByModelResponse_globals_;
+class ListDeviceProgressRequest;
+struct ListDeviceProgressRequestGlobalsTypeInternal;
+extern const ListDeviceProgressRequestGlobalsTypeInternal ListDeviceProgressRequest_globals_;
+class ListDeviceProgressResponse;
+struct ListDeviceProgressResponseGlobalsTypeInternal;
+extern const ListDeviceProgressResponseGlobalsTypeInternal ListDeviceProgressResponse_globals_;
 class OTATaskAck;
 struct OTATaskAckGlobalsTypeInternal;
 extern const OTATaskAckGlobalsTypeInternal OTATaskAck_globals_;
@@ -774,6 +783,224 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED OTATaskDevice final : public ::goog
 };
 // -------------------------------------------------------------------
 
+class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED ListDeviceProgressRequest final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:fusion.rpc.proto.ops.ListDeviceProgressRequest) */ {
+  using Super_ = ::google::protobuf::Message;
+
+ public:
+  ListDeviceProgressRequest() : ListDeviceProgressRequest(nullptr) {}
+  ~ListDeviceProgressRequest() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(ListDeviceProgressRequest* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(ListDeviceProgressRequest));
+  }
+#endif
+
+  template <typename = void>
+  explicit constexpr ListDeviceProgressRequest(::google::protobuf::internal::ConstantInitialized,
+                           const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+                               class_data);
+
+  ListDeviceProgressRequest(const ListDeviceProgressRequest& from) : ListDeviceProgressRequest(nullptr, from) {}
+  ListDeviceProgressRequest(ListDeviceProgressRequest&& from) noexcept : ListDeviceProgressRequest(nullptr, ::std::move(from)) {}
+  ListDeviceProgressRequest& operator=(const ListDeviceProgressRequest& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  ListDeviceProgressRequest& operator=(ListDeviceProgressRequest&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  [[nodiscard]] const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  [[nodiscard]] ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  [[nodiscard]] static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  [[nodiscard]] static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL
+  GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  [[nodiscard]] static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  [[nodiscard]] static const ListDeviceProgressRequest& default_instance() {
+    return *::google::protobuf::internal::MessageGlobalsBase::ToDefaultInstance<ListDeviceProgressRequest>(&ListDeviceProgressRequest_globals_);
+  }
+  static constexpr int kIndexInFileMessages = 12;
+  friend void swap(ListDeviceProgressRequest& a, ListDeviceProgressRequest& b) { a.Swap(&b); }
+  void Swap(ListDeviceProgressRequest* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(ListDeviceProgressRequest* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  [[nodiscard]] ListDeviceProgressRequest* PROTOBUF_NONNULL
+  New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return Super_::DefaultConstruct<ListDeviceProgressRequest>(arena);
+  }
+  using Super_::CopyFrom;
+  void CopyFrom(const ListDeviceProgressRequest& from);
+  using Super_::MergeFrom;
+  void MergeFrom(const ListDeviceProgressRequest& from) { ListDeviceProgressRequest::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  [[nodiscard]] bool IsInitialized() const {
+    return true;
+  }
+  private:
+  static void Clear(::google::protobuf::MessageLite& msg);
+  [[nodiscard]] static::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  [[nodiscard]] static ::uint8_t* PROTOBUF_NULLABLE _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NULLABLE target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  ABSL_ATTRIBUTE_REINITIALIZES PROTOBUF_ALWAYS_INLINE void Clear() {
+    Clear(*this);
+  }
+  PROTOBUF_ALWAYS_INLINE [[nodiscard]] ::size_t ByteSizeLong() const {
+    return ByteSizeLong(*this);
+  }
+  PROTOBUF_ALWAYS_INLINE [[nodiscard]] ::uint8_t* PROTOBUF_NULLABLE
+  _InternalSerialize(::uint8_t* PROTOBUF_NULLABLE target,
+                     ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL
+                         stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() final;
+  [[nodiscard]] ::size_t ByteSizeLong() const final;
+  [[nodiscard]] ::uint8_t* PROTOBUF_NULLABLE _InternalSerialize(
+      ::uint8_t* PROTOBUF_NULLABLE target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  [[nodiscard]] int GetCachedSize() const {
+    return _impl_._cached_size_.Get();
+  }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(ListDeviceProgressRequest* PROTOBUF_NONNULL other);
+
+ private:
+  static ::absl::string_view FullMessageName() { return "fusion.rpc.proto.ops.ListDeviceProgressRequest"; }
+
+  explicit ListDeviceProgressRequest(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  ListDeviceProgressRequest(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const ListDeviceProgressRequest& from);
+  ListDeviceProgressRequest(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, ListDeviceProgressRequest&& from) noexcept
+      : ListDeviceProgressRequest(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+
+ public:
+
+  [[nodiscard]] ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kSnFieldNumber = 1,
+    kPageFieldNumber = 2,
+    kPageSizeFieldNumber = 3,
+  };
+  // string sn = 1 [json_name = "sn"];
+  void clear_sn() ;
+  [[nodiscard]] const ::std::string& sn() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_sn(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_sn();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_sn();
+  void set_allocated_sn(::std::string* PROTOBUF_NULLABLE value);
+  // int32 page = 2 [json_name = "page"];
+  void clear_page() ;
+  [[nodiscard]] ::int32_t page() const;
+  void set_page(::int32_t value);
+  // int32 page_size = 3 [json_name = "pageSize"];
+  void clear_page_size() ;
+  [[nodiscard]] ::int32_t page_size() const;
+  void set_page_size(::int32_t value);
+  // @@protoc_insertion_point(class_scope:fusion.rpc.proto.ops.ListDeviceProgressRequest)
+ private:
+  class _Internal;
+  using ParseTableT_ =
+      ::google::protobuf::internal::TcParseTable<2, 3,
+                          0, 57,
+                          2>;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  friend ::google::protobuf::internal::PrivateAccess;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+
+  // string sn = 1 [json_name = "sn"];
+  const ::std::string& _internal_sn() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_sn(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_sn();
+  // int32 page = 2 [json_name = "page"];
+  ::int32_t _internal_page() const;
+  void _internal_set_page(::int32_t value);
+  // int32 page_size = 3 [json_name = "pageSize"];
+  ::int32_t _internal_page_size() const;
+  void _internal_set_page_size(::int32_t value);
+
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::InternalVisibility visibility,
+                                    ::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const ListDeviceProgressRequest& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::google::protobuf::internal::ArenaStringPtr sn_;
+    ::int32_t page_;
+    ::int32_t page_size_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_ops_2fota_5fservice_2eproto;
+};
+// -------------------------------------------------------------------
+
 class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED ListByModelRequest final : public ::google::protobuf::Message
 /* @@protoc_insertion_point(class_definition:fusion.rpc.proto.ops.ListByModelRequest) */ {
   using Super_ = ::google::protobuf::Message;
@@ -1365,11 +1592,10 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED CreateTaskRequest final : public ::
 
   // accessors -------------------------------------------------------
   enum : int {
-    kDeviceIdsFieldNumber = 3,
-    kUserIdFieldNumber = 1,
-    kFirmwareIdFieldNumber = 2,
+    kDeviceIdsFieldNumber = 2,
+    kFirmwareIdFieldNumber = 1,
   };
-  // repeated string device_ids = 3 [json_name = "deviceIds"];
+  // repeated string device_ids = 2 [json_name = "deviceIds"];
   [[nodiscard]] int device_ids_size() const;
   void clear_device_ids() ;
   [[nodiscard]] const ::std::string& device_ids(int index) const;
@@ -1385,15 +1611,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED CreateTaskRequest final : public ::
   [[nodiscard]] ::google::protobuf::RepeatedPtrField<::std::string>*
       PROTOBUF_NONNULL
       mutable_device_ids();
-  // string user_id = 1 [json_name = "userId"];
-  void clear_user_id() ;
-  [[nodiscard]] const ::std::string& user_id() const;
-  template <typename Arg_ = const ::std::string&, typename... Args_>
-  void set_user_id(Arg_&& arg, Args_... args);
-  ::std::string* PROTOBUF_NONNULL mutable_user_id();
-  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_user_id();
-  void set_allocated_user_id(::std::string* PROTOBUF_NULLABLE value);
-  // string firmware_id = 2 [json_name = "firmwareId"];
+  // string firmware_id = 1 [json_name = "firmwareId"];
   void clear_firmware_id() ;
   [[nodiscard]] const ::std::string& firmware_id() const;
   template <typename Arg_ = const ::std::string&, typename... Args_>
@@ -1405,8 +1623,8 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED CreateTaskRequest final : public ::
  private:
   class _Internal;
   using ParseTableT_ =
-      ::google::protobuf::internal::TcParseTable<2, 3,
-                          0, 75,
+      ::google::protobuf::internal::TcParseTable<1, 2,
+                          0, 68,
                           2>;
 
   friend class ::google::protobuf::MessageLite;
@@ -1417,15 +1635,11 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED CreateTaskRequest final : public ::
   using InternalArenaConstructable_ = void;
   using DestructorSkippable_ = void;
 
-  // repeated string device_ids = 3 [json_name = "deviceIds"];
+  // repeated string device_ids = 2 [json_name = "deviceIds"];
   int _internal_device_ids_size() const;
   const ::google::protobuf::RepeatedPtrField<::std::string>& _internal_device_ids() const;
   ::google::protobuf::RepeatedPtrField<::std::string>* PROTOBUF_NONNULL _internal_mutable_device_ids();
-  // string user_id = 1 [json_name = "userId"];
-  const ::std::string& _internal_user_id() const;
-  PROTOBUF_ALWAYS_INLINE void _internal_set_user_id(const ::std::string& value);
-  ::std::string* PROTOBUF_NONNULL _internal_mutable_user_id();
-  // string firmware_id = 2 [json_name = "firmwareId"];
+  // string firmware_id = 1 [json_name = "firmwareId"];
   const ::std::string& _internal_firmware_id() const;
   PROTOBUF_ALWAYS_INLINE void _internal_set_firmware_id(const ::std::string& value);
   ::std::string* PROTOBUF_NONNULL _internal_mutable_firmware_id();
@@ -1443,7 +1657,6 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED CreateTaskRequest final : public ::
     ::google::protobuf::internal::HasBits<1> _has_bits_;
     ::google::protobuf::internal::CachedSize _cached_size_;
     ::google::protobuf::RepeatedPtrField<::std::string> device_ids_;
-    ::google::protobuf::internal::ArenaStringPtr user_id_;
     ::google::protobuf::internal::ArenaStringPtr firmware_id_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
@@ -1921,6 +2134,229 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED OTATaskAck final : public ::google:
     ::google::protobuf::internal::ArenaStringPtr ack_firmware_md5_;
     ::google::protobuf::Timestamp* PROTOBUF_NULLABLE ack_at_;
     ::int32_t ack_state_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_ops_2fota_5fservice_2eproto;
+};
+// -------------------------------------------------------------------
+
+class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED FirmwareDeviceProgress final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:fusion.rpc.proto.ops.FirmwareDeviceProgress) */ {
+  using Super_ = ::google::protobuf::Message;
+
+ public:
+  FirmwareDeviceProgress() : FirmwareDeviceProgress(nullptr) {}
+  ~FirmwareDeviceProgress() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(FirmwareDeviceProgress* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(FirmwareDeviceProgress));
+  }
+#endif
+
+  template <typename = void>
+  explicit constexpr FirmwareDeviceProgress(::google::protobuf::internal::ConstantInitialized,
+                           const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+                               class_data);
+
+  FirmwareDeviceProgress(const FirmwareDeviceProgress& from) : FirmwareDeviceProgress(nullptr, from) {}
+  FirmwareDeviceProgress(FirmwareDeviceProgress&& from) noexcept : FirmwareDeviceProgress(nullptr, ::std::move(from)) {}
+  FirmwareDeviceProgress& operator=(const FirmwareDeviceProgress& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  FirmwareDeviceProgress& operator=(FirmwareDeviceProgress&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  [[nodiscard]] const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  [[nodiscard]] ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  [[nodiscard]] static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  [[nodiscard]] static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL
+  GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  [[nodiscard]] static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  [[nodiscard]] static const FirmwareDeviceProgress& default_instance() {
+    return *::google::protobuf::internal::MessageGlobalsBase::ToDefaultInstance<FirmwareDeviceProgress>(&FirmwareDeviceProgress_globals_);
+  }
+  static constexpr int kIndexInFileMessages = 14;
+  friend void swap(FirmwareDeviceProgress& a, FirmwareDeviceProgress& b) { a.Swap(&b); }
+  void Swap(FirmwareDeviceProgress* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(FirmwareDeviceProgress* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  [[nodiscard]] FirmwareDeviceProgress* PROTOBUF_NONNULL
+  New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return Super_::DefaultConstruct<FirmwareDeviceProgress>(arena);
+  }
+  using Super_::CopyFrom;
+  void CopyFrom(const FirmwareDeviceProgress& from);
+  using Super_::MergeFrom;
+  void MergeFrom(const FirmwareDeviceProgress& from) { FirmwareDeviceProgress::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  [[nodiscard]] bool IsInitialized() const {
+    return true;
+  }
+  private:
+  static void Clear(::google::protobuf::MessageLite& msg);
+  [[nodiscard]] static::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  [[nodiscard]] static ::uint8_t* PROTOBUF_NULLABLE _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NULLABLE target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  ABSL_ATTRIBUTE_REINITIALIZES PROTOBUF_ALWAYS_INLINE void Clear() {
+    Clear(*this);
+  }
+  PROTOBUF_ALWAYS_INLINE [[nodiscard]] ::size_t ByteSizeLong() const {
+    return ByteSizeLong(*this);
+  }
+  PROTOBUF_ALWAYS_INLINE [[nodiscard]] ::uint8_t* PROTOBUF_NULLABLE
+  _InternalSerialize(::uint8_t* PROTOBUF_NULLABLE target,
+                     ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL
+                         stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() final;
+  [[nodiscard]] ::size_t ByteSizeLong() const final;
+  [[nodiscard]] ::uint8_t* PROTOBUF_NULLABLE _InternalSerialize(
+      ::uint8_t* PROTOBUF_NULLABLE target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  [[nodiscard]] int GetCachedSize() const {
+    return _impl_._cached_size_.Get();
+  }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(FirmwareDeviceProgress* PROTOBUF_NONNULL other);
+
+ private:
+  static ::absl::string_view FullMessageName() { return "fusion.rpc.proto.ops.FirmwareDeviceProgress"; }
+
+  explicit FirmwareDeviceProgress(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  FirmwareDeviceProgress(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const FirmwareDeviceProgress& from);
+  FirmwareDeviceProgress(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, FirmwareDeviceProgress&& from) noexcept
+      : FirmwareDeviceProgress(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+
+ public:
+
+  [[nodiscard]] ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kFileNameFieldNumber = 2,
+    kUploadAtFieldNumber = 1,
+    kProgressFieldNumber = 3,
+  };
+  // string file_name = 2 [json_name = "fileName"];
+  void clear_file_name() ;
+  [[nodiscard]] const ::std::string& file_name() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_file_name(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_file_name();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_file_name();
+  void set_allocated_file_name(::std::string* PROTOBUF_NULLABLE value);
+  // .google.protobuf.Timestamp upload_at = 1 [json_name = "uploadAt"];
+  [[nodiscard]] bool has_upload_at() const;
+  void clear_upload_at() ;
+  [[nodiscard]] const ::google::protobuf::Timestamp& upload_at() const;
+  [[nodiscard]] ::google::protobuf::Timestamp* PROTOBUF_NULLABLE release_upload_at();
+  ::google::protobuf::Timestamp* PROTOBUF_NONNULL mutable_upload_at();
+  void set_allocated_upload_at(::google::protobuf::Timestamp* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_upload_at(::google::protobuf::Timestamp* PROTOBUF_NULLABLE value);
+  ::google::protobuf::Timestamp* PROTOBUF_NULLABLE unsafe_arena_release_upload_at();
+  // double progress = 3 [json_name = "progress"];
+  void clear_progress() ;
+  [[nodiscard]] double progress() const;
+  void set_progress(double value);
+  // @@protoc_insertion_point(class_scope:fusion.rpc.proto.ops.FirmwareDeviceProgress)
+ private:
+  class _Internal;
+  using ParseTableT_ =
+      ::google::protobuf::internal::TcParseTable<2, 3,
+                          1, 61,
+                          2>;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  friend ::google::protobuf::internal::PrivateAccess;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+
+  // string file_name = 2 [json_name = "fileName"];
+  const ::std::string& _internal_file_name() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_file_name(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_file_name();
+  // .google.protobuf.Timestamp upload_at = 1 [json_name = "uploadAt"];
+  const ::google::protobuf::Timestamp& _internal_upload_at() const;
+  ::google::protobuf::Timestamp* PROTOBUF_NONNULL _internal_mutable_upload_at();
+  // double progress = 3 [json_name = "progress"];
+  double _internal_progress() const;
+  void _internal_set_progress(double value);
+
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::InternalVisibility visibility,
+                                    ::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const FirmwareDeviceProgress& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::google::protobuf::internal::ArenaStringPtr file_name_;
+    ::google::protobuf::Timestamp* PROTOBUF_NULLABLE upload_at_;
+    double progress_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
   union { Impl_ _impl_; };
@@ -2850,6 +3286,217 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED TaskResponse final : public ::googl
     ::fusion::rpc::proto::ops::OTATaskIssue* PROTOBUF_NULLABLE issue_;
     ::fusion::rpc::proto::ops::OTATaskAck* PROTOBUF_NULLABLE ack_;
     ::int32_t task_state_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_ops_2fota_5fservice_2eproto;
+};
+// -------------------------------------------------------------------
+
+class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED ListDeviceProgressResponse final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:fusion.rpc.proto.ops.ListDeviceProgressResponse) */ {
+  using Super_ = ::google::protobuf::Message;
+
+ public:
+  ListDeviceProgressResponse() : ListDeviceProgressResponse(nullptr) {}
+  ~ListDeviceProgressResponse() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(ListDeviceProgressResponse* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(ListDeviceProgressResponse));
+  }
+#endif
+
+  template <typename = void>
+  explicit constexpr ListDeviceProgressResponse(::google::protobuf::internal::ConstantInitialized,
+                           const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+                               class_data);
+
+  ListDeviceProgressResponse(const ListDeviceProgressResponse& from) : ListDeviceProgressResponse(nullptr, from) {}
+  ListDeviceProgressResponse(ListDeviceProgressResponse&& from) noexcept : ListDeviceProgressResponse(nullptr, ::std::move(from)) {}
+  ListDeviceProgressResponse& operator=(const ListDeviceProgressResponse& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  ListDeviceProgressResponse& operator=(ListDeviceProgressResponse&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  [[nodiscard]] const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  [[nodiscard]] ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  [[nodiscard]] static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  [[nodiscard]] static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL
+  GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  [[nodiscard]] static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  [[nodiscard]] static const ListDeviceProgressResponse& default_instance() {
+    return *::google::protobuf::internal::MessageGlobalsBase::ToDefaultInstance<ListDeviceProgressResponse>(&ListDeviceProgressResponse_globals_);
+  }
+  static constexpr int kIndexInFileMessages = 13;
+  friend void swap(ListDeviceProgressResponse& a, ListDeviceProgressResponse& b) { a.Swap(&b); }
+  void Swap(ListDeviceProgressResponse* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(ListDeviceProgressResponse* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  [[nodiscard]] ListDeviceProgressResponse* PROTOBUF_NONNULL
+  New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return Super_::DefaultConstruct<ListDeviceProgressResponse>(arena);
+  }
+  using Super_::CopyFrom;
+  void CopyFrom(const ListDeviceProgressResponse& from);
+  using Super_::MergeFrom;
+  void MergeFrom(const ListDeviceProgressResponse& from) { ListDeviceProgressResponse::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  [[nodiscard]] bool IsInitialized() const {
+    return true;
+  }
+  private:
+  static void Clear(::google::protobuf::MessageLite& msg);
+  [[nodiscard]] static::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  [[nodiscard]] static ::uint8_t* PROTOBUF_NULLABLE _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NULLABLE target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  ABSL_ATTRIBUTE_REINITIALIZES PROTOBUF_ALWAYS_INLINE void Clear() {
+    Clear(*this);
+  }
+  PROTOBUF_ALWAYS_INLINE [[nodiscard]] ::size_t ByteSizeLong() const {
+    return ByteSizeLong(*this);
+  }
+  PROTOBUF_ALWAYS_INLINE [[nodiscard]] ::uint8_t* PROTOBUF_NULLABLE
+  _InternalSerialize(::uint8_t* PROTOBUF_NULLABLE target,
+                     ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL
+                         stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() final;
+  [[nodiscard]] ::size_t ByteSizeLong() const final;
+  [[nodiscard]] ::uint8_t* PROTOBUF_NULLABLE _InternalSerialize(
+      ::uint8_t* PROTOBUF_NULLABLE target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  [[nodiscard]] int GetCachedSize() const {
+    return _impl_._cached_size_.Get();
+  }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(ListDeviceProgressResponse* PROTOBUF_NONNULL other);
+
+ private:
+  static ::absl::string_view FullMessageName() { return "fusion.rpc.proto.ops.ListDeviceProgressResponse"; }
+
+  explicit ListDeviceProgressResponse(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  ListDeviceProgressResponse(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const ListDeviceProgressResponse& from);
+  ListDeviceProgressResponse(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, ListDeviceProgressResponse&& from) noexcept
+      : ListDeviceProgressResponse(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+
+ public:
+
+  [[nodiscard]] ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kRecordsFieldNumber = 1,
+    kTotalFieldNumber = 2,
+  };
+  // repeated .fusion.rpc.proto.ops.FirmwareDeviceProgress records = 1 [json_name = "records"];
+  [[nodiscard]] int records_size() const;
+  void clear_records() ;
+  [[nodiscard]] const ::fusion::rpc::proto::ops::FirmwareDeviceProgress& records(int index) const;
+  [[nodiscard]] ::fusion::rpc::proto::ops::FirmwareDeviceProgress* PROTOBUF_NONNULL mutable_records(int index);
+  ::fusion::rpc::proto::ops::FirmwareDeviceProgress* PROTOBUF_NONNULL add_records();
+  [[nodiscard]] const ::google::protobuf::RepeatedPtrField<::fusion::rpc::proto::ops::FirmwareDeviceProgress>&
+  records() const;
+  [[nodiscard]] ::google::protobuf::RepeatedPtrField<::fusion::rpc::proto::ops::FirmwareDeviceProgress>* PROTOBUF_NONNULL
+  mutable_records();
+  // int64 total = 2 [json_name = "total"];
+  void clear_total() ;
+  [[nodiscard]] ::int64_t total() const;
+  void set_total(::int64_t value);
+  // @@protoc_insertion_point(class_scope:fusion.rpc.proto.ops.ListDeviceProgressResponse)
+ private:
+  class _Internal;
+  using ParseTableT_ =
+      ::google::protobuf::internal::TcParseTable<1, 2,
+                          1, 0,
+                          2>;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  friend ::google::protobuf::internal::PrivateAccess;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+
+  // repeated .fusion.rpc.proto.ops.FirmwareDeviceProgress records = 1 [json_name = "records"];
+  int _internal_records_size() const;
+  const ::google::protobuf::RepeatedPtrField<::fusion::rpc::proto::ops::FirmwareDeviceProgress>& _internal_records() const;
+  ::google::protobuf::RepeatedPtrField<::fusion::rpc::proto::ops::FirmwareDeviceProgress>* PROTOBUF_NONNULL _internal_mutable_records();
+  // int64 total = 2 [json_name = "total"];
+  ::int64_t _internal_total() const;
+  void _internal_set_total(::int64_t value);
+
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::InternalVisibility visibility,
+                                    ::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const ListDeviceProgressResponse& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::google::protobuf::RepeatedPtrField< ::fusion::rpc::proto::ops::FirmwareDeviceProgress > records_;
+    ::int64_t total_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
   union { Impl_ _impl_; };
@@ -6207,75 +6854,11 @@ inline void OTATaskAck::set_allocated_ack_firmware_md5(::std::string* PROTOBUF_N
 
 // CreateTaskRequest
 
-// string user_id = 1 [json_name = "userId"];
-inline void CreateTaskRequest::clear_user_id() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.user_id_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
-}
-inline const ::std::string& CreateTaskRequest::user_id() const
-    ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  // @@protoc_insertion_point(field_get:fusion.rpc.proto.ops.CreateTaskRequest.user_id)
-  return _internal_user_id();
-}
-template <typename Arg_, typename... Args_>
-PROTOBUF_ALWAYS_INLINE void CreateTaskRequest::set_user_id(Arg_&& arg, Args_... args) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
-  _impl_.user_id_.Set(static_cast<Arg_&&>(arg), args..., *this);
-  // @@protoc_insertion_point(field_set:fusion.rpc.proto.ops.CreateTaskRequest.user_id)
-}
-inline ::std::string* PROTOBUF_NONNULL CreateTaskRequest::mutable_user_id()
-    ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
-  ::std::string* _s = _internal_mutable_user_id();
-  // @@protoc_insertion_point(field_mutable:fusion.rpc.proto.ops.CreateTaskRequest.user_id)
-  return _s;
-}
-inline const ::std::string& CreateTaskRequest::_internal_user_id() const {
-  ::google::protobuf::internal::TSanRead(&_impl_);
-  return _impl_.user_id_.Get();
-}
-inline void CreateTaskRequest::_internal_set_user_id(const ::std::string& value) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.user_id_.Set(value, *this);
-}
-inline ::std::string* PROTOBUF_NONNULL CreateTaskRequest::_internal_mutable_user_id() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  return _impl_.user_id_.Mutable( *this);
-}
-inline ::std::string* PROTOBUF_NULLABLE CreateTaskRequest::release_user_id() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  // @@protoc_insertion_point(field_release:fusion.rpc.proto.ops.CreateTaskRequest.user_id)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000002U)) {
-    return nullptr;
-  }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
-  auto* released = _impl_.user_id_.Release();
-  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
-    _impl_.user_id_.Set("", *this);
-  }
-  return released;
-}
-inline void CreateTaskRequest::set_allocated_user_id(::std::string* PROTOBUF_NULLABLE value) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
-  } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
-  }
-  _impl_.user_id_.SetAllocated(value, GetArena());
-  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.user_id_.IsDefault()) {
-    _impl_.user_id_.Set("", *this);
-  }
-  // @@protoc_insertion_point(field_set_allocated:fusion.rpc.proto.ops.CreateTaskRequest.user_id)
-}
-
-// string firmware_id = 2 [json_name = "firmwareId"];
+// string firmware_id = 1 [json_name = "firmwareId"];
 inline void CreateTaskRequest::clear_firmware_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.firmware_id_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
 }
 inline const ::std::string& CreateTaskRequest::firmware_id() const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -6285,13 +6868,13 @@ inline const ::std::string& CreateTaskRequest::firmware_id() const
 template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void CreateTaskRequest::set_firmware_id(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
   _impl_.firmware_id_.Set(static_cast<Arg_&&>(arg), args..., *this);
   // @@protoc_insertion_point(field_set:fusion.rpc.proto.ops.CreateTaskRequest.firmware_id)
 }
 inline ::std::string* PROTOBUF_NONNULL CreateTaskRequest::mutable_firmware_id()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
   ::std::string* _s = _internal_mutable_firmware_id();
   // @@protoc_insertion_point(field_mutable:fusion.rpc.proto.ops.CreateTaskRequest.firmware_id)
   return _s;
@@ -6311,10 +6894,10 @@ inline ::std::string* PROTOBUF_NONNULL CreateTaskRequest::_internal_mutable_firm
 inline ::std::string* PROTOBUF_NULLABLE CreateTaskRequest::release_firmware_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:fusion.rpc.proto.ops.CreateTaskRequest.firmware_id)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000004U)) {
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000002U)) {
     return nullptr;
   }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
   auto* released = _impl_.firmware_id_.Release();
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
     _impl_.firmware_id_.Set("", *this);
@@ -6324,9 +6907,9 @@ inline ::std::string* PROTOBUF_NULLABLE CreateTaskRequest::release_firmware_id()
 inline void CreateTaskRequest::set_allocated_firmware_id(::std::string* PROTOBUF_NULLABLE value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
   }
   _impl_.firmware_id_.SetAllocated(value, GetArena());
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.firmware_id_.IsDefault()) {
@@ -6335,7 +6918,7 @@ inline void CreateTaskRequest::set_allocated_firmware_id(::std::string* PROTOBUF
   // @@protoc_insertion_point(field_set_allocated:fusion.rpc.proto.ops.CreateTaskRequest.firmware_id)
 }
 
-// repeated string device_ids = 3 [json_name = "deviceIds"];
+// repeated string device_ids = 2 [json_name = "deviceIds"];
 inline int CreateTaskRequest::_internal_device_ids_size() const {
   return static_cast<int>(_internal_device_ids().size());
 }
@@ -6596,6 +7179,390 @@ inline void CreateTaskRes::set_allocated_task_id(::std::string* PROTOBUF_NULLABL
     _impl_.task_id_.Set("", *this);
   }
   // @@protoc_insertion_point(field_set_allocated:fusion.rpc.proto.ops.CreateTaskRes.task_id)
+}
+
+// -------------------------------------------------------------------
+
+// ListDeviceProgressRequest
+
+// string sn = 1 [json_name = "sn"];
+inline void ListDeviceProgressRequest::clear_sn() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.sn_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+}
+inline const ::std::string& ListDeviceProgressRequest::sn() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:fusion.rpc.proto.ops.ListDeviceProgressRequest.sn)
+  return _internal_sn();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void ListDeviceProgressRequest::set_sn(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  _impl_.sn_.Set(static_cast<Arg_&&>(arg), args..., *this);
+  // @@protoc_insertion_point(field_set:fusion.rpc.proto.ops.ListDeviceProgressRequest.sn)
+}
+inline ::std::string* PROTOBUF_NONNULL ListDeviceProgressRequest::mutable_sn()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ::std::string* _s = _internal_mutable_sn();
+  // @@protoc_insertion_point(field_mutable:fusion.rpc.proto.ops.ListDeviceProgressRequest.sn)
+  return _s;
+}
+inline const ::std::string& ListDeviceProgressRequest::_internal_sn() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.sn_.Get();
+}
+inline void ListDeviceProgressRequest::_internal_set_sn(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.sn_.Set(value, *this);
+}
+inline ::std::string* PROTOBUF_NONNULL ListDeviceProgressRequest::_internal_mutable_sn() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.sn_.Mutable( *this);
+}
+inline ::std::string* PROTOBUF_NULLABLE ListDeviceProgressRequest::release_sn() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:fusion.rpc.proto.ops.ListDeviceProgressRequest.sn)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000001U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  auto* released = _impl_.sn_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.sn_.Set("", *this);
+  }
+  return released;
+}
+inline void ListDeviceProgressRequest::set_allocated_sn(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  }
+  _impl_.sn_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.sn_.IsDefault()) {
+    _impl_.sn_.Set("", *this);
+  }
+  // @@protoc_insertion_point(field_set_allocated:fusion.rpc.proto.ops.ListDeviceProgressRequest.sn)
+}
+
+// int32 page = 2 [json_name = "page"];
+inline void ListDeviceProgressRequest::clear_page() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.page_ = 0;
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+}
+inline ::int32_t ListDeviceProgressRequest::page() const {
+  // @@protoc_insertion_point(field_get:fusion.rpc.proto.ops.ListDeviceProgressRequest.page)
+  return _internal_page();
+}
+inline void ListDeviceProgressRequest::set_page(::int32_t value) {
+  _internal_set_page(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  // @@protoc_insertion_point(field_set:fusion.rpc.proto.ops.ListDeviceProgressRequest.page)
+}
+inline ::int32_t ListDeviceProgressRequest::_internal_page() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.page_;
+}
+inline void ListDeviceProgressRequest::_internal_set_page(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.page_ = value;
+}
+
+// int32 page_size = 3 [json_name = "pageSize"];
+inline void ListDeviceProgressRequest::clear_page_size() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.page_size_ = 0;
+  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+}
+inline ::int32_t ListDeviceProgressRequest::page_size() const {
+  // @@protoc_insertion_point(field_get:fusion.rpc.proto.ops.ListDeviceProgressRequest.page_size)
+  return _internal_page_size();
+}
+inline void ListDeviceProgressRequest::set_page_size(::int32_t value) {
+  _internal_set_page_size(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  // @@protoc_insertion_point(field_set:fusion.rpc.proto.ops.ListDeviceProgressRequest.page_size)
+}
+inline ::int32_t ListDeviceProgressRequest::_internal_page_size() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.page_size_;
+}
+inline void ListDeviceProgressRequest::_internal_set_page_size(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.page_size_ = value;
+}
+
+// -------------------------------------------------------------------
+
+// ListDeviceProgressResponse
+
+// repeated .fusion.rpc.proto.ops.FirmwareDeviceProgress records = 1 [json_name = "records"];
+inline int ListDeviceProgressResponse::_internal_records_size() const {
+  return static_cast<int>(_internal_records().size());
+}
+inline int ListDeviceProgressResponse::records_size() const {
+  return _internal_records_size();
+}
+inline void ListDeviceProgressResponse::clear_records() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.records_.Clear();
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+}
+inline const ::fusion::rpc::proto::ops::FirmwareDeviceProgress& ListDeviceProgressResponse::records(int index) const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:fusion.rpc.proto.ops.ListDeviceProgressResponse.records)
+  return _internal_records().Get(index);
+}
+inline ::fusion::rpc::proto::ops::FirmwareDeviceProgress* PROTOBUF_NONNULL ListDeviceProgressResponse::mutable_records(int index)
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_mutable:fusion.rpc.proto.ops.ListDeviceProgressResponse.records)
+  return _internal_mutable_records()->Mutable(index);
+}
+inline ::fusion::rpc::proto::ops::FirmwareDeviceProgress* PROTOBUF_NONNULL ListDeviceProgressResponse::add_records()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::fusion::rpc::proto::ops::FirmwareDeviceProgress* _add =
+      _internal_mutable_records()->InternalAddWithArena(
+          ::google::protobuf::MessageLite::internal_visibility(), GetArena());
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  // @@protoc_insertion_point(field_add:fusion.rpc.proto.ops.ListDeviceProgressResponse.records)
+  return _add;
+}
+inline const ::google::protobuf::RepeatedPtrField<::fusion::rpc::proto::ops::FirmwareDeviceProgress>& ListDeviceProgressResponse::records() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_list:fusion.rpc.proto.ops.ListDeviceProgressResponse.records)
+  return _internal_records();
+}
+inline ::google::protobuf::RepeatedPtrField<::fusion::rpc::proto::ops::FirmwareDeviceProgress>* PROTOBUF_NONNULL
+ListDeviceProgressResponse::mutable_records() ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  // @@protoc_insertion_point(field_mutable_list:fusion.rpc.proto.ops.ListDeviceProgressResponse.records)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _internal_mutable_records();
+}
+inline const ::google::protobuf::RepeatedPtrField<::fusion::rpc::proto::ops::FirmwareDeviceProgress>&
+ListDeviceProgressResponse::_internal_records() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.records_;
+}
+inline ::google::protobuf::RepeatedPtrField<::fusion::rpc::proto::ops::FirmwareDeviceProgress>* PROTOBUF_NONNULL
+ListDeviceProgressResponse::_internal_mutable_records() {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return &_impl_.records_;
+}
+
+// int64 total = 2 [json_name = "total"];
+inline void ListDeviceProgressResponse::clear_total() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.total_ = ::int64_t{0};
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+}
+inline ::int64_t ListDeviceProgressResponse::total() const {
+  // @@protoc_insertion_point(field_get:fusion.rpc.proto.ops.ListDeviceProgressResponse.total)
+  return _internal_total();
+}
+inline void ListDeviceProgressResponse::set_total(::int64_t value) {
+  _internal_set_total(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  // @@protoc_insertion_point(field_set:fusion.rpc.proto.ops.ListDeviceProgressResponse.total)
+}
+inline ::int64_t ListDeviceProgressResponse::_internal_total() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.total_;
+}
+inline void ListDeviceProgressResponse::_internal_set_total(::int64_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.total_ = value;
+}
+
+// -------------------------------------------------------------------
+
+// FirmwareDeviceProgress
+
+// .google.protobuf.Timestamp upload_at = 1 [json_name = "uploadAt"];
+inline bool FirmwareDeviceProgress::has_upload_at() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000002U);
+  PROTOBUF_ASSUME(!value || _impl_.upload_at_ != nullptr);
+  return value;
+}
+inline const ::google::protobuf::Timestamp& FirmwareDeviceProgress::_internal_upload_at() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::google::protobuf::Timestamp* p = _impl_.upload_at_;
+  return p != nullptr ? *p : *::google::protobuf::internal::MessageGlobalsBase::ToDefaultInstance<::google::protobuf::Timestamp>(&::google::protobuf::Timestamp_globals_);
+}
+inline const ::google::protobuf::Timestamp& FirmwareDeviceProgress::upload_at() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:fusion.rpc.proto.ops.FirmwareDeviceProgress.upload_at)
+  return _internal_upload_at();
+}
+inline void FirmwareDeviceProgress::unsafe_arena_set_allocated_upload_at(
+    ::google::protobuf::Timestamp* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (!::google::protobuf::internal::HasArena(*this)) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.upload_at_);
+  }
+  _impl_.upload_at_ = reinterpret_cast<::google::protobuf::Timestamp*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:fusion.rpc.proto.ops.FirmwareDeviceProgress.upload_at)
+}
+inline ::google::protobuf::Timestamp* PROTOBUF_NULLABLE FirmwareDeviceProgress::release_upload_at() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ::google::protobuf::Timestamp* released = _impl_.upload_at_;
+  _impl_.upload_at_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (!::google::protobuf::internal::HasArena(*this)) {
+      delete old;
+    }
+  } else {
+    if (::google::protobuf::internal::HasArena(*this)) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::google::protobuf::Timestamp* PROTOBUF_NULLABLE FirmwareDeviceProgress::unsafe_arena_release_upload_at() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:fusion.rpc.proto.ops.FirmwareDeviceProgress.upload_at)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ::google::protobuf::Timestamp* temp = _impl_.upload_at_;
+  _impl_.upload_at_ = nullptr;
+  return temp;
+}
+inline ::google::protobuf::Timestamp* PROTOBUF_NONNULL FirmwareDeviceProgress::_internal_mutable_upload_at() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.upload_at_ == nullptr) {
+    auto* p = Super_::DefaultConstruct<::google::protobuf::Timestamp>(GetArena());
+    _impl_.upload_at_ = reinterpret_cast<::google::protobuf::Timestamp*>(p);
+  }
+  return _impl_.upload_at_;
+}
+inline ::google::protobuf::Timestamp* PROTOBUF_NONNULL FirmwareDeviceProgress::mutable_upload_at()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ::google::protobuf::Timestamp* _msg = _internal_mutable_upload_at();
+  // @@protoc_insertion_point(field_mutable:fusion.rpc.proto.ops.FirmwareDeviceProgress.upload_at)
+  return _msg;
+}
+inline void FirmwareDeviceProgress::set_allocated_upload_at(::google::protobuf::Timestamp* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.upload_at_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = reinterpret_cast<::google::protobuf::Message*>(value)->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  }
+
+  _impl_.upload_at_ = reinterpret_cast<::google::protobuf::Timestamp*>(value);
+  // @@protoc_insertion_point(field_set_allocated:fusion.rpc.proto.ops.FirmwareDeviceProgress.upload_at)
+}
+
+// string file_name = 2 [json_name = "fileName"];
+inline void FirmwareDeviceProgress::clear_file_name() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.file_name_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+}
+inline const ::std::string& FirmwareDeviceProgress::file_name() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:fusion.rpc.proto.ops.FirmwareDeviceProgress.file_name)
+  return _internal_file_name();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void FirmwareDeviceProgress::set_file_name(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  _impl_.file_name_.Set(static_cast<Arg_&&>(arg), args..., *this);
+  // @@protoc_insertion_point(field_set:fusion.rpc.proto.ops.FirmwareDeviceProgress.file_name)
+}
+inline ::std::string* PROTOBUF_NONNULL FirmwareDeviceProgress::mutable_file_name()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ::std::string* _s = _internal_mutable_file_name();
+  // @@protoc_insertion_point(field_mutable:fusion.rpc.proto.ops.FirmwareDeviceProgress.file_name)
+  return _s;
+}
+inline const ::std::string& FirmwareDeviceProgress::_internal_file_name() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.file_name_.Get();
+}
+inline void FirmwareDeviceProgress::_internal_set_file_name(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.file_name_.Set(value, *this);
+}
+inline ::std::string* PROTOBUF_NONNULL FirmwareDeviceProgress::_internal_mutable_file_name() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.file_name_.Mutable( *this);
+}
+inline ::std::string* PROTOBUF_NULLABLE FirmwareDeviceProgress::release_file_name() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:fusion.rpc.proto.ops.FirmwareDeviceProgress.file_name)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000001U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  auto* released = _impl_.file_name_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.file_name_.Set("", *this);
+  }
+  return released;
+}
+inline void FirmwareDeviceProgress::set_allocated_file_name(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  }
+  _impl_.file_name_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.file_name_.IsDefault()) {
+    _impl_.file_name_.Set("", *this);
+  }
+  // @@protoc_insertion_point(field_set_allocated:fusion.rpc.proto.ops.FirmwareDeviceProgress.file_name)
+}
+
+// double progress = 3 [json_name = "progress"];
+inline void FirmwareDeviceProgress::clear_progress() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.progress_ = 0.;
+  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+}
+inline double FirmwareDeviceProgress::progress() const {
+  // @@protoc_insertion_point(field_get:fusion.rpc.proto.ops.FirmwareDeviceProgress.progress)
+  return _internal_progress();
+}
+inline void FirmwareDeviceProgress::set_progress(double value) {
+  _internal_set_progress(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  // @@protoc_insertion_point(field_set:fusion.rpc.proto.ops.FirmwareDeviceProgress.progress)
+}
+inline double FirmwareDeviceProgress::_internal_progress() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.progress_;
+}
+inline void FirmwareDeviceProgress::_internal_set_progress(double value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.progress_ = value;
 }
 
 #ifdef __GNUC__

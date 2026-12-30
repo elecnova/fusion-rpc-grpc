@@ -86,6 +86,21 @@ public final class OtaServiceProto extends com.google.protobuf.GeneratedFile {
   static final 
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_fusion_rpc_proto_ops_CreateTaskRes_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_fusion_rpc_proto_ops_ListDeviceProgressRequest_descriptor;
+  static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_fusion_rpc_proto_ops_ListDeviceProgressRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_fusion_rpc_proto_ops_ListDeviceProgressResponse_descriptor;
+  static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_fusion_rpc_proto_ops_ListDeviceProgressResponse_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_fusion_rpc_proto_ops_FirmwareDeviceProgress_descriptor;
+  static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_fusion_rpc_proto_ops_FirmwareDeviceProgress_fieldAccessorTable;
 
   public static com.google.protobuf.Descriptors.FileDescriptor
       getDescriptor() {
@@ -145,26 +160,38 @@ public final class OtaServiceProto extends com.google.protobuf.GeneratedFile {
         "obuf.TimestampR\005ackAt\022$\n\016ack_before_ver\030" +
         "\003 \001(\tR\014ackBeforeVer\022\"\n\rack_after_ver\030\004 \001" +
         "(\tR\013ackAfterVer\022(\n\020ack_firmware_md5\030\005 \001(" +
-        "\tR\016ackFirmwareMd5B\014\n\n_ack_state\"l\n\021Creat" +
-        "eTaskRequest\022\027\n\007user_id\030\001 \001(\tR\006userId\022\037\n" +
-        "\013firmware_id\030\002 \001(\tR\nfirmwareId\022\035\n\ndevice" +
-        "_ids\030\003 \003(\tR\tdeviceIds\"K\n\022CreateTaskRespo" +
-        "nse\0225\n\003res\030\001 \003(\0132#.fusion.rpc.proto.ops." +
-        "CreateTaskResR\003res\"E\n\rCreateTaskRes\022\033\n\td" +
-        "evice_id\030\001 \001(\tR\010deviceId\022\027\n\007task_id\030\002 \001(" +
-        "\tR\006taskId2\240\002\n\nOTAService\022b\n\013ListByModel\022" +
-        "(.fusion.rpc.proto.ops.ListByModelReques" +
-        "t\032).fusion.rpc.proto.ops.ListByModelResp" +
-        "onse\022M\n\004Task\022!.fusion.rpc.proto.ops.Task" +
-        "Request\032\".fusion.rpc.proto.ops.TaskRespo" +
-        "nse\022_\n\nCreateTask\022\'.fusion.rpc.proto.ops" +
-        ".CreateTaskRequest\032(.fusion.rpc.proto.op" +
-        "s.CreateTaskResponseB\317\001\n\030com.fusion.rpc." +
-        "proto.opsB\017OtaServiceProtoP\001Z.github.com" +
-        "/elecnova/fusion-rpc-grpc/go/ops;ops\242\002\004F" +
-        "RPO\252\002\024Fusion.Rpc.Proto.Ops\312\002\024Fusion\\Rpc\\" +
-        "Proto\\Ops\342\002 Fusion\\Rpc\\Proto\\Ops\\GPBMeta" +
-        "data\352\002\027Fusion::Rpc::Proto::Opsb\006proto3"
+        "\tR\016ackFirmwareMd5B\014\n\n_ack_state\"S\n\021Creat" +
+        "eTaskRequest\022\037\n\013firmware_id\030\001 \001(\tR\nfirmw" +
+        "areId\022\035\n\ndevice_ids\030\002 \003(\tR\tdeviceIds\"K\n\022" +
+        "CreateTaskResponse\0225\n\003res\030\001 \003(\0132#.fusion" +
+        ".rpc.proto.ops.CreateTaskResR\003res\"E\n\rCre" +
+        "ateTaskRes\022\033\n\tdevice_id\030\001 \001(\tR\010deviceId\022" +
+        "\027\n\007task_id\030\002 \001(\tR\006taskId\"\\\n\031ListDevicePr" +
+        "ogressRequest\022\016\n\002sn\030\001 \001(\tR\002sn\022\022\n\004page\030\002 " +
+        "\001(\005R\004page\022\033\n\tpage_size\030\003 \001(\005R\010pageSize\"z" +
+        "\n\032ListDeviceProgressResponse\022F\n\007records\030" +
+        "\001 \003(\0132,.fusion.rpc.proto.ops.FirmwareDev" +
+        "iceProgressR\007records\022\024\n\005total\030\002 \001(\003R\005tot" +
+        "al\"\212\001\n\026FirmwareDeviceProgress\0227\n\tupload_" +
+        "at\030\001 \001(\0132\032.google.protobuf.TimestampR\010up" +
+        "loadAt\022\033\n\tfile_name\030\002 \001(\tR\010fileName\022\032\n\010p" +
+        "rogress\030\003 \001(\001R\010progress2\231\003\n\nOTAService\022b" +
+        "\n\013ListByModel\022(.fusion.rpc.proto.ops.Lis" +
+        "tByModelRequest\032).fusion.rpc.proto.ops.L" +
+        "istByModelResponse\022M\n\004Task\022!.fusion.rpc." +
+        "proto.ops.TaskRequest\032\".fusion.rpc.proto" +
+        ".ops.TaskResponse\022_\n\nCreateTask\022\'.fusion" +
+        ".rpc.proto.ops.CreateTaskRequest\032(.fusio" +
+        "n.rpc.proto.ops.CreateTaskResponse\022w\n\022Li" +
+        "stDeviceProgress\022/.fusion.rpc.proto.ops." +
+        "ListDeviceProgressRequest\0320.fusion.rpc.p" +
+        "roto.ops.ListDeviceProgressResponseB\317\001\n\030" +
+        "com.fusion.rpc.proto.opsB\017OtaServiceProt" +
+        "oP\001Z.github.com/elecnova/fusion-rpc-grpc" +
+        "/go/ops;ops\242\002\004FRPO\252\002\024Fusion.Rpc.Proto.Op" +
+        "s\312\002\024Fusion\\Rpc\\Proto\\Ops\342\002 Fusion\\Rpc\\Pr" +
+        "oto\\Ops\\GPBMetadata\352\002\027Fusion::Rpc::Proto" +
+        "::Opsb\006proto3"
       };
       descriptor = com.google.protobuf.Descriptors.FileDescriptor
         .internalBuildGeneratedFileFrom(descriptorData,
@@ -235,7 +262,7 @@ public final class OtaServiceProto extends com.google.protobuf.GeneratedFile {
     internal_static_fusion_rpc_proto_ops_CreateTaskRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_fusion_rpc_proto_ops_CreateTaskRequest_descriptor,
-        new java.lang.String[] { "UserId", "FirmwareId", "DeviceIds", });
+        new java.lang.String[] { "FirmwareId", "DeviceIds", });
     internal_static_fusion_rpc_proto_ops_CreateTaskResponse_descriptor =
       getDescriptor().getMessageType(10);
     internal_static_fusion_rpc_proto_ops_CreateTaskResponse_fieldAccessorTable = new
@@ -248,6 +275,24 @@ public final class OtaServiceProto extends com.google.protobuf.GeneratedFile {
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_fusion_rpc_proto_ops_CreateTaskRes_descriptor,
         new java.lang.String[] { "DeviceId", "TaskId", });
+    internal_static_fusion_rpc_proto_ops_ListDeviceProgressRequest_descriptor =
+      getDescriptor().getMessageType(12);
+    internal_static_fusion_rpc_proto_ops_ListDeviceProgressRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_fusion_rpc_proto_ops_ListDeviceProgressRequest_descriptor,
+        new java.lang.String[] { "Sn", "Page", "PageSize", });
+    internal_static_fusion_rpc_proto_ops_ListDeviceProgressResponse_descriptor =
+      getDescriptor().getMessageType(13);
+    internal_static_fusion_rpc_proto_ops_ListDeviceProgressResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_fusion_rpc_proto_ops_ListDeviceProgressResponse_descriptor,
+        new java.lang.String[] { "Records", "Total", });
+    internal_static_fusion_rpc_proto_ops_FirmwareDeviceProgress_descriptor =
+      getDescriptor().getMessageType(14);
+    internal_static_fusion_rpc_proto_ops_FirmwareDeviceProgress_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_fusion_rpc_proto_ops_FirmwareDeviceProgress_descriptor,
+        new java.lang.String[] { "UploadAt", "FileName", "Progress", });
     descriptor.resolveAllFeaturesImmutable();
     com.google.protobuf.TimestampProto.getDescriptor();
   }

@@ -12,7 +12,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file ops/ota_service.proto.
  */
 export const file_ops_ota_service: GenFile = /*@__PURE__*/
-  fileDesc("ChVvcHMvb3RhX3NlcnZpY2UucHJvdG8SFGZ1c2lvbi5ycGMucHJvdG8ub3BzIkIKEkxpc3RCeU1vZGVsUmVxdWVzdBINCgVtb2RlbBgBIAEoCRIMCgRsYW5nGAIgASgJEg8KB3ZlcnNpb24YAyABKAkiSAoTTGlzdEJ5TW9kZWxSZXNwb25zZRIxCglmaXJtd2FyZXMYASADKAsyHi5mdXNpb24ucnBjLnByb3RvLm9wcy5GaXJtd2FyZSKiAgoIRmlybXdhcmUSLQoJY3JlYXRlX2F0GAEgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIKCgJpZBgCIAEoCRIMCgRuYW1lGAMgASgJEg0KBW1vZGVsGAQgASgJEg8KB3ZlcnNpb24YBSABKAkSEgoKbW9kZWxfbmFtZRgGIAEoCRIPCgdmaWxlX2lkGAcgASgJEhEKCWZpbGVfbmFtZRgIIAEoCRIRCglmaWxlX2hhc2gYCSABKAkSDgoGcmVtYXJrGAogASgJEhEKCWNyZWF0ZV9ieRgLIAEoCRITCgtjcmVhdGVfbmFtZRgMIAEoCRIRCglmaWxlX3NpemUYDSABKAkSFwoPZmlsZV9zaXplX2J5dGVzGA4gASgDIh4KC1Rhc2tSZXF1ZXN0Eg8KB3Rhc2tfaWQYASABKAkiuwMKDFRhc2tSZXNwb25zZRItCgljcmVhdGVfYXQYASABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEjEKDXRhc2tfc3RhcnRfYXQYAiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEi8KC3Rhc2tfZW5kX2F0GAMgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIXCgp0YXNrX3N0YXRlGAQgASgFSACIAQESMwoGZGV2aWNlGAUgASgLMiMuZnVzaW9uLnJwYy5wcm90by5vcHMuT1RBVGFza0RldmljZRIxCgVpc3N1ZRgGIAEoCzIiLmZ1c2lvbi5ycGMucHJvdG8ub3BzLk9UQVRhc2tJc3N1ZRItCgNhY2sYByABKAsyIC5mdXNpb24ucnBjLnByb3RvLm9wcy5PVEFUYXNrQWNrEgoKAmlkGAggASgJEhYKDmNyZWF0ZV9ieV9uYW1lGAkgASgJEhEKCWNyZWF0ZV9ieRgKIAEoCRIQCgh0YXNrX3NlcRgLIAEoCRIQCgh0YXNrX2VychgMIAEoCUINCgtfdGFza19zdGF0ZSJVCg1PVEFUYXNrRGV2aWNlEgoKAnNuGAEgASgJEgwKBG5hbWUYAiABKAkSEwoLY2FiaW5ldHNfc24YAyABKAkSFQoNY2FiaW5ldHNfbmFtZRgEIAEoCSKoAQoMT1RBVGFza0lzc3VlEkAKDWlzc3VlX3BheWxvYWQYASABKAsyKS5mdXNpb24ucnBjLnByb3RvLm9wcy5PVEFUYXNrSXNzdWVQYXlsb2FkEiwKCGlzc3VlX2F0GAIgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIYCgtpc3N1ZV9zdGF0ZRgDIAEoBUgAiAEBQg4KDF9pc3N1ZV9zdGF0ZSI9ChNPVEFUYXNrSXNzdWVQYXlsb2FkEgwKBG5hbWUYASABKAkSCwoDdXJsGAIgASgJEgsKA21kNRgDIAEoCSKnAQoKT1RBVGFza0FjaxIWCglhY2tfc3RhdGUYASABKAVIAIgBARIqCgZhY2tfYXQYAiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhYKDmFja19iZWZvcmVfdmVyGAMgASgJEhUKDWFja19hZnRlcl92ZXIYBCABKAkSGAoQYWNrX2Zpcm13YXJlX21kNRgFIAEoCUIMCgpfYWNrX3N0YXRlIk0KEUNyZWF0ZVRhc2tSZXF1ZXN0Eg8KB3VzZXJfaWQYASABKAkSEwoLZmlybXdhcmVfaWQYAiABKAkSEgoKZGV2aWNlX2lkcxgDIAMoCSJGChJDcmVhdGVUYXNrUmVzcG9uc2USMAoDcmVzGAEgAygLMiMuZnVzaW9uLnJwYy5wcm90by5vcHMuQ3JlYXRlVGFza1JlcyIzCg1DcmVhdGVUYXNrUmVzEhEKCWRldmljZV9pZBgBIAEoCRIPCgd0YXNrX2lkGAIgASgJMqACCgpPVEFTZXJ2aWNlEmIKC0xpc3RCeU1vZGVsEiguZnVzaW9uLnJwYy5wcm90by5vcHMuTGlzdEJ5TW9kZWxSZXF1ZXN0GikuZnVzaW9uLnJwYy5wcm90by5vcHMuTGlzdEJ5TW9kZWxSZXNwb25zZRJNCgRUYXNrEiEuZnVzaW9uLnJwYy5wcm90by5vcHMuVGFza1JlcXVlc3QaIi5mdXNpb24ucnBjLnByb3RvLm9wcy5UYXNrUmVzcG9uc2USXwoKQ3JlYXRlVGFzaxInLmZ1c2lvbi5ycGMucHJvdG8ub3BzLkNyZWF0ZVRhc2tSZXF1ZXN0GiguZnVzaW9uLnJwYy5wcm90by5vcHMuQ3JlYXRlVGFza1Jlc3BvbnNlQs8BChhjb20uZnVzaW9uLnJwYy5wcm90by5vcHNCD090YVNlcnZpY2VQcm90b1ABWi5naXRodWIuY29tL2VsZWNub3ZhL2Z1c2lvbi1ycGMtZ3JwYy9nby9vcHM7b3BzogIERlJQT6oCFEZ1c2lvbi5ScGMuUHJvdG8uT3BzygIURnVzaW9uXFJwY1xQcm90b1xPcHPiAiBGdXNpb25cUnBjXFByb3RvXE9wc1xHUEJNZXRhZGF0YeoCF0Z1c2lvbjo6UnBjOjpQcm90bzo6T3BzYgZwcm90bzM", [file_google_protobuf_timestamp]);
+  fileDesc("ChVvcHMvb3RhX3NlcnZpY2UucHJvdG8SFGZ1c2lvbi5ycGMucHJvdG8ub3BzIkIKEkxpc3RCeU1vZGVsUmVxdWVzdBINCgVtb2RlbBgBIAEoCRIMCgRsYW5nGAIgASgJEg8KB3ZlcnNpb24YAyABKAkiSAoTTGlzdEJ5TW9kZWxSZXNwb25zZRIxCglmaXJtd2FyZXMYASADKAsyHi5mdXNpb24ucnBjLnByb3RvLm9wcy5GaXJtd2FyZSKiAgoIRmlybXdhcmUSLQoJY3JlYXRlX2F0GAEgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIKCgJpZBgCIAEoCRIMCgRuYW1lGAMgASgJEg0KBW1vZGVsGAQgASgJEg8KB3ZlcnNpb24YBSABKAkSEgoKbW9kZWxfbmFtZRgGIAEoCRIPCgdmaWxlX2lkGAcgASgJEhEKCWZpbGVfbmFtZRgIIAEoCRIRCglmaWxlX2hhc2gYCSABKAkSDgoGcmVtYXJrGAogASgJEhEKCWNyZWF0ZV9ieRgLIAEoCRITCgtjcmVhdGVfbmFtZRgMIAEoCRIRCglmaWxlX3NpemUYDSABKAkSFwoPZmlsZV9zaXplX2J5dGVzGA4gASgDIh4KC1Rhc2tSZXF1ZXN0Eg8KB3Rhc2tfaWQYASABKAkiuwMKDFRhc2tSZXNwb25zZRItCgljcmVhdGVfYXQYASABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEjEKDXRhc2tfc3RhcnRfYXQYAiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEi8KC3Rhc2tfZW5kX2F0GAMgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIXCgp0YXNrX3N0YXRlGAQgASgFSACIAQESMwoGZGV2aWNlGAUgASgLMiMuZnVzaW9uLnJwYy5wcm90by5vcHMuT1RBVGFza0RldmljZRIxCgVpc3N1ZRgGIAEoCzIiLmZ1c2lvbi5ycGMucHJvdG8ub3BzLk9UQVRhc2tJc3N1ZRItCgNhY2sYByABKAsyIC5mdXNpb24ucnBjLnByb3RvLm9wcy5PVEFUYXNrQWNrEgoKAmlkGAggASgJEhYKDmNyZWF0ZV9ieV9uYW1lGAkgASgJEhEKCWNyZWF0ZV9ieRgKIAEoCRIQCgh0YXNrX3NlcRgLIAEoCRIQCgh0YXNrX2VychgMIAEoCUINCgtfdGFza19zdGF0ZSJVCg1PVEFUYXNrRGV2aWNlEgoKAnNuGAEgASgJEgwKBG5hbWUYAiABKAkSEwoLY2FiaW5ldHNfc24YAyABKAkSFQoNY2FiaW5ldHNfbmFtZRgEIAEoCSKoAQoMT1RBVGFza0lzc3VlEkAKDWlzc3VlX3BheWxvYWQYASABKAsyKS5mdXNpb24ucnBjLnByb3RvLm9wcy5PVEFUYXNrSXNzdWVQYXlsb2FkEiwKCGlzc3VlX2F0GAIgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIYCgtpc3N1ZV9zdGF0ZRgDIAEoBUgAiAEBQg4KDF9pc3N1ZV9zdGF0ZSI9ChNPVEFUYXNrSXNzdWVQYXlsb2FkEgwKBG5hbWUYASABKAkSCwoDdXJsGAIgASgJEgsKA21kNRgDIAEoCSKnAQoKT1RBVGFza0FjaxIWCglhY2tfc3RhdGUYASABKAVIAIgBARIqCgZhY2tfYXQYAiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhYKDmFja19iZWZvcmVfdmVyGAMgASgJEhUKDWFja19hZnRlcl92ZXIYBCABKAkSGAoQYWNrX2Zpcm13YXJlX21kNRgFIAEoCUIMCgpfYWNrX3N0YXRlIjwKEUNyZWF0ZVRhc2tSZXF1ZXN0EhMKC2Zpcm13YXJlX2lkGAEgASgJEhIKCmRldmljZV9pZHMYAiADKAkiRgoSQ3JlYXRlVGFza1Jlc3BvbnNlEjAKA3JlcxgBIAMoCzIjLmZ1c2lvbi5ycGMucHJvdG8ub3BzLkNyZWF0ZVRhc2tSZXMiMwoNQ3JlYXRlVGFza1JlcxIRCglkZXZpY2VfaWQYASABKAkSDwoHdGFza19pZBgCIAEoCSJIChlMaXN0RGV2aWNlUHJvZ3Jlc3NSZXF1ZXN0EgoKAnNuGAEgASgJEgwKBHBhZ2UYAiABKAUSEQoJcGFnZV9zaXplGAMgASgFImoKGkxpc3REZXZpY2VQcm9ncmVzc1Jlc3BvbnNlEj0KB3JlY29yZHMYASADKAsyLC5mdXNpb24ucnBjLnByb3RvLm9wcy5GaXJtd2FyZURldmljZVByb2dyZXNzEg0KBXRvdGFsGAIgASgDImwKFkZpcm13YXJlRGV2aWNlUHJvZ3Jlc3MSLQoJdXBsb2FkX2F0GAEgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIRCglmaWxlX25hbWUYAiABKAkSEAoIcHJvZ3Jlc3MYAyABKAEymQMKCk9UQVNlcnZpY2USYgoLTGlzdEJ5TW9kZWwSKC5mdXNpb24ucnBjLnByb3RvLm9wcy5MaXN0QnlNb2RlbFJlcXVlc3QaKS5mdXNpb24ucnBjLnByb3RvLm9wcy5MaXN0QnlNb2RlbFJlc3BvbnNlEk0KBFRhc2sSIS5mdXNpb24ucnBjLnByb3RvLm9wcy5UYXNrUmVxdWVzdBoiLmZ1c2lvbi5ycGMucHJvdG8ub3BzLlRhc2tSZXNwb25zZRJfCgpDcmVhdGVUYXNrEicuZnVzaW9uLnJwYy5wcm90by5vcHMuQ3JlYXRlVGFza1JlcXVlc3QaKC5mdXNpb24ucnBjLnByb3RvLm9wcy5DcmVhdGVUYXNrUmVzcG9uc2USdwoSTGlzdERldmljZVByb2dyZXNzEi8uZnVzaW9uLnJwYy5wcm90by5vcHMuTGlzdERldmljZVByb2dyZXNzUmVxdWVzdBowLmZ1c2lvbi5ycGMucHJvdG8ub3BzLkxpc3REZXZpY2VQcm9ncmVzc1Jlc3BvbnNlQs8BChhjb20uZnVzaW9uLnJwYy5wcm90by5vcHNCD090YVNlcnZpY2VQcm90b1ABWi5naXRodWIuY29tL2VsZWNub3ZhL2Z1c2lvbi1ycGMtZ3JwYy9nby9vcHM7b3BzogIERlJQT6oCFEZ1c2lvbi5ScGMuUHJvdG8uT3BzygIURnVzaW9uXFJwY1xQcm90b1xPcHPiAiBGdXNpb25cUnBjXFByb3RvXE9wc1xHUEJNZXRhZGF0YeoCF0Z1c2lvbjo6UnBjOjpQcm90bzo6T3BzYgZwcm90bzM", [file_google_protobuf_timestamp]);
 
 /**
  * 按设备型号查询固件列表的请求
@@ -469,23 +469,16 @@ export const OTATaskAckSchema: GenMessage<OTATaskAck> = /*@__PURE__*/
  */
 export type CreateTaskRequest = Message<"fusion.rpc.proto.ops.CreateTaskRequest"> & {
   /**
-   * 操作人 ID
-   *
-   * @generated from field: string user_id = 1;
-   */
-  userId: string;
-
-  /**
    * 固件 ID
    *
-   * @generated from field: string firmware_id = 2;
+   * @generated from field: string firmware_id = 1;
    */
   firmwareId: string;
 
   /**
    * 设备 ID 列表，不是设备 SN
    *
-   * @generated from field: repeated string device_ids = 3;
+   * @generated from field: repeated string device_ids = 2;
    */
   deviceIds: string[];
 };
@@ -545,6 +538,100 @@ export const CreateTaskResSchema: GenMessage<CreateTaskRes> = /*@__PURE__*/
   messageDesc(file_ops_ota_service, 11);
 
 /**
+ * 按设备 SN 查询升级进度记录的请求
+ *
+ * @generated from message fusion.rpc.proto.ops.ListDeviceProgressRequest
+ */
+export type ListDeviceProgressRequest = Message<"fusion.rpc.proto.ops.ListDeviceProgressRequest"> & {
+  /**
+   * 设备 SN
+   *
+   * @generated from field: string sn = 1;
+   */
+  sn: string;
+
+  /**
+   * 页码
+   *
+   * @generated from field: int32 page = 2;
+   */
+  page: number;
+
+  /**
+   * 页大小
+   *
+   * @generated from field: int32 page_size = 3;
+   */
+  pageSize: number;
+};
+
+/**
+ * Describes the message fusion.rpc.proto.ops.ListDeviceProgressRequest.
+ * Use `create(ListDeviceProgressRequestSchema)` to create a new message.
+ */
+export const ListDeviceProgressRequestSchema: GenMessage<ListDeviceProgressRequest> = /*@__PURE__*/
+  messageDesc(file_ops_ota_service, 12);
+
+/**
+ * 设备升级进度记录及总数
+ *
+ * @generated from message fusion.rpc.proto.ops.ListDeviceProgressResponse
+ */
+export type ListDeviceProgressResponse = Message<"fusion.rpc.proto.ops.ListDeviceProgressResponse"> & {
+  /**
+   * @generated from field: repeated fusion.rpc.proto.ops.FirmwareDeviceProgress records = 1;
+   */
+  records: FirmwareDeviceProgress[];
+
+  /**
+   * @generated from field: int64 total = 2;
+   */
+  total: bigint;
+};
+
+/**
+ * Describes the message fusion.rpc.proto.ops.ListDeviceProgressResponse.
+ * Use `create(ListDeviceProgressResponseSchema)` to create a new message.
+ */
+export const ListDeviceProgressResponseSchema: GenMessage<ListDeviceProgressResponse> = /*@__PURE__*/
+  messageDesc(file_ops_ota_service, 13);
+
+/**
+ * 单条设备升级进度记录
+ *
+ * @generated from message fusion.rpc.proto.ops.FirmwareDeviceProgress
+ */
+export type FirmwareDeviceProgress = Message<"fusion.rpc.proto.ops.FirmwareDeviceProgress"> & {
+  /**
+   * 更新时间
+   *
+   * @generated from field: google.protobuf.Timestamp upload_at = 1;
+   */
+  uploadAt?: Timestamp | undefined;
+
+  /**
+   * 文件名
+   *
+   * @generated from field: string file_name = 2;
+   */
+  fileName: string;
+
+  /**
+   * 升级进度百分比
+   *
+   * @generated from field: double progress = 3;
+   */
+  progress: number;
+};
+
+/**
+ * Describes the message fusion.rpc.proto.ops.FirmwareDeviceProgress.
+ * Use `create(FirmwareDeviceProgressSchema)` to create a new message.
+ */
+export const FirmwareDeviceProgressSchema: GenMessage<FirmwareDeviceProgress> = /*@__PURE__*/
+  messageDesc(file_ops_ota_service, 14);
+
+/**
  * OTA 固件查询和升级任务服务
  *
  * @generated from service fusion.rpc.proto.ops.OTAService
@@ -579,6 +666,16 @@ export const OTAService: GenService<{
     methodKind: "unary";
     input: typeof CreateTaskRequestSchema;
     output: typeof CreateTaskResponseSchema;
+  },
+  /**
+   * 按设备 SN 查询升级进度记录
+   *
+   * @generated from rpc fusion.rpc.proto.ops.OTAService.ListDeviceProgress
+   */
+  listDeviceProgress: {
+    methodKind: "unary";
+    input: typeof ListDeviceProgressRequestSchema;
+    output: typeof ListDeviceProgressResponseSchema;
   },
 }> = /*@__PURE__*/
   serviceDesc(file_ops_ota_service, 0);
