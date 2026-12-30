@@ -92,6 +92,26 @@ public interface NPSClientOrBuilder extends
 
   /**
    * <pre>
+   * 客户端版本
+   * </pre>
+   *
+   * <code>string version = 10 [json_name = "version"];</code>
+   * @return The version.
+   */
+  java.lang.String getVersion();
+  /**
+   * <pre>
+   * 客户端版本
+   * </pre>
+   *
+   * <code>string version = 10 [json_name = "version"];</code>
+   * @return The bytes for version.
+   */
+  com.google.protobuf.ByteString
+      getVersionBytes();
+
+  /**
+   * <pre>
    * 客户端状态
    * </pre>
    *

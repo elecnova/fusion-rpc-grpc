@@ -32,6 +32,7 @@ private static final long serialVersionUID = 0L;
     remark_ = "";
     verifyKey_ = "";
     addr_ = "";
+    version_ = "";
     lastOnlineTime_ = "";
   }
 
@@ -242,6 +243,53 @@ private static final long serialVersionUID = 0L;
     }
   }
 
+  public static final int VERSION_FIELD_NUMBER = 10;
+  @SuppressWarnings("serial")
+  private volatile java.lang.Object version_ = "";
+  /**
+   * <pre>
+   * 客户端版本
+   * </pre>
+   *
+   * <code>string version = 10 [json_name = "version"];</code>
+   * @return The version.
+   */
+  @java.lang.Override
+  public java.lang.String getVersion() {
+    java.lang.Object ref = version_;
+    if (ref instanceof java.lang.String) {
+      return (java.lang.String) ref;
+    } else {
+      com.google.protobuf.ByteString bs = 
+          (com.google.protobuf.ByteString) ref;
+      java.lang.String s = bs.toStringUtf8();
+      version_ = s;
+      return s;
+    }
+  }
+  /**
+   * <pre>
+   * 客户端版本
+   * </pre>
+   *
+   * <code>string version = 10 [json_name = "version"];</code>
+   * @return The bytes for version.
+   */
+  @java.lang.Override
+  public com.google.protobuf.ByteString
+      getVersionBytes() {
+    java.lang.Object ref = version_;
+    if (ref instanceof java.lang.String) {
+      com.google.protobuf.ByteString b = 
+          com.google.protobuf.ByteString.copyFromUtf8(
+              (java.lang.String) ref);
+      version_ = b;
+      return b;
+    } else {
+      return (com.google.protobuf.ByteString) ref;
+    }
+  }
+
   public static final int STATUS_FIELD_NUMBER = 7;
   private boolean status_ = false;
   /**
@@ -403,6 +451,9 @@ private static final long serialVersionUID = 0L;
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(lastOnlineTime_)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 9, lastOnlineTime_);
     }
+    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(version_)) {
+      com.google.protobuf.GeneratedMessage.writeString(output, 10, version_);
+    }
     getUnknownFields().writeTo(output);
   }
   private int computeSerializedSize_0() {
@@ -433,6 +484,9 @@ private static final long serialVersionUID = 0L;
     }
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(lastOnlineTime_)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(9, lastOnlineTime_);
+    }
+    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(version_)) {
+      size += com.google.protobuf.GeneratedMessage.computeStringSize(10, version_);
     }
     return size;
   }
@@ -466,6 +520,8 @@ private static final long serialVersionUID = 0L;
         .equals(other.getVerifyKey())) return false;
     if (!getAddr()
         .equals(other.getAddr())) return false;
+    if (!getVersion()
+        .equals(other.getVersion())) return false;
     if (getStatus()
         != other.getStatus()) return false;
     if (getIsConnect()
@@ -496,6 +552,8 @@ private static final long serialVersionUID = 0L;
     hash = (53 * hash) + getVerifyKey().hashCode();
     hash = (37 * hash) + ADDR_FIELD_NUMBER;
     hash = (53 * hash) + getAddr().hashCode();
+    hash = (37 * hash) + VERSION_FIELD_NUMBER;
+    hash = (53 * hash) + getVersion().hashCode();
     hash = (37 * hash) + STATUS_FIELD_NUMBER;
     hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
         getStatus());
@@ -649,6 +707,7 @@ private static final long serialVersionUID = 0L;
       remark_ = "";
       verifyKey_ = "";
       addr_ = "";
+      version_ = "";
       status_ = false;
       isConnect_ = false;
       lastOnlineTime_ = "";
@@ -714,14 +773,18 @@ private static final long serialVersionUID = 0L;
         ;
       }
       if (((from_bitField0_ & 0x00000020) != 0)) {
+        result.version_ = version_;
+        ;
+      }
+      if (((from_bitField0_ & 0x00000040) != 0)) {
         result.status_ = status_;
         
       }
-      if (((from_bitField0_ & 0x00000040) != 0)) {
+      if (((from_bitField0_ & 0x00000080) != 0)) {
         result.isConnect_ = isConnect_;
         
       }
-      if (((from_bitField0_ & 0x00000080) != 0)) {
+      if (((from_bitField0_ & 0x00000100) != 0)) {
         result.lastOnlineTime_ = lastOnlineTime_;
         ;
       }
@@ -760,6 +823,11 @@ private static final long serialVersionUID = 0L;
         bitField0_ |= 0x00000010;
         onChanged();
       }
+      if (!other.getVersion().isEmpty()) {
+        version_ = other.version_;
+        bitField0_ |= 0x00000020;
+        onChanged();
+      }
       if (other.getStatus() != false) {
         setStatus(other.getStatus());
       }
@@ -768,7 +836,7 @@ private static final long serialVersionUID = 0L;
       }
       if (!other.getLastOnlineTime().isEmpty()) {
         lastOnlineTime_ = other.lastOnlineTime_;
-        bitField0_ |= 0x00000080;
+        bitField0_ |= 0x00000100;
         onChanged();
       }
       if (other.hasOnlineTime()) {
@@ -824,19 +892,24 @@ private static final long serialVersionUID = 0L;
             } // case 50
             case 56: {
               status_ = input.readBool();
-              bitField0_ |= 0x00000020;
+              bitField0_ |= 0x00000040;
               break;
             } // case 56
             case 64: {
               isConnect_ = input.readBool();
-              bitField0_ |= 0x00000040;
+              bitField0_ |= 0x00000080;
               break;
             } // case 64
             case 74: {
               lastOnlineTime_ = input.readStringRequireUtf8();
-              bitField0_ |= 0x00000080;
+              bitField0_ |= 0x00000100;
               break;
             } // case 74
+            case 82: {
+              version_ = input.readStringRequireUtf8();
+              bitField0_ |= 0x00000020;
+              break;
+            } // case 82
             default: {
               if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                 done = true; // was an endgroup tag
@@ -1222,6 +1295,98 @@ private static final long serialVersionUID = 0L;
       return this;
     }
 
+    private java.lang.Object version_ = "";
+    /**
+     * <pre>
+     * 客户端版本
+     * </pre>
+     *
+     * <code>string version = 10 [json_name = "version"];</code>
+     * @return The version.
+     */
+    public java.lang.String getVersion() {
+      java.lang.Object ref = version_;
+      if (!(ref instanceof java.lang.String)) {
+        com.google.protobuf.ByteString bs =
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        version_ = s;
+        return s;
+      } else {
+        return (java.lang.String) ref;
+      }
+    }
+    /**
+     * <pre>
+     * 客户端版本
+     * </pre>
+     *
+     * <code>string version = 10 [json_name = "version"];</code>
+     * @return The bytes for version.
+     */
+    public com.google.protobuf.ByteString
+        getVersionBytes() {
+      java.lang.Object ref = version_;
+      if (ref instanceof String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        version_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+    /**
+     * <pre>
+     * 客户端版本
+     * </pre>
+     *
+     * <code>string version = 10 [json_name = "version"];</code>
+     * @param value The version to set.
+     * @return This builder for chaining.
+     */
+    public Builder setVersion(
+        java.lang.String value) {
+      java.util.Objects.requireNonNull(value);
+      version_ = value;
+      bitField0_ |= 0x00000020;
+      onChanged();
+      return this;
+    }
+    /**
+     * <pre>
+     * 客户端版本
+     * </pre>
+     *
+     * <code>string version = 10 [json_name = "version"];</code>
+     * @return This builder for chaining.
+     */
+    public Builder clearVersion() {
+      version_ = getDefaultInstance().getVersion();
+      bitField0_ = (bitField0_ & ~0x00000020);
+      onChanged();
+      return this;
+    }
+    /**
+     * <pre>
+     * 客户端版本
+     * </pre>
+     *
+     * <code>string version = 10 [json_name = "version"];</code>
+     * @param value The bytes for version to set.
+     * @return This builder for chaining.
+     */
+    public Builder setVersionBytes(
+        com.google.protobuf.ByteString value) {
+      java.util.Objects.requireNonNull(value);
+      checkByteStringIsUtf8(value);
+      version_ = value;
+      bitField0_ |= 0x00000020;
+      onChanged();
+      return this;
+    }
+
     private boolean status_ ;
     /**
      * <pre>
@@ -1247,7 +1412,7 @@ private static final long serialVersionUID = 0L;
     public Builder setStatus(boolean value) {
 
       status_ = value;
-      bitField0_ |= 0x00000020;
+      bitField0_ |= 0x00000040;
       onChanged();
       return this;
     }
@@ -1260,7 +1425,7 @@ private static final long serialVersionUID = 0L;
      * @return This builder for chaining.
      */
     public Builder clearStatus() {
-      bitField0_ = (bitField0_ & ~0x00000020);
+      bitField0_ = (bitField0_ & ~0x00000040);
       status_ = false;
       onChanged();
       return this;
@@ -1291,7 +1456,7 @@ private static final long serialVersionUID = 0L;
     public Builder setIsConnect(boolean value) {
 
       isConnect_ = value;
-      bitField0_ |= 0x00000040;
+      bitField0_ |= 0x00000080;
       onChanged();
       return this;
     }
@@ -1304,7 +1469,7 @@ private static final long serialVersionUID = 0L;
      * @return This builder for chaining.
      */
     public Builder clearIsConnect() {
-      bitField0_ = (bitField0_ & ~0x00000040);
+      bitField0_ = (bitField0_ & ~0x00000080);
       isConnect_ = false;
       onChanged();
       return this;
@@ -1365,7 +1530,7 @@ private static final long serialVersionUID = 0L;
         java.lang.String value) {
       java.util.Objects.requireNonNull(value);
       lastOnlineTime_ = value;
-      bitField0_ |= 0x00000080;
+      bitField0_ |= 0x00000100;
       onChanged();
       return this;
     }
@@ -1379,7 +1544,7 @@ private static final long serialVersionUID = 0L;
      */
     public Builder clearLastOnlineTime() {
       lastOnlineTime_ = getDefaultInstance().getLastOnlineTime();
-      bitField0_ = (bitField0_ & ~0x00000080);
+      bitField0_ = (bitField0_ & ~0x00000100);
       onChanged();
       return this;
     }
@@ -1397,7 +1562,7 @@ private static final long serialVersionUID = 0L;
       java.util.Objects.requireNonNull(value);
       checkByteStringIsUtf8(value);
       lastOnlineTime_ = value;
-      bitField0_ |= 0x00000080;
+      bitField0_ |= 0x00000100;
       onChanged();
       return this;
     }

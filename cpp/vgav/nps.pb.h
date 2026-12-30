@@ -2452,6 +2452,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED NPSClient final : public ::google::
     kVerifyKeyFieldNumber = 5,
     kAddrFieldNumber = 6,
     kLastOnlineTimeFieldNumber = 9,
+    kVersionFieldNumber = 10,
     kOnlineTimeFieldNumber = 3,
     kStatusFieldNumber = 7,
     kIsConnectFieldNumber = 8,
@@ -2496,6 +2497,14 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED NPSClient final : public ::google::
   ::std::string* PROTOBUF_NONNULL mutable_last_online_time();
   [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_last_online_time();
   void set_allocated_last_online_time(::std::string* PROTOBUF_NULLABLE value);
+  // string version = 10 [json_name = "version"];
+  void clear_version() ;
+  [[nodiscard]] const ::std::string& version() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_version(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_version();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_version();
+  void set_allocated_version(::std::string* PROTOBUF_NULLABLE value);
   // .google.protobuf.Timestamp online_time = 3 [json_name = "onlineTime"];
   [[nodiscard]] bool has_online_time() const;
   void clear_online_time() ;
@@ -2517,8 +2526,8 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED NPSClient final : public ::google::
  private:
   class _Internal;
   using ParseTableT_ =
-      ::google::protobuf::internal::TcParseTable<4, 8,
-                          1, 86,
+      ::google::protobuf::internal::TcParseTable<4, 9,
+                          1, 93,
                           2>;
 
   friend class ::google::protobuf::MessageLite;
@@ -2549,6 +2558,10 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED NPSClient final : public ::google::
   const ::std::string& _internal_last_online_time() const;
   PROTOBUF_ALWAYS_INLINE void _internal_set_last_online_time(const ::std::string& value);
   ::std::string* PROTOBUF_NONNULL _internal_mutable_last_online_time();
+  // string version = 10 [json_name = "version"];
+  const ::std::string& _internal_version() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_version(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_version();
   // .google.protobuf.Timestamp online_time = 3 [json_name = "onlineTime"];
   const ::google::protobuf::Timestamp& _internal_online_time() const;
   ::google::protobuf::Timestamp* PROTOBUF_NONNULL _internal_mutable_online_time();
@@ -2576,6 +2589,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED NPSClient final : public ::google::
     ::google::protobuf::internal::ArenaStringPtr verify_key_;
     ::google::protobuf::internal::ArenaStringPtr addr_;
     ::google::protobuf::internal::ArenaStringPtr last_online_time_;
+    ::google::protobuf::internal::ArenaStringPtr version_;
     ::google::protobuf::Timestamp* PROTOBUF_NULLABLE online_time_;
     bool status_;
     bool is_connect_;
@@ -4824,11 +4838,75 @@ inline void NPSClient::set_allocated_addr(::std::string* PROTOBUF_NULLABLE value
   // @@protoc_insertion_point(field_set_allocated:fusion.rpc.proto.vgav.NPSClient.addr)
 }
 
+// string version = 10 [json_name = "version"];
+inline void NPSClient::clear_version() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.version_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+}
+inline const ::std::string& NPSClient::version() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:fusion.rpc.proto.vgav.NPSClient.version)
+  return _internal_version();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void NPSClient::set_version(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  _impl_.version_.Set(static_cast<Arg_&&>(arg), args..., *this);
+  // @@protoc_insertion_point(field_set:fusion.rpc.proto.vgav.NPSClient.version)
+}
+inline ::std::string* PROTOBUF_NONNULL NPSClient::mutable_version()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  ::std::string* _s = _internal_mutable_version();
+  // @@protoc_insertion_point(field_mutable:fusion.rpc.proto.vgav.NPSClient.version)
+  return _s;
+}
+inline const ::std::string& NPSClient::_internal_version() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.version_.Get();
+}
+inline void NPSClient::_internal_set_version(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.version_.Set(value, *this);
+}
+inline ::std::string* PROTOBUF_NONNULL NPSClient::_internal_mutable_version() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.version_.Mutable( *this);
+}
+inline ::std::string* PROTOBUF_NULLABLE NPSClient::release_version() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:fusion.rpc.proto.vgav.NPSClient.version)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000020U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+  auto* released = _impl_.version_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.version_.Set("", *this);
+  }
+  return released;
+}
+inline void NPSClient::set_allocated_version(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+  }
+  _impl_.version_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.version_.IsDefault()) {
+    _impl_.version_.Set("", *this);
+  }
+  // @@protoc_insertion_point(field_set_allocated:fusion.rpc.proto.vgav.NPSClient.version)
+}
+
 // bool status = 7 [json_name = "status"];
 inline void NPSClient::clear_status() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.status_ = false;
-  ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
 }
 inline bool NPSClient::status() const {
   // @@protoc_insertion_point(field_get:fusion.rpc.proto.vgav.NPSClient.status)
@@ -4836,7 +4914,7 @@ inline bool NPSClient::status() const {
 }
 inline void NPSClient::set_status(bool value) {
   _internal_set_status(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
   // @@protoc_insertion_point(field_set:fusion.rpc.proto.vgav.NPSClient.status)
 }
 inline bool NPSClient::_internal_status() const {
@@ -4852,7 +4930,7 @@ inline void NPSClient::_internal_set_status(bool value) {
 inline void NPSClient::clear_is_connect() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.is_connect_ = false;
-  ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000100U);
 }
 inline bool NPSClient::is_connect() const {
   // @@protoc_insertion_point(field_get:fusion.rpc.proto.vgav.NPSClient.is_connect)
@@ -4860,7 +4938,7 @@ inline bool NPSClient::is_connect() const {
 }
 inline void NPSClient::set_is_connect(bool value) {
   _internal_set_is_connect(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000100U);
   // @@protoc_insertion_point(field_set:fusion.rpc.proto.vgav.NPSClient.is_connect)
 }
 inline bool NPSClient::_internal_is_connect() const {
@@ -4938,7 +5016,7 @@ inline void NPSClient::set_allocated_last_online_time(::std::string* PROTOBUF_NU
 
 // .google.protobuf.Timestamp online_time = 3 [json_name = "onlineTime"];
 inline bool NPSClient::has_online_time() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000020U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000040U);
   PROTOBUF_ASSUME(!value || _impl_.online_time_ != nullptr);
   return value;
 }
@@ -4959,16 +5037,16 @@ inline void NPSClient::unsafe_arena_set_allocated_online_time(
   }
   _impl_.online_time_ = reinterpret_cast<::google::protobuf::Timestamp*>(value);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000040U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
   }
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:fusion.rpc.proto.vgav.NPSClient.online_time)
 }
 inline ::google::protobuf::Timestamp* PROTOBUF_NULLABLE NPSClient::release_online_time() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
 
-  ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
   ::google::protobuf::Timestamp* released = _impl_.online_time_;
   _impl_.online_time_ = nullptr;
   if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
@@ -4988,7 +5066,7 @@ inline ::google::protobuf::Timestamp* PROTOBUF_NULLABLE NPSClient::unsafe_arena_
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:fusion.rpc.proto.vgav.NPSClient.online_time)
 
-  ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
   ::google::protobuf::Timestamp* temp = _impl_.online_time_;
   _impl_.online_time_ = nullptr;
   return temp;
@@ -5003,7 +5081,7 @@ inline ::google::protobuf::Timestamp* PROTOBUF_NONNULL NPSClient::_internal_muta
 }
 inline ::google::protobuf::Timestamp* PROTOBUF_NONNULL NPSClient::mutable_online_time()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
   ::google::protobuf::Timestamp* _msg = _internal_mutable_online_time();
   // @@protoc_insertion_point(field_mutable:fusion.rpc.proto.vgav.NPSClient.online_time)
   return _msg;
@@ -5020,9 +5098,9 @@ inline void NPSClient::set_allocated_online_time(::google::protobuf::Timestamp* 
     if (message_arena != submessage_arena) {
       value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
     }
-    SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000040U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
   }
 
   _impl_.online_time_ = reinterpret_cast<::google::protobuf::Timestamp*>(value);

@@ -136,44 +136,45 @@ public final class NpsProto extends com.google.protobuf.GeneratedFile {
         "h\"\216\001\n\022NPSClientsResponse\022:\n\007clients\030\001 \003(" +
         "\0132 .fusion.rpc.proto.vgav.NPSClientR\007cli" +
         "ents\022<\n\tpage_info\030\002 \001(\0132\037.fusion.rpc.pro" +
-        "to.vgav.PageInfoR\010pageInfo\"\204\002\n\tNPSClient" +
+        "to.vgav.PageInfoR\010pageInfo\"\236\002\n\tNPSClient" +
         "\022\016\n\002id\030\001 \001(\tR\002id\022\026\n\006remark\030\002 \001(\tR\006remark" +
         "\022\035\n\nverify_key\030\005 \001(\tR\tverifyKey\022\022\n\004addr\030" +
-        "\006 \001(\tR\004addr\022\026\n\006status\030\007 \001(\010R\006status\022\035\n\ni" +
-        "s_connect\030\010 \001(\010R\tisConnect\022(\n\020last_onlin" +
-        "e_time\030\t \001(\tR\016lastOnlineTime\022;\n\013online_t" +
-        "ime\030\003 \001(\0132\032.google.protobuf.TimestampR\no" +
-        "nlineTime\"@\n\026UpdateNPSClientRequest\022\016\n\002i" +
-        "d\030\001 \001(\tR\002id\022\026\n\006remark\030\002 \001(\tR\006remark\"(\n\026D" +
-        "eleteNPSClientRequest\022\016\n\002id\030\001 \001(\tR\002id\".\n" +
-        "\024AllNPSClientsRequest\022\026\n\006search\030\001 \001(\tR\006s" +
-        "earch\"S\n\025AllNPSClientsResponse\022:\n\007client" +
-        "s\030\001 \003(\0132 .fusion.rpc.proto.vgav.NPSClien" +
-        "tR\007clients2\375\005\n\tNPService\022`\n\007Clients\022(.fu" +
-        "sion.rpc.proto.vgav.NPSClientsRequest\032)." +
-        "fusion.rpc.proto.vgav.NPSClientsResponse" +
-        "\"\000\022i\n\nAllClients\022+.fusion.rpc.proto.vgav" +
-        ".AllNPSClientsRequest\032,.fusion.rpc.proto" +
-        ".vgav.AllNPSClientsResponse\"\000\022Q\n\tAddClie" +
-        "nt\022*.fusion.rpc.proto.vgav.AddNPSClientR" +
-        "equest\032\026.google.protobuf.Empty\"\000\022W\n\014Upda" +
-        "teClient\022-.fusion.rpc.proto.vgav.UpdateN" +
-        "PSClientRequest\032\026.google.protobuf.Empty\"" +
-        "\000\022W\n\014DeleteClient\022-.fusion.rpc.proto.vga" +
-        "v.DeleteNPSClientRequest\032\026.google.protob" +
-        "uf.Empty\"\000\022`\n\007Tunnels\022(.fusion.rpc.proto" +
-        ".vgav.NPSTunnelsRequest\032).fusion.rpc.pro" +
-        "to.vgav.NPSTunnelsResponse\"\000\022i\n\nAllTunne" +
-        "ls\022+.fusion.rpc.proto.vgav.AllNPSTunnels" +
-        "Request\032,.fusion.rpc.proto.vgav.AllNPSTu" +
-        "nnelsResponse\"\000\022Q\n\tDelTunnel\022*.fusion.rp" +
-        "c.proto.vgav.NPSDelTunnelRequest\032\026.googl" +
-        "e.protobuf.Empty\"\000B\317\001\n\031com.fusion.rpc.pr" +
-        "oto.vgavB\010NpsProtoP\001Z0github.com/elecnov" +
-        "a/fusion-rpc-grpc/go/vgav;vgav\242\002\004FRPV\252\002\025" +
-        "Fusion.Rpc.Proto.Vgav\312\002\025Fusion\\Rpc\\Proto" +
-        "\\Vgav\342\002!Fusion\\Rpc\\Proto\\Vgav\\GPBMetadat" +
-        "a\352\002\030Fusion::Rpc::Proto::Vgavb\006proto3"
+        "\006 \001(\tR\004addr\022\030\n\007version\030\n \001(\tR\007version\022\026\n" +
+        "\006status\030\007 \001(\010R\006status\022\035\n\nis_connect\030\010 \001(" +
+        "\010R\tisConnect\022(\n\020last_online_time\030\t \001(\tR\016" +
+        "lastOnlineTime\022;\n\013online_time\030\003 \001(\0132\032.go" +
+        "ogle.protobuf.TimestampR\nonlineTime\"@\n\026U" +
+        "pdateNPSClientRequest\022\016\n\002id\030\001 \001(\tR\002id\022\026\n" +
+        "\006remark\030\002 \001(\tR\006remark\"(\n\026DeleteNPSClient" +
+        "Request\022\016\n\002id\030\001 \001(\tR\002id\".\n\024AllNPSClients" +
+        "Request\022\026\n\006search\030\001 \001(\tR\006search\"S\n\025AllNP" +
+        "SClientsResponse\022:\n\007clients\030\001 \003(\0132 .fusi" +
+        "on.rpc.proto.vgav.NPSClientR\007clients2\375\005\n" +
+        "\tNPService\022`\n\007Clients\022(.fusion.rpc.proto" +
+        ".vgav.NPSClientsRequest\032).fusion.rpc.pro" +
+        "to.vgav.NPSClientsResponse\"\000\022i\n\nAllClien" +
+        "ts\022+.fusion.rpc.proto.vgav.AllNPSClients" +
+        "Request\032,.fusion.rpc.proto.vgav.AllNPSCl" +
+        "ientsResponse\"\000\022Q\n\tAddClient\022*.fusion.rp" +
+        "c.proto.vgav.AddNPSClientRequest\032\026.googl" +
+        "e.protobuf.Empty\"\000\022W\n\014UpdateClient\022-.fus" +
+        "ion.rpc.proto.vgav.UpdateNPSClientReques" +
+        "t\032\026.google.protobuf.Empty\"\000\022W\n\014DeleteCli" +
+        "ent\022-.fusion.rpc.proto.vgav.DeleteNPSCli" +
+        "entRequest\032\026.google.protobuf.Empty\"\000\022`\n\007" +
+        "Tunnels\022(.fusion.rpc.proto.vgav.NPSTunne" +
+        "lsRequest\032).fusion.rpc.proto.vgav.NPSTun" +
+        "nelsResponse\"\000\022i\n\nAllTunnels\022+.fusion.rp" +
+        "c.proto.vgav.AllNPSTunnelsRequest\032,.fusi" +
+        "on.rpc.proto.vgav.AllNPSTunnelsResponse\"" +
+        "\000\022Q\n\tDelTunnel\022*.fusion.rpc.proto.vgav.N" +
+        "PSDelTunnelRequest\032\026.google.protobuf.Emp" +
+        "ty\"\000B\317\001\n\031com.fusion.rpc.proto.vgavB\010NpsP" +
+        "rotoP\001Z0github.com/elecnova/fusion-rpc-g" +
+        "rpc/go/vgav;vgav\242\002\004FRPV\252\002\025Fusion.Rpc.Pro" +
+        "to.Vgav\312\002\025Fusion\\Rpc\\Proto\\Vgav\342\002!Fusion" +
+        "\\Rpc\\Proto\\Vgav\\GPBMetadata\352\002\030Fusion::Rp" +
+        "c::Proto::Vgavb\006proto3"
       };
       descriptor = com.google.protobuf.Descriptors.FileDescriptor
         .internalBuildGeneratedFileFrom(descriptorData,
@@ -246,7 +247,7 @@ public final class NpsProto extends com.google.protobuf.GeneratedFile {
     internal_static_fusion_rpc_proto_vgav_NPSClient_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_fusion_rpc_proto_vgav_NPSClient_descriptor,
-        new java.lang.String[] { "Id", "Remark", "VerifyKey", "Addr", "Status", "IsConnect", "LastOnlineTime", "OnlineTime", });
+        new java.lang.String[] { "Id", "Remark", "VerifyKey", "Addr", "Version", "Status", "IsConnect", "LastOnlineTime", "OnlineTime", });
     internal_static_fusion_rpc_proto_vgav_UpdateNPSClientRequest_descriptor =
       getDescriptor().getMessageType(10);
     internal_static_fusion_rpc_proto_vgav_UpdateNPSClientRequest_fieldAccessorTable = new

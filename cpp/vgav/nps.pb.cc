@@ -1343,11 +1343,11 @@ constexpr NPSClient::ParseTableT_ NPSClient::_Internal::GenerateParseTable(const
     {
       PROTOBUF_FIELD_OFFSET(NPSClient, _impl_._has_bits_),
       0, // no _extensions_
-      9, 120,  // max_field_number, fast_idx_mask
+      10, 120,  // max_field_number, fast_idx_mask
       offsetof(ParseTableT_, field_lookup_table),
-      4294966792,  // skipmap
+      4294966280,  // skipmap
       offsetof(ParseTableT_, field_entries),
-      8,  // num_field_entries
+      9,  // num_field_entries
       1,  // num_aux_entries
       offsetof(ParseTableT_, aux_entries),
       class_data,
@@ -1365,7 +1365,7 @@ constexpr NPSClient::ParseTableT_ NPSClient::_Internal::GenerateParseTable(const
         PROTOBUF_FIELD_OFFSET(NPSClient, _impl_.remark_)}},
       // .google.protobuf.Timestamp online_time = 3 [json_name = "onlineTime"];
       {::_pbi::TcParser::FastMcS1,
-       {26, 5, 0,
+       {26, 6, 0,
         PROTOBUF_FIELD_OFFSET(NPSClient, _impl_.online_time_)}},
       {::_pbi::TcParser::MiniParse, {}},
       // string verify_key = 5 [json_name = "verifyKey"];
@@ -1377,18 +1377,21 @@ constexpr NPSClient::ParseTableT_ NPSClient::_Internal::GenerateParseTable(const
        {50, 3, 0,
         PROTOBUF_FIELD_OFFSET(NPSClient, _impl_.addr_)}},
       // bool status = 7 [json_name = "status"];
-      {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(NPSClient, _impl_.status_), 6>(),
-       {56, 6, 0,
+      {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(NPSClient, _impl_.status_), 7>(),
+       {56, 7, 0,
         PROTOBUF_FIELD_OFFSET(NPSClient, _impl_.status_)}},
       // bool is_connect = 8 [json_name = "isConnect"];
-      {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(NPSClient, _impl_.is_connect_), 7>(),
-       {64, 7, 0,
+      {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(NPSClient, _impl_.is_connect_), 8>(),
+       {64, 8, 0,
         PROTOBUF_FIELD_OFFSET(NPSClient, _impl_.is_connect_)}},
       // string last_online_time = 9 [json_name = "lastOnlineTime"];
       {::_pbi::TcParser::FastUS1,
        {74, 4, 0,
         PROTOBUF_FIELD_OFFSET(NPSClient, _impl_.last_online_time_)}},
-      {::_pbi::TcParser::MiniParse, {}},
+      // string version = 10 [json_name = "version"];
+      {::_pbi::TcParser::FastUS1,
+       {82, 5, 0,
+        PROTOBUF_FIELD_OFFSET(NPSClient, _impl_.version_)}},
       {::_pbi::TcParser::MiniParse, {}},
       {::_pbi::TcParser::MiniParse, {}},
       {::_pbi::TcParser::MiniParse, {}},
@@ -1402,29 +1405,32 @@ constexpr NPSClient::ParseTableT_ NPSClient::_Internal::GenerateParseTable(const
       // string remark = 2 [json_name = "remark"];
       {PROTOBUF_FIELD_OFFSET(NPSClient, _impl_.remark_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
       // .google.protobuf.Timestamp online_time = 3 [json_name = "onlineTime"];
-      {PROTOBUF_FIELD_OFFSET(NPSClient, _impl_.online_time_), _Internal::kHasBitsOffset + 5, 0, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvClassData)},
+      {PROTOBUF_FIELD_OFFSET(NPSClient, _impl_.online_time_), _Internal::kHasBitsOffset + 6, 0, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvClassData)},
       // string verify_key = 5 [json_name = "verifyKey"];
       {PROTOBUF_FIELD_OFFSET(NPSClient, _impl_.verify_key_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
       // string addr = 6 [json_name = "addr"];
       {PROTOBUF_FIELD_OFFSET(NPSClient, _impl_.addr_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
       // bool status = 7 [json_name = "status"];
-      {PROTOBUF_FIELD_OFFSET(NPSClient, _impl_.status_), _Internal::kHasBitsOffset + 6, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+      {PROTOBUF_FIELD_OFFSET(NPSClient, _impl_.status_), _Internal::kHasBitsOffset + 7, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
       // bool is_connect = 8 [json_name = "isConnect"];
-      {PROTOBUF_FIELD_OFFSET(NPSClient, _impl_.is_connect_), _Internal::kHasBitsOffset + 7, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+      {PROTOBUF_FIELD_OFFSET(NPSClient, _impl_.is_connect_), _Internal::kHasBitsOffset + 8, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
       // string last_online_time = 9 [json_name = "lastOnlineTime"];
       {PROTOBUF_FIELD_OFFSET(NPSClient, _impl_.last_online_time_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      // string version = 10 [json_name = "version"];
+      {PROTOBUF_FIELD_OFFSET(NPSClient, _impl_.version_), _Internal::kHasBitsOffset + 5, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
     }},
     {{
         {::_pbi::FieldAuxClassData(), &::google::protobuf::Timestamp_globals_},
     }},
     {{
-      "\37\2\6\0\12\4\0\0\20\0\0\0\0\0\0\0"
+      "\37\2\6\0\12\4\0\0\20\7\0\0\0\0\0\0"
       "fusion.rpc.proto.vgav.NPSClient"
       "id"
       "remark"
       "verify_key"
       "addr"
       "last_online_time"
+      "version"
     }},
   };
 }
@@ -1446,6 +1452,9 @@ inline constexpr NPSClient::Impl_::Impl_(
             &::google::protobuf::internal::fixed_address_empty_string,
             ::_pbi::ConstantInitialized()),
         last_online_time_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        version_(
             &::google::protobuf::internal::fixed_address_empty_string,
             ::_pbi::ConstantInitialized()),
         online_time_{nullptr},
@@ -1938,11 +1947,12 @@ const ::uint32_t
         1,
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::fusion::rpc::proto::vgav::NPSClient, _impl_._has_bits_),
-        11, // hasbit index offset
+        12, // hasbit index offset
         PROTOBUF_FIELD_OFFSET(::fusion::rpc::proto::vgav::NPSClient, _impl_.id_),
         PROTOBUF_FIELD_OFFSET(::fusion::rpc::proto::vgav::NPSClient, _impl_.remark_),
         PROTOBUF_FIELD_OFFSET(::fusion::rpc::proto::vgav::NPSClient, _impl_.verify_key_),
         PROTOBUF_FIELD_OFFSET(::fusion::rpc::proto::vgav::NPSClient, _impl_.addr_),
+        PROTOBUF_FIELD_OFFSET(::fusion::rpc::proto::vgav::NPSClient, _impl_.version_),
         PROTOBUF_FIELD_OFFSET(::fusion::rpc::proto::vgav::NPSClient, _impl_.status_),
         PROTOBUF_FIELD_OFFSET(::fusion::rpc::proto::vgav::NPSClient, _impl_.is_connect_),
         PROTOBUF_FIELD_OFFSET(::fusion::rpc::proto::vgav::NPSClient, _impl_.last_online_time_),
@@ -1951,10 +1961,11 @@ const ::uint32_t
         1,
         2,
         3,
-        6,
-        7,
-        4,
         5,
+        7,
+        8,
+        4,
+        6,
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::fusion::rpc::proto::vgav::UpdateNPSClientRequest, _impl_._has_bits_),
         5, // hasbit index offset
@@ -1991,10 +2002,10 @@ static const ::_pbi::MigrationSchema
         {61, sizeof(::fusion::rpc::proto::vgav::NPSClientsRequest)},
         {70, sizeof(::fusion::rpc::proto::vgav::NPSClientsResponse)},
         {77, sizeof(::fusion::rpc::proto::vgav::NPSClient)},
-        {96, sizeof(::fusion::rpc::proto::vgav::UpdateNPSClientRequest)},
-        {103, sizeof(::fusion::rpc::proto::vgav::DeleteNPSClientRequest)},
-        {108, sizeof(::fusion::rpc::proto::vgav::AllNPSClientsRequest)},
-        {113, sizeof(::fusion::rpc::proto::vgav::AllNPSClientsResponse)},
+        {98, sizeof(::fusion::rpc::proto::vgav::UpdateNPSClientRequest)},
+        {105, sizeof(::fusion::rpc::proto::vgav::DeleteNPSClientRequest)},
+        {110, sizeof(::fusion::rpc::proto::vgav::AllNPSClientsRequest)},
+        {115, sizeof(::fusion::rpc::proto::vgav::AllNPSClientsResponse)},
 };
 static const ::_pbi::MessageGlobalsBase* PROTOBUF_NONNULL const
     file_message_globals[] = {
@@ -2043,44 +2054,45 @@ const char descriptor_table_protodef_vgav_2fnps_2eproto[] ABSL_ATTRIBUTE_SECTION
     "h\"\216\001\n\022NPSClientsResponse\022:\n\007clients\030\001 \003("
     "\0132 .fusion.rpc.proto.vgav.NPSClientR\007cli"
     "ents\022<\n\tpage_info\030\002 \001(\0132\037.fusion.rpc.pro"
-    "to.vgav.PageInfoR\010pageInfo\"\204\002\n\tNPSClient"
+    "to.vgav.PageInfoR\010pageInfo\"\236\002\n\tNPSClient"
     "\022\016\n\002id\030\001 \001(\tR\002id\022\026\n\006remark\030\002 \001(\tR\006remark"
     "\022\035\n\nverify_key\030\005 \001(\tR\tverifyKey\022\022\n\004addr\030"
-    "\006 \001(\tR\004addr\022\026\n\006status\030\007 \001(\010R\006status\022\035\n\ni"
-    "s_connect\030\010 \001(\010R\tisConnect\022(\n\020last_onlin"
-    "e_time\030\t \001(\tR\016lastOnlineTime\022;\n\013online_t"
-    "ime\030\003 \001(\0132\032.google.protobuf.TimestampR\no"
-    "nlineTime\"@\n\026UpdateNPSClientRequest\022\016\n\002i"
-    "d\030\001 \001(\tR\002id\022\026\n\006remark\030\002 \001(\tR\006remark\"(\n\026D"
-    "eleteNPSClientRequest\022\016\n\002id\030\001 \001(\tR\002id\".\n"
-    "\024AllNPSClientsRequest\022\026\n\006search\030\001 \001(\tR\006s"
-    "earch\"S\n\025AllNPSClientsResponse\022:\n\007client"
-    "s\030\001 \003(\0132 .fusion.rpc.proto.vgav.NPSClien"
-    "tR\007clients2\375\005\n\tNPService\022`\n\007Clients\022(.fu"
-    "sion.rpc.proto.vgav.NPSClientsRequest\032)."
-    "fusion.rpc.proto.vgav.NPSClientsResponse"
-    "\"\000\022i\n\nAllClients\022+.fusion.rpc.proto.vgav"
-    ".AllNPSClientsRequest\032,.fusion.rpc.proto"
-    ".vgav.AllNPSClientsResponse\"\000\022Q\n\tAddClie"
-    "nt\022*.fusion.rpc.proto.vgav.AddNPSClientR"
-    "equest\032\026.google.protobuf.Empty\"\000\022W\n\014Upda"
-    "teClient\022-.fusion.rpc.proto.vgav.UpdateN"
-    "PSClientRequest\032\026.google.protobuf.Empty\""
-    "\000\022W\n\014DeleteClient\022-.fusion.rpc.proto.vga"
-    "v.DeleteNPSClientRequest\032\026.google.protob"
-    "uf.Empty\"\000\022`\n\007Tunnels\022(.fusion.rpc.proto"
-    ".vgav.NPSTunnelsRequest\032).fusion.rpc.pro"
-    "to.vgav.NPSTunnelsResponse\"\000\022i\n\nAllTunne"
-    "ls\022+.fusion.rpc.proto.vgav.AllNPSTunnels"
-    "Request\032,.fusion.rpc.proto.vgav.AllNPSTu"
-    "nnelsResponse\"\000\022Q\n\tDelTunnel\022*.fusion.rp"
-    "c.proto.vgav.NPSDelTunnelRequest\032\026.googl"
-    "e.protobuf.Empty\"\000B\317\001\n\031com.fusion.rpc.pr"
-    "oto.vgavB\010NpsProtoP\001Z0github.com/elecnov"
-    "a/fusion-rpc-grpc/go/vgav;vgav\242\002\004FRPV\252\002\025"
-    "Fusion.Rpc.Proto.Vgav\312\002\025Fusion\\Rpc\\Proto"
-    "\\Vgav\342\002!Fusion\\Rpc\\Proto\\Vgav\\GPBMetadat"
-    "a\352\002\030Fusion::Rpc::Proto::Vgavb\006proto3"
+    "\006 \001(\tR\004addr\022\030\n\007version\030\n \001(\tR\007version\022\026\n"
+    "\006status\030\007 \001(\010R\006status\022\035\n\nis_connect\030\010 \001("
+    "\010R\tisConnect\022(\n\020last_online_time\030\t \001(\tR\016"
+    "lastOnlineTime\022;\n\013online_time\030\003 \001(\0132\032.go"
+    "ogle.protobuf.TimestampR\nonlineTime\"@\n\026U"
+    "pdateNPSClientRequest\022\016\n\002id\030\001 \001(\tR\002id\022\026\n"
+    "\006remark\030\002 \001(\tR\006remark\"(\n\026DeleteNPSClient"
+    "Request\022\016\n\002id\030\001 \001(\tR\002id\".\n\024AllNPSClients"
+    "Request\022\026\n\006search\030\001 \001(\tR\006search\"S\n\025AllNP"
+    "SClientsResponse\022:\n\007clients\030\001 \003(\0132 .fusi"
+    "on.rpc.proto.vgav.NPSClientR\007clients2\375\005\n"
+    "\tNPService\022`\n\007Clients\022(.fusion.rpc.proto"
+    ".vgav.NPSClientsRequest\032).fusion.rpc.pro"
+    "to.vgav.NPSClientsResponse\"\000\022i\n\nAllClien"
+    "ts\022+.fusion.rpc.proto.vgav.AllNPSClients"
+    "Request\032,.fusion.rpc.proto.vgav.AllNPSCl"
+    "ientsResponse\"\000\022Q\n\tAddClient\022*.fusion.rp"
+    "c.proto.vgav.AddNPSClientRequest\032\026.googl"
+    "e.protobuf.Empty\"\000\022W\n\014UpdateClient\022-.fus"
+    "ion.rpc.proto.vgav.UpdateNPSClientReques"
+    "t\032\026.google.protobuf.Empty\"\000\022W\n\014DeleteCli"
+    "ent\022-.fusion.rpc.proto.vgav.DeleteNPSCli"
+    "entRequest\032\026.google.protobuf.Empty\"\000\022`\n\007"
+    "Tunnels\022(.fusion.rpc.proto.vgav.NPSTunne"
+    "lsRequest\032).fusion.rpc.proto.vgav.NPSTun"
+    "nelsResponse\"\000\022i\n\nAllTunnels\022+.fusion.rp"
+    "c.proto.vgav.AllNPSTunnelsRequest\032,.fusi"
+    "on.rpc.proto.vgav.AllNPSTunnelsResponse\""
+    "\000\022Q\n\tDelTunnel\022*.fusion.rpc.proto.vgav.N"
+    "PSDelTunnelRequest\032\026.google.protobuf.Emp"
+    "ty\"\000B\317\001\n\031com.fusion.rpc.proto.vgavB\010NpsP"
+    "rotoP\001Z0github.com/elecnova/fusion-rpc-g"
+    "rpc/go/vgav;vgav\242\002\004FRPV\252\002\025Fusion.Rpc.Pro"
+    "to.Vgav\312\002\025Fusion\\Rpc\\Proto\\Vgav\342\002!Fusion"
+    "\\Rpc\\Proto\\Vgav\\GPBMetadata\352\002\030Fusion::Rp"
+    "c::Proto::Vgavb\006proto3"
 };
 static const ::_pbi::DescriptorTable* PROTOBUF_NONNULL const
     descriptor_table_vgav_2fnps_2eproto_deps[3] = {
@@ -2092,7 +2104,7 @@ static ::absl::once_flag descriptor_table_vgav_2fnps_2eproto_once;
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_vgav_2fnps_2eproto = {
     false,
     false,
-    2636,
+    2662,
     descriptor_table_protodef_vgav_2fnps_2eproto,
     "vgav/nps.proto",
     &descriptor_table_vgav_2fnps_2eproto_once,
@@ -4410,7 +4422,7 @@ void NPSClientsResponse::InternalSwap(NPSClientsResponse* PROTOBUF_RESTRICT PROT
 void NPSClient::clear_online_time() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (_impl_.online_time_ != nullptr) _impl_.online_time_->Clear();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
 }
 NPSClient::NPSClient(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
 #if defined(PROTOBUF_CUSTOM_VTABLE)
@@ -4430,7 +4442,8 @@ PROTOBUF_NDEBUG_INLINE NPSClient::Impl_::Impl_(
         remark_(arena, from.remark_),
         verify_key_(arena, from.verify_key_),
         addr_(arena, from.addr_),
-        last_online_time_(arena, from.last_online_time_) {}
+        last_online_time_(arena, from.last_online_time_),
+        version_(arena, from.version_) {}
 
 NPSClient::NPSClient(
     ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
@@ -4446,7 +4459,7 @@ NPSClient::NPSClient(
       from._internal_metadata_);
   new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
   ::uint32_t cached_has_bits = _impl_._has_bits_[0];
-  _impl_.online_time_ = (CheckHasBit(cached_has_bits, 0x00000020U))
+  _impl_.online_time_ = (CheckHasBit(cached_has_bits, 0x00000040U))
                  ? Super_::CopyConstruct(arena, *from._impl_.online_time_)
                  : nullptr;
   ::memcpy(reinterpret_cast<char*>(&_impl_) +
@@ -4466,7 +4479,8 @@ PROTOBUF_NDEBUG_INLINE NPSClient::Impl_::Impl_(
         remark_(arena),
         verify_key_(arena),
         addr_(arena),
-        last_online_time_(arena) {}
+        last_online_time_(arena),
+        version_(arena) {}
 
 inline void NPSClient::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
   new (&_impl_) Impl_(internal_visibility(), arena);
@@ -4494,6 +4508,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE void NPSClient::SharedDtor(
   this_._impl_.verify_key_.Destroy();
   this_._impl_.addr_.Destroy();
   this_._impl_.last_online_time_.Destroy();
+  this_._impl_.version_.Destroy();
   delete this_._impl_.online_time_;
   this_._impl_.~Impl_();
 }
@@ -4514,7 +4529,7 @@ void NPSClient::Clear(MessageLite& base) {
   ::uint32_t cached_has_bits [[maybe_unused]] = 0;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0x0000003fU)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x0000007fU)) {
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       this_._impl_.id_.ClearNonDefaultToEmpty();
     }
@@ -4531,6 +4546,9 @@ void NPSClient::Clear(MessageLite& base) {
       this_._impl_.last_online_time_.ClearNonDefaultToEmpty();
     }
     if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+      this_._impl_.version_.ClearNonDefaultToEmpty();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
       ABSL_DCHECK(this_._impl_.online_time_ != nullptr);
       this_._impl_.online_time_->Clear();
     }
@@ -4582,7 +4600,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // .google.protobuf.Timestamp online_time = 3 [json_name = "onlineTime"];
-    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
       {
         auto* sub = this_._impl_.online_time_;
         target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
@@ -4611,7 +4629,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // bool status = 7 [json_name = "status"];
-    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
       if (this_._internal_status() != 0) {
         target = stream->EnsureSpace(target);
         target = ::_pbi::WireFormatLite::WriteBoolToArray(
@@ -4620,7 +4638,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // bool is_connect = 8 [json_name = "isConnect"];
-    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
       if (this_._internal_is_connect() != 0) {
         target = stream->EnsureSpace(target);
         target = ::_pbi::WireFormatLite::WriteBoolToArray(
@@ -4635,6 +4653,16 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
         ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
             _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "fusion.rpc.proto.vgav.NPSClient.last_online_time");
         target = stream->WriteStringMaybeAliased(9, _s, target);
+      }
+    }
+
+    // string version = 10 [json_name = "version"];
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+      if (!this_._internal_version().empty()) {
+        const ::std::string& _s = this_._internal_version();
+        ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+            _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "fusion.rpc.proto.vgav.NPSClient.version");
+        target = stream->WriteStringMaybeAliased(10, _s, target);
       }
     }
 
@@ -4701,19 +4729,26 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
                                         this_._internal_last_online_time());
       }
     }
-    // .google.protobuf.Timestamp online_time = 3 [json_name = "onlineTime"];
+    // string version = 10 [json_name = "version"];
     if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+      if (!this_._internal_version().empty()) {
+        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                        this_._internal_version());
+      }
+    }
+    // .google.protobuf.Timestamp online_time = 3 [json_name = "onlineTime"];
+    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
       total_size +=
           1 + ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.online_time_);
     }
     // bool status = 7 [json_name = "status"];
-    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
       if (this_._internal_status() != 0) {
         total_size += 2;
       }
     }
     // bool is_connect = 8 [json_name = "isConnect"];
-    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
       if (this_._internal_is_connect() != 0) {
         total_size += 2;
       }
@@ -4777,6 +4812,13 @@ void NPSClient::MergeImpl(::google::protobuf::MessageLite& to_msg,
       }
     }
     if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+      if (!from._internal_version().empty()) {
+        this_._internal_set_version(from._internal_version());
+      } else if (this_._impl_.version_.IsDefault()) {
+        this_._internal_set_version("");
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
       ABSL_DCHECK(from._impl_.online_time_ != nullptr);
       {
         auto*& sub = this_._impl_.online_time_;
@@ -4787,12 +4829,12 @@ void NPSClient::MergeImpl(::google::protobuf::MessageLite& to_msg,
         }
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
       if (from._internal_status() != 0) {
         this_._impl_.status_ = from._impl_.status_;
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
       if (from._internal_is_connect() != 0) {
         this_._impl_.is_connect_ = from._impl_.is_connect_;
       }
@@ -4822,6 +4864,7 @@ void NPSClient::InternalSwap(NPSClient* PROTOBUF_RESTRICT PROTOBUF_NONNULL other
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.verify_key_, &other->_impl_.verify_key_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.addr_, &other->_impl_.addr_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.last_online_time_, &other->_impl_.last_online_time_, arena);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.version_, &other->_impl_.version_, arena);
   ::google::protobuf::internal::memswap<
       PROTOBUF_FIELD_OFFSET(NPSClient, _impl_.is_connect_)
       + sizeof(NPSClient::_impl_.is_connect_)

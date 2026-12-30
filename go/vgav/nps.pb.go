@@ -567,6 +567,8 @@ type NPSClient struct {
 	VerifyKey string `protobuf:"bytes,5,opt,name=verify_key,json=verifyKey,proto3" json:"verify_key,omitempty"`
 	// 客户端地址
 	Addr string `protobuf:"bytes,6,opt,name=addr,proto3" json:"addr,omitempty"`
+	// 客户端版本
+	Version string `protobuf:"bytes,10,opt,name=version,proto3" json:"version,omitempty"`
 	// 客户端状态
 	Status bool `protobuf:"varint,7,opt,name=status,proto3" json:"status,omitempty"`
 	// 在线状态
@@ -633,6 +635,13 @@ func (x *NPSClient) GetVerifyKey() string {
 func (x *NPSClient) GetAddr() string {
 	if x != nil {
 		return x.Addr
+	}
+	return ""
+}
+
+func (x *NPSClient) GetVersion() string {
+	if x != nil {
+		return x.Version
 	}
 	return ""
 }
@@ -891,13 +900,15 @@ const file_vgav_nps_proto_rawDesc = "" +
 	"\x06search\x18\x03 \x01(\tR\x06search\"\x8e\x01\n" +
 	"\x12NPSClientsResponse\x12:\n" +
 	"\aclients\x18\x01 \x03(\v2 .fusion.rpc.proto.vgav.NPSClientR\aclients\x12<\n" +
-	"\tpage_info\x18\x02 \x01(\v2\x1f.fusion.rpc.proto.vgav.PageInfoR\bpageInfo\"\x84\x02\n" +
+	"\tpage_info\x18\x02 \x01(\v2\x1f.fusion.rpc.proto.vgav.PageInfoR\bpageInfo\"\x9e\x02\n" +
 	"\tNPSClient\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
 	"\x06remark\x18\x02 \x01(\tR\x06remark\x12\x1d\n" +
 	"\n" +
 	"verify_key\x18\x05 \x01(\tR\tverifyKey\x12\x12\n" +
-	"\x04addr\x18\x06 \x01(\tR\x04addr\x12\x16\n" +
+	"\x04addr\x18\x06 \x01(\tR\x04addr\x12\x18\n" +
+	"\aversion\x18\n" +
+	" \x01(\tR\aversion\x12\x16\n" +
 	"\x06status\x18\a \x01(\bR\x06status\x12\x1d\n" +
 	"\n" +
 	"is_connect\x18\b \x01(\bR\tisConnect\x12(\n" +

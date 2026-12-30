@@ -39,6 +39,12 @@ class NPSClient extends \Google\Protobuf\Internal\Message
      */
     protected $addr = '';
     /**
+     * 客户端版本
+     *
+     * Generated from protobuf field <code>string version = 10 [json_name = "version"];</code>
+     */
+    protected $version = '';
+    /**
      * 客户端状态
      *
      * Generated from protobuf field <code>bool status = 7 [json_name = "status"];</code>
@@ -77,6 +83,8 @@ class NPSClient extends \Google\Protobuf\Internal\Message
      *           vkey
      *     @type string $addr
      *           客户端地址
+     *     @type string $version
+     *           客户端版本
      *     @type bool $status
      *           客户端状态
      *     @type bool $is_connect
@@ -193,6 +201,32 @@ class NPSClient extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkString($var, true);
         $this->addr = $var;
+
+        return $this;
+    }
+
+    /**
+     * 客户端版本
+     *
+     * Generated from protobuf field <code>string version = 10 [json_name = "version"];</code>
+     * @return string
+     */
+    public function getVersion()
+    {
+        return $this->version;
+    }
+
+    /**
+     * 客户端版本
+     *
+     * Generated from protobuf field <code>string version = 10 [json_name = "version"];</code>
+     * @param string $var
+     * @return $this
+     */
+    public function setVersion(string $var)
+    {
+        GPBUtil::checkString($var, true);
+        $this->version = $var;
 
         return $this;
     }
